@@ -54,22 +54,37 @@
     for (var i = 0; i < c.length; i++) if (c[i].offsetWidth * c[i].offsetHeight > 0) return c[i];
     return c[0] || null;
   }
+  // Releasit tiene dos versiones: la nueva (#rsi_buy_now_button → <dialog id="rsi_form_wrapper">) y la vieja
+  // (#_rsi-buy-now-button / ._rsi-buy-now-button → ventana ._rsi-modal). Se aceptan las dos y cualquier app que abra
+  // una ventana o diálogo visible; los selectores se pueden cambiar en LP · Ajustes para otras apps.
   function formularioAbierto() {
     var aj = document.querySelector('[data-lp-ajustes]');
-    var sel = (aj && aj.dataset.codAbierto) || '#rsi_form_wrapper, ._rsi_main_form_element';
-    return Array.prototype.some.call(document.querySelectorAll(sel), function (f) { return f.offsetWidth * f.offsetHeight > 0; });
+    var sel = (aj && aj.dataset.codAbierto) || '#rsi_form_wrapper, ._rsi_main_form_element, ._rsi-modal, ._rsi-cod-form, [class*="rsi-modal"], [id*="rsi-modal"]';
+    var visible = function (f) { return f.offsetWidth * f.offsetHeight > 20000 && getComputedStyle(f).visibility !== 'hidden'; };
+    return Array.prototype.some.call(document.querySelectorAll(sel), visible) ||
+      Array.prototype.some.call(document.querySelectorAll('dialog[open]:not(.lp-modal)'), visible);
+  }
+  function avisoFalla(b) {
+    var aj = document.querySelector('[data-lp-ajustes]'), msg = b.parentNode.querySelector('.lp-cta-falla');
+    if (!msg) { msg = document.createElement('p'); msg.className = 'lp-cta-falla'; msg.setAttribute('role', 'status'); b.insertAdjacentElement('afterend', msg); }
+    var wa = aj && aj.dataset.whatsapp;
+    msg.innerHTML = 'No pudimos abrir el formulario. Toca el botón de nuevo' +
+      (wa ? ' o <a href="https://wa.me/' + wa.replace(/\D/g, '') + '?text=' + encodeURIComponent('Hola, quiero pedir: ' + document.title) + '" target="_blank" rel="noopener">pídelo por WhatsApp</a>' : '') + '.';
+    console.warn('[lp] El formulario contra entrega no se abrió: revisa que la app esté activa (App embeds) y los selectores en LP · Ajustes.');
   }
   // Pulsa el botón de la app y confirma que el formulario se abrió; la app puede tardar en estar lista tras cargar.
   function abrirFormulario(b, txt) {
-    var t0 = Date.now();
+    var t0 = Date.now(), limite = 12000;
+    var previo = b.parentNode.querySelector('.lp-cta-falla'); if (previo) previo.remove();
     b.textContent = 'Cargando…';
     (function intento() {
       var a = botonApp();
       if (a) a.click();
       setTimeout(function () {
-        if (formularioAbierto() || Date.now() - t0 > 30000) {
+        var ok = formularioAbierto();
+        if (ok || Date.now() - t0 > limite) {
           esperando = false; b.innerHTML = txt;
-          if (!formularioAbierto()) console.warn('[lp] El formulario contra entrega no se abrió (revisa «Selector del formulario» en LP · Ajustes).');
+          if (!ok) avisoFalla(b);
           return;
         }
         intento();
