@@ -75,7 +75,8 @@
     var menus = Array.prototype.filter.call(f.querySelectorAll('select'), function (s) {
       return Array.prototype.some.call(s.options, function (o) { return clave(o.value || o.textContent) === color; });
     });
-    if (menus.length) return menus.every(function (s) { return clave(s.value) === color; });
+    // El primer menú es el del producto principal; los siguientes pueden ser unidades extra de una oferta (2x1).
+    if (menus.length) return clave(menus[0].value) === color;
     // Formularios con resumen de pedido (Releasit nuevo): el texto visible debe nombrar el color.
     return clave(f.innerText || '').indexOf(color) !== -1;
   }
