@@ -54,23 +54,35 @@
     for (var i = 0; i < c.length; i++) if (c[i].offsetWidth * c[i].offsetHeight > 0) return c[i];
     return c[0] || null;
   }
+  function formularioAbierto() {
+    var aj = document.querySelector('[data-lp-ajustes]');
+    var sel = (aj && aj.dataset.codAbierto) || '#rsi_form_wrapper, ._rsi_main_form_element';
+    return Array.prototype.some.call(document.querySelectorAll(sel), function (f) { return f.offsetWidth * f.offsetHeight > 0; });
+  }
+  // Pulsa el botón de la app y confirma que el formulario se abrió; la app puede tardar en estar lista tras cargar.
+  function abrirFormulario(b, txt) {
+    var t0 = Date.now();
+    b.textContent = 'Cargando…';
+    (function intento() {
+      var a = botonApp();
+      if (a) a.click();
+      setTimeout(function () {
+        if (formularioAbierto() || Date.now() - t0 > 30000) {
+          esperando = false; b.innerHTML = txt;
+          if (!formularioAbierto()) console.warn('[lp] El formulario contra entrega no se abrió (revisa «Selector del formulario» en LP · Ajustes).');
+          return;
+        }
+        intento();
+      }, a ? 1200 : 150);
+    })();
+  }
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('.lp-cta');
     if (!b) return;
     e.preventDefault();
-    var app = botonApp();
-    if (app) { app.click(); return; }
     if (esperando) return;
     esperando = true;
-    var txt = b.innerHTML, t0 = Date.now();
-    b.textContent = 'Cargando…';
-    var iv = setInterval(function () {
-      var a = botonApp();
-      if (a || Date.now() - t0 > 30000) {
-        clearInterval(iv); esperando = false; b.innerHTML = txt;
-        if (a) a.click(); else console.warn('[lp] No encontré el botón del formulario contra entrega (revisa «Selector del formulario» en LP · Ajustes).');
-      }
-    }, 150);
+    abrirFormulario(b, b.innerHTML);
   });
   // ── Galería por color (texto alternativo de cada foto) ──
   function iniciarColores(raiz, prod) {
