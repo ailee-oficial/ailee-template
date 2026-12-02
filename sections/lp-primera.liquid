@@ -1,0 +1,68 @@
+{%- liquid
+  assign opt_color = nil
+  for o in product.options_with_values
+    assign n = o.name | downcase
+    if n contains 'color' or n contains 'tono'
+      assign opt_color = o
+    endif
+  endfor
+  assign v0 = product.selected_or_first_available_variant
+-%}
+<div class="lp-sec" style="--lp-sec-bg:{{ section.settings.bg }};--lp-sec-fg:{{ section.settings.fg }};--lp-pt:{{ section.settings.pt }}px;--lp-pb:{{ section.settings.pb }}px">
+ <div class="lp-in">
+  <div class="lp-galeria">
+    <div class="lp-carrusel" style="--lp-carta:100%" data-segundos="0">
+      {%- for m in product.media -%}{%- if m.media_type == 'image' -%}
+        {%- assign c = m.alt | split: '_' | first | handleize -%}
+        {%- if forloop.first -%}{%- assign carga = 'eager' -%}{%- assign prio = 'high' -%}{%- else -%}{%- assign carga = 'lazy' -%}{%- assign prio = 'auto' -%}{%- endif -%}
+        <div data-color="{{ c }}">{{ m | image_url: width: 900 | image_tag: class: 'lp-img lp-ampliar', loading: carga, fetchpriority: prio, widths: '360,540,720,900', sizes: '(min-width: 780px) 780px, 100vw', alt: product.title }}</div>
+      {%- endif -%}{%- endfor -%}
+    </div>
+    <div class="lp-progreso"><i></i></div>
+  </div>
+  {% if section.settings.antetitulo != blank %}<div class="lp-ante">{{ section.settings.antetitulo }}</div>{% endif %}
+  <h1 style="--lp-h1:{{ section.settings.h1 }}px">{{ section.settings.titulo | default: product.title }}</h1>
+  {% if section.settings.subtitulo != blank %}<p class="lp-sub">{{ section.settings.subtitulo }}</p>{% endif %}
+  {%- if section.blocks.size > 0 -%}
+  <div class="lp-pasos lp-pasos--3" style="grid-template-columns:repeat({{ section.blocks.size | at_most: 3 }},1fr)">
+    {%- for b in section.blocks -%}<div class="lp-tarjeta" style="text-align:center" {{ b.shopify_attributes }}>
+      {% if b.settings.imagen %}{{ b.settings.imagen | image_url: width: 240 | image_tag: class: 'lp-img', loading: 'lazy' }}{% else %}<div style="font-size:26px">{{ b.settings.icono }}</div>{% endif %}
+      <div style="font-size:13px;font-weight:600">{{ b.settings.texto }}</div></div>{%- endfor -%}
+  </div>
+  {%- endif -%}
+  {% if section.settings.calificacion != blank %}<div class="lp-estrellas" style="margin-top:10px">★★★★★ <span style="color:inherit">{{ section.settings.calificacion }}</span></div>{% endif %}
+  <div class="lp-precio" data-lp-precio>
+    <span data-p>{{ v0.price | money_without_trailing_zeros }}</span>
+    <s data-c {% unless v0.compare_at_price > v0.price %}hidden{% endunless %}>{{ v0.compare_at_price | money_without_trailing_zeros }}</s>
+    <span class="lp-ahorro" data-a {% unless v0.compare_at_price > v0.price %}hidden{% endunless %}>Ahorras {{ v0.compare_at_price | minus: v0.price | money_without_trailing_zeros }}</span>
+  </div>
+  {% if section.settings.oferta != blank %}<div style="font-weight:700">{{ section.settings.oferta }}</div>{% endif %}
+  {%- if opt_color -%}
+  <div class="lp-swatches" role="group" aria-label="{{ opt_color.name }}">
+    {%- for val in opt_color.values -%}<button type="button" class="lp-swatch" data-color="{{ val | handleize }}" aria-pressed="false">{{ val }}</button>{%- endfor -%}
+  </div>
+  {%- endif -%}
+  <div class="lp-existencias" data-lp-existencias data-umbral="{{ section.settings.umbral }}" hidden></div>
+  {% render 'lp-cta', texto: section.settings.cta_texto, subtexto: section.settings.cta_subtexto %}
+  {%- assign fr = section.settings.franjas | newline_to_br | split: '<br />' -%}
+  <div class="lp-franjas">{%- for f in fr -%}{%- if f != blank -%}<div><span aria-hidden="true">✓</span>{{ f | strip }}</div>{%- endif -%}{%- endfor -%}</div>
+ </div>
+</div>
+{% schema %}
+{"name":"LP · Primera pantalla","settings":[
+ {"type":"paragraph","content":"Galería por color: escribe el color en el texto alternativo de cada foto (negro, negro_2, azul-petroleo_3)."},
+ {"type":"text","id":"antetitulo","label":"Antetítulo"},{"type":"text","id":"titulo","label":"Título (vacío = nombre del producto)"},
+ {"type":"range","id":"h1","label":"Tamaño del título","min":20,"max":44,"step":1,"unit":"px","default":30},
+ {"type":"textarea","id":"subtitulo","label":"Subtítulo"},
+ {"type":"text","id":"calificacion","label":"Calificación (solo si es un dato real; vacío la oculta)"},
+ {"type":"text","id":"oferta","label":"Oferta (por lo que se lleva, nunca por unidad)","info":"Ej.: 2 por $119.900"},
+ {"type":"range","id":"umbral","label":"Mostrar existencias por debajo de","min":1,"max":50,"step":1,"default":10},
+ {"type":"text","id":"cta_texto","label":"Texto del botón","default":"Comprar ahora — Pago contra entrega"},
+ {"type":"text","id":"cta_subtexto","label":"Subtexto del botón"},
+ {"type":"textarea","id":"franjas","label":"Franjas de confianza (una por línea)","default":"Pago contra entrega\nEnvío gratis\nCompra segura"},
+ {"type":"color","id":"bg","label":"Fondo","default":"#FFFFFF"},{"type":"color","id":"fg","label":"Texto","default":"#111827"},
+ {"type":"range","id":"pt","label":"Espacio arriba","min":0,"max":80,"step":4,"unit":"px","default":12},
+ {"type":"range","id":"pb","label":"Espacio abajo","min":0,"max":80,"step":4,"unit":"px","default":28}
+],"blocks":[{"type":"paso","name":"Beneficio corto","settings":[{"type":"text","id":"icono","label":"Ícono (emoji)","default":"✨"},{"type":"image_picker","id":"imagen","label":"Foto (opcional)"},{"type":"text","id":"texto","label":"Texto","default":"Beneficio"}]}],
+"max_blocks":3,"presets":[{"name":"LP · Primera pantalla"}]}
+{% endschema %}

@@ -1,0 +1,10 @@
+<div class="lp-sec" style="--lp-sec-bg:{{ section.settings.bg }};--lp-sec-fg:{{ section.settings.fg }};--lp-pt:{{ section.settings.pt }}px;--lp-pb:{{ section.settings.pb }}px"><div class="lp-in">
+{% if section.settings.titulo != blank %}<h2>{{ section.settings.titulo }}</h2>{% endif %}{% if section.settings.texto != blank %}<div class="lp-sub">{{ section.settings.texto }}</div>{% endif %}
+<div class="lp-faq">{%- for b in section.blocks -%}<details {% if b.settings.abierta %}open{% endif %} {{ b.shopify_attributes }}><summary>{{ b.settings.pregunta }}</summary><div style="margin-top:8px">{{ b.settings.respuesta }}</div></details>{%- endfor -%}</div>
+{% if section.settings.cta_mostrar %}{% render 'lp-cta', texto: section.settings.cta_texto, subtexto: section.settings.cta_subtexto %}{% endif %}
+</div></div>
+{% schema %}
+{"name":"LP · Preguntas","settings":[{"type":"text","id":"titulo","label":"Título"},{"type":"richtext","id":"texto","label":"Texto"},{"type":"color","id":"bg","label":"Fondo","default":"#FFFFFF"},{"type":"color","id":"fg","label":"Texto","default":"#111827"},{"type":"range","id":"pt","label":"Espacio arriba","min":0,"max":80,"step":4,"unit":"px","default":28},{"type":"range","id":"pb","label":"Espacio abajo","min":0,"max":80,"step":4,"unit":"px","default":28},{"type":"checkbox","id":"cta_mostrar","label":"Botón al final","default":false},{"type":"text","id":"cta_texto","label":"Texto del botón","default":"Comprar ahora — Pago contra entrega"},{"type":"text","id":"cta_subtexto","label":"Subtexto del botón"}],
+"blocks":[{"type":"pregunta","name":"Pregunta","settings":[{"type":"text","id":"pregunta","label":"Pregunta","default":"¿Cómo pago?"},{"type":"richtext","id":"respuesta","label":"Respuesta","default":"<p>Pagas en efectivo cuando recibes el producto en tu casa.</p>"},{"type":"checkbox","id":"abierta","label":"Abierta al cargar","default":false}]}],
+"presets":[{"name":"LP · Preguntas"}]}
+{% endschema %}

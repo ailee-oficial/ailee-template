@@ -1,0 +1,33 @@
+{{ 'lp-landing.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'lp-landing.js' | asset_url }}" defer></script>
+<script type="application/json" data-lp-producto>
+{"id": {{ product.id }}, "variants": [{%- for v in product.variants -%}{"id": {{ v.id }}, "option1": {{ v.option1 | json }}, "option2": {{ v.option2 | json }}, "option3": {{ v.option3 | json }}, "available": {{ v.available }}, "price": {{ v.price }}, "compare_at_price": {{ v.compare_at_price | default: 0 }}, "inventory_management": {{ v.inventory_management | json }}, "inventory_quantity": {{ v.inventory_quantity | default: 0 }}}{% unless forloop.last %},{% endunless %}{%- endfor -%}]}
+</script>
+<div data-lp-ajustes data-movimiento-pagina="{{ section.settings.movimiento_pagina }}" data-cod-selector="{{ section.settings.cod_selector | escape }}" hidden></div>
+<style>
+  body{ {% if section.settings.aplicar_fondo %}background:{{ section.settings.fondo }};{% endif %} }
+  .lp-pagina,.lp-sec{--lp-bg:{{ section.settings.fondo }};--lp-fg:{{ section.settings.texto }};--lp-max:{{ section.settings.ancho }}px;
+    --lp-cta-bg:{{ section.settings.cta_bg }};--lp-cta-fg:{{ section.settings.cta_fg }};--lp-cta-r:{{ section.settings.cta_radio }}px;--lp-cta-h:{{ section.settings.cta_alto }}px;--lp-cta-fs:{{ section.settings.cta_letra }}px}
+  {% if section.settings.ficha == 'oculta' %}
+  .product__info-wrapper,.product__media-wrapper{position:absolute!important;left:-9999px!important;visibility:hidden!important}
+  {% elsif section.settings.ficha == 'solo_boton' %}
+  .product__media-wrapper,.product__title,.price,.product-form__input{display:none!important}
+  {% endif %}
+  #_rsi-buy-now-button,._rsi-buy-now-button{background:{{ section.settings.cta_bg }}!important;color:{{ section.settings.cta_fg }}!important}
+</style>
+{% schema %}
+{"name":"LP · Ajustes de página","tag":"div","class":"lp-pagina","settings":[
+ {"type":"checkbox","id":"aplicar_fondo","label":"Aplicar fondo a la página","default":true},
+ {"type":"color","id":"fondo","label":"Fondo","default":"#FFFFFF"},
+ {"type":"color","id":"texto","label":"Texto","default":"#111827"},
+ {"type":"range","id":"ancho","label":"Ancho máximo","min":480,"max":1200,"step":20,"unit":"px","default":780},
+ {"type":"select","id":"ficha","label":"Ficha del producto del tema","default":"oculta","options":[{"value":"oculta","label":"Oculta (los botones abren el formulario)"},{"value":"solo_boton","label":"Solo el botón"},{"value":"visible","label":"Visible"}]},
+ {"type":"text","id":"cod_selector","label":"Selector del formulario contra entrega","default":"#_rsi-buy-now-button, ._rsi-buy-now-button, ._rsi-buy-now-button-product","info":"Botón de tu app de formulario (por defecto Releasit). Los botones de la página lo pulsan."},
+ {"type":"checkbox","id":"movimiento_pagina","label":"Movimiento de secciones y carruseles","default":true},
+ {"type":"color","id":"cta_bg","label":"Botón: fondo","default":"#111827"},
+ {"type":"color","id":"cta_fg","label":"Botón: texto","default":"#FFFFFF"},
+ {"type":"range","id":"cta_radio","label":"Botón: radio","min":0,"max":30,"step":1,"unit":"px","default":12},
+ {"type":"range","id":"cta_alto","label":"Botón: alto","min":40,"max":72,"step":2,"unit":"px","default":54},
+ {"type":"range","id":"cta_letra","label":"Botón: letra","min":13,"max":22,"step":1,"unit":"px","default":17}
+],"presets":[{"name":"LP · Ajustes de página"}]}
+{% endschema %}

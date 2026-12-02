@@ -1,0 +1,70 @@
+/* Plantilla Dinámica del kit — estilos comunes (prefijo lp-, no toca el tema) */
+.lp-pagina{--lp-bg:#fff;--lp-fg:#111827;--lp-max:780px;--lp-cta-bg:#111827;--lp-cta-fg:#fff;--lp-cta-r:12px;--lp-cta-h:54px;--lp-cta-fs:17px}
+.lp-sec{background:var(--lp-sec-bg,var(--lp-bg));color:var(--lp-sec-fg,var(--lp-fg));padding:var(--lp-pt,28px) 16px var(--lp-pb,28px);overflow:hidden}
+.lp-sec *{box-sizing:border-box}
+.lp-in{max-width:var(--lp-max,780px);margin:0 auto;text-align:center}
+.lp-sec h2{font-family:var(--font-heading-family,inherit);font-size:26px;line-height:1.15;margin:0 0 12px;color:inherit}
+.lp-sec h1{font-family:var(--font-heading-family,inherit);font-size:var(--lp-h1,30px);line-height:1.1;margin:6px 0;color:inherit}
+.lp-sub{opacity:.82;margin:0 auto 14px;max-width:60ch}
+.lp-ante{font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.lp-img{display:block;width:100%;height:auto;border-radius:12px}
+.lp-tarjeta{background:var(--lp-tarjeta-bg,#fff);color:var(--lp-tarjeta-fg,#111827);border-radius:12px;box-shadow:0 3px 12px #00000014;padding:14px;text-align:left}
+/* Botón */
+.lp-cta{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-height:var(--lp-cta-h);border:0;border-radius:var(--lp-cta-r);
+  background:var(--lp-cta-bg);color:var(--lp-cta-fg);font-size:var(--lp-cta-fs);font-weight:700;cursor:pointer;padding:10px 16px;margin:14px auto 0;max-width:var(--lp-max)}
+.lp-cta small{font-weight:500;font-size:13px;opacity:.85}
+.lp-cta:focus-visible{outline:3px solid #2563eb;outline-offset:3px}
+/* Cinta */
+.lp-cinta{overflow:hidden;white-space:nowrap;padding:9px 0}
+.lp-cinta__pista{display:inline-flex;gap:28px;padding-right:28px}
+.lp-cinta--animada .lp-cinta__pista{animation:lp-marquee var(--lp-dur,24s) linear infinite}
+@keyframes lp-marquee{to{transform:translateX(-100%)}}
+/* Carrusel */
+.lp-carrusel{display:grid;grid-auto-flow:column;grid-auto-columns:var(--lp-carta,75%);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 2px 10px}
+.lp-carrusel::-webkit-scrollbar{display:none}
+.lp-carrusel>*{scroll-snap-align:start}
+.lp-progreso{height:4px;border-radius:4px;background:currentColor;opacity:.15;margin-top:6px;position:relative}
+.lp-progreso i{position:absolute;inset:0 auto 0 0;background:currentColor;border-radius:4px;opacity:1;width:0;transition:width .3s}
+/* Primera pantalla */
+.lp-galeria{position:relative}
+.lp-galeria .lp-carrusel{--lp-carta:100%}
+.lp-swatches{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.lp-swatch{border:1px solid #d1d5db;background:#fff;color:#111827;border-radius:999px;padding:6px 12px;font-size:14px;cursor:pointer}
+.lp-swatch[aria-pressed=true]{background:#111827;color:#fff;border-color:#111827}
+.lp-precio{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:26px;font-weight:800;margin:8px 0}
+.lp-precio s{font-size:18px;font-weight:500;opacity:.6}
+.lp-ahorro{font-size:13px;font-weight:700;background:#dc2626;color:#fff;border-radius:999px;padding:3px 10px}
+.lp-existencias{color:#b45309;font-weight:600;font-size:14px}
+.lp-franjas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;font-size:12.5px}
+.lp-franjas div{display:flex;flex-direction:column;align-items:center;gap:4px}
+.lp-pasos{display:grid;gap:12px}
+@media(min-width:750px){.lp-pasos--3{grid-template-columns:repeat(3,1fr)}}
+.lp-num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--lp-cta-bg);color:var(--lp-cta-fg);font-weight:800;margin-bottom:6px}
+/* Tablas */
+.lp-tabla{width:100%;border-collapse:collapse;text-align:left;font-size:15px}
+.lp-tabla th,.lp-tabla td{padding:10px;border-bottom:1px solid #ffffff26}
+.lp-tabla .lp-dest{background:#ffffff14;font-weight:700}
+/* Reseñas y chat */
+.lp-resena{position:relative}
+.lp-estrellas{color:#f59e0b;letter-spacing:1px}
+.lp-marca-ia{display:inline-block;font-size:11.5px;font-weight:700;background:#ede9fe;color:#5b21b6;border-radius:6px;padding:2px 7px;margin:6px 0}
+.lp-sello{font-size:11.5px;font-weight:700;color:#065f46;background:#d1fae5;border-radius:6px;padding:2px 7px}
+.lp-chat{background:#efeae2;border-radius:14px;padding:12px;min-width:250px;text-align:left;font-size:14px}
+.lp-burbuja{max-width:85%;padding:8px 10px;margin:6px 0;box-shadow:0 1px 1px #0000001a}
+.lp-burbuja--cliente{background:#fff;border-radius:4px 14px 14px 14px}
+.lp-burbuja--tienda{background:#dcf8c6;border-radius:14px 4px 14px 14px;margin-left:auto}
+.lp-ampliar{cursor:zoom-in}
+.lp-modal{border:0;padding:12px;border-radius:12px;max-width:92vw;background:#fff}
+.lp-modal::backdrop{background:#000000b3}
+.lp-modal img{max-height:calc(92vh - 24px);max-width:100%;object-fit:contain;display:block}
+.lp-modal button{position:absolute;top:6px;right:6px;width:38px;height:38px;border-radius:50%;border:0;background:#111827;color:#fff;font-size:22px;cursor:pointer}
+/* FAQ */
+.lp-faq details{border-bottom:1px solid #e5e7eb;padding:12px 0;text-align:left}
+.lp-faq summary{font-weight:700;cursor:pointer}
+/* Ficha nativa oculta (el botón de la app sigue en el DOM con tamaño real) */
+.lp-ficha-oculta .product__info-wrapper,.lp-ficha-oculta .product__media-wrapper{position:absolute!important;left:-9999px!important;visibility:hidden!important}
+/* Dinamismo */
+html.lp-dinamica-activa .lp-entrada{opacity:0;transform:translateY(18px)}
+html.lp-dinamica-activa .lp-en-vista{opacity:1;transform:none;transition:opacity .65s ease,transform .65s cubic-bezier(.2,.75,.25,1)}
+.lp-resena:hover{transform:translateY(-4px);box-shadow:0 8px 22px #0000001f;transition:transform .2s,box-shadow .2s}
+@media (prefers-reduced-motion:reduce){.lp-cinta--animada .lp-cinta__pista{animation:none}html.lp-dinamica-activa .lp-entrada{opacity:1;transform:none}}
