@@ -18,7 +18,13 @@
   LP.fijarVariante = function (v) {
     if (!v) return;
     LP.variante = v;
-    document.querySelectorAll('form[action*="/cart/add"] [name=id]').forEach(function (i) { i.value = v.id; });
+    // El formulario contra entrega lee la variante del formulario y de la URL: se escriben las dos y se avisa del cambio.
+    document.querySelectorAll('form[action*="/cart/add"] [name=id]').forEach(function (i) {
+      i.value = v.id;
+      i.dispatchEvent(new Event('input', { bubbles: true }));
+      i.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    try { var u = new URL(location.href); u.searchParams.set('variant', v.id); history.replaceState(history.state, '', u.toString()); } catch (e) {}
     document.dispatchEvent(new CustomEvent('lp:variante', { detail: { variante: v } }));
   };
   document.addEventListener('lp:variante', function (e) {
@@ -43,7 +49,7 @@
   var esperando = false;
   function botonApp() {
     var aj = document.querySelector('[data-lp-ajustes]');
-    var sel = (aj && aj.dataset.codSelector) || '#_rsi-buy-now-button, ._rsi-buy-now-button, ._rsi-buy-now-button-product';
+    var sel = (aj && aj.dataset.codSelector) || '#rsi_buy_now_button, #_rsi-buy-now-button, ._rsi-buy-now-button, ._rsi-buy-now-button-product';
     var c = document.querySelectorAll(sel);
     for (var i = 0; i < c.length; i++) if (c[i].offsetWidth * c[i].offsetHeight > 0) return c[i];
     return c[0] || null;
