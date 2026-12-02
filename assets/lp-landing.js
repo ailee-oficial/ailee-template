@@ -58,12 +58,26 @@
   // Releasit tiene dos versiones: la nueva (#rsi_buy_now_button → <dialog id="rsi_form_wrapper">) y la vieja
   // (#_rsi-buy-now-button / ._rsi-buy-now-button → ventana ._rsi-modal). Se aceptan las dos y cualquier app que abra
   // una ventana o diálogo visible; los selectores se pueden cambiar en LP · Ajustes para otras apps.
-  function formularioAbierto() {
+  function formularioVisible() {
     var aj = document.querySelector('[data-lp-ajustes]');
     var sel = (aj && aj.dataset.codAbierto) || '#rsi_form_wrapper, ._rsi_main_form_element, ._rsi-modal, ._rsi-cod-form, [class*="rsi-modal"], [id*="rsi-modal"]';
     var visible = function (f) { return f.offsetWidth * f.offsetHeight > 20000 && getComputedStyle(f).visibility !== 'hidden'; };
-    return Array.prototype.some.call(document.querySelectorAll(sel), visible) ||
-      Array.prototype.some.call(document.querySelectorAll('dialog[open]:not(.lp-modal)'), visible);
+    return Array.prototype.find.call(document.querySelectorAll(sel), visible) ||
+      Array.prototype.find.call(document.querySelectorAll('dialog[open]:not(.lp-modal)'), visible) || null;
+  }
+  function formularioAbierto() { return !!formularioVisible(); }
+  // ¿El formulario muestra la variante elegida? Algunas apps toman el cambio con retraso.
+  function muestraVariante(f) {
+    var v = LP.variante;
+    if (!f || !v) return true;
+    var t = clave(f.innerText || '');
+    var partes = [v.option1, v.option2, v.option3].filter(Boolean).map(clave).filter(function (x) { return x.length > 1; });
+    return !partes.length || clave(v.option1) && t.indexOf(clave(v.option1)) !== -1;
+  }
+  function cerrarFormulario(f) {
+    var x = f.querySelector('[aria-label*="lose" i], [aria-label*="errar" i], [class*="close" i], header button');
+    if (x) x.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    else if (f.close) f.close();
   }
   function avisoFalla(b) {
     var aj = document.querySelector('[data-lp-ajustes]'), msg = b.parentNode.querySelector('.lp-cta-falla');
@@ -75,7 +89,7 @@
   }
   // Pulsa el botón de la app y confirma que el formulario se abrió; la app puede tardar en estar lista tras cargar.
   function abrirFormulario(b, txt) {
-    var t0 = Date.now(), limite = 12000;
+    var t0 = Date.now(), limite = 15000, reabiertos = 0;
     var previo = b.parentNode.querySelector('.lp-cta-falla'); if (previo) previo.remove();
     b.textContent = 'Cargando…';
     // La app toma la variante nueva con retraso: si el color se acaba de cambiar, se espera a que quede asentada.
@@ -85,7 +99,13 @@
       var a = botonApp();
       if (a) a.click();
       setTimeout(function () {
-        var ok = formularioAbierto();
+        var f = formularioVisible(), ok = !!f;
+        if (ok && !muestraVariante(f) && reabiertos < 4 && Date.now() - t0 < limite) {
+          reabiertos++;
+          cerrarFormulario(f);
+          setTimeout(intento, 900);
+          return;
+        }
         if (ok || Date.now() - t0 > limite) {
           esperando = false; b.innerHTML = txt;
           if (!ok) avisoFalla(b);
