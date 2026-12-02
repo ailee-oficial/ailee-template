@@ -60,7 +60,7 @@
   // una ventana o diálogo visible; los selectores se pueden cambiar en LP · Ajustes para otras apps.
   function formularioVisible() {
     var aj = document.querySelector('[data-lp-ajustes]');
-    var sel = (aj && aj.dataset.codAbierto) || '#rsi_form_wrapper, ._rsi_main_form_element, ._rsi-modal, ._rsi-cod-form, [class*="rsi-modal"], [id*="rsi-modal"]';
+    var sel = (aj && aj.dataset.codAbierto) || '#rsi_form_wrapper, ._rsi_main_form_element, ._rsi-cod-form-modal-open, #_rsi-cod-form-modal-form, [class*="rsi-modal"], [id*="rsi-modal"]';
     var visible = function (f) { return f.offsetWidth * f.offsetHeight > 20000 && getComputedStyle(f).visibility !== 'hidden'; };
     return Array.prototype.find.call(document.querySelectorAll(sel), visible) ||
       Array.prototype.find.call(document.querySelectorAll('dialog[open]:not(.lp-modal)'), visible) || null;
@@ -69,10 +69,15 @@
   // ¿El formulario muestra la variante elegida? Algunas apps toman el cambio con retraso.
   function muestraVariante(f) {
     var v = LP.variante;
-    if (!f || !v) return true;
-    var t = clave(f.innerText || '');
-    var partes = [v.option1, v.option2, v.option3].filter(Boolean).map(clave).filter(function (x) { return x.length > 1; });
-    return !partes.length || clave(v.option1) && t.indexOf(clave(v.option1)) !== -1;
+    if (!f || !v || !v.option1) return true;
+    var color = clave(v.option1);
+    // Formularios con menús (Releasit legacy): manda el valor elegido en el menú.
+    var menus = Array.prototype.filter.call(f.querySelectorAll('select'), function (s) {
+      return Array.prototype.some.call(s.options, function (o) { return clave(o.value || o.textContent) === color; });
+    });
+    if (menus.length) return menus.every(function (s) { return clave(s.value) === color; });
+    // Formularios con resumen de pedido (Releasit nuevo): el texto visible debe nombrar el color.
+    return clave(f.innerText || '').indexOf(color) !== -1;
   }
   function cerrarFormulario(f) {
     var x = f.querySelector('[aria-label*="lose" i], [aria-label*="errar" i], [class*="close" i], header button');
