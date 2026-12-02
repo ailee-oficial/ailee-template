@@ -18,6 +18,7 @@
   LP.fijarVariante = function (v) {
     if (!v) return;
     LP.variante = v;
+    LP.cambio = Date.now();
     // El formulario contra entrega lee la variante del formulario y de la URL: se escriben las dos y se avisa del cambio.
     document.querySelectorAll('form[action*="/cart/add"] [name=id]').forEach(function (i) {
       i.value = v.id;
@@ -77,7 +78,10 @@
     var t0 = Date.now(), limite = 12000;
     var previo = b.parentNode.querySelector('.lp-cta-falla'); if (previo) previo.remove();
     b.textContent = 'Cargando…';
-    (function intento() {
+    // La app toma la variante nueva con retraso: si el color se acaba de cambiar, se espera a que quede asentada.
+    var aj = document.querySelector('[data-lp-ajustes]'), asentar = parseInt((aj && aj.dataset.codEspera) || '1200', 10);
+    var falta = LP.cambio ? asentar - (Date.now() - LP.cambio) : 0;
+    setTimeout(function intento() {
       var a = botonApp();
       if (a) a.click();
       setTimeout(function () {
@@ -89,7 +93,7 @@
         }
         intento();
       }, a ? 1200 : 150);
-    })();
+    }, Math.max(0, falta));
   }
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('.lp-cta');
