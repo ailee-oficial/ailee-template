@@ -124,6 +124,16 @@
     var n = id ? document.getElementById(id) : null;
     if (n && n.focus) n.focus();
   }
+  /* El campo del celular solo recibe dígitos y no pasa de los de su país (Colombia 10, El Salvador 8: config/paises.json). Un número
+     pegado con el indicativo (+57…, 503…) se limpia solo; el indicativo ya lo pone el sistema al crear el pedido. */
+  function limitarCelular(inp) {
+    var t = PAIS.telefono, d = String(inp.value || '').replace(/\D/g, '');
+    var pref = t.quitar_prefijos.slice().sort(function (a, b) { return b.length - a.length; });
+    for (var i = 0; i < pref.length; i++) if (d.length > t.digitos && d.indexOf(pref[i]) === 0) { d = d.slice(pref[i].length); break; }
+    d = d.slice(0, t.digitos);
+    if (inp.value !== d) inp.value = d;
+  }
+  document.addEventListener('input', function (e) { var t = e.target; if (t && t.hasAttribute && t.hasAttribute('data-bmf-tel')) limitarCelular(t); });
   function celular(crudo) {
     var t = PAIS.telefono, d = String(crudo || '').replace(/\D/g, '');
     var pref = t.quitar_prefijos.slice().sort(function (a, b) { return b.length - a.length; });
@@ -318,7 +328,7 @@
       case 'apellido': et = x.etiqueta || 'Apellido'; return campo('apellido', et, 'type="text" autocomplete="family-name"' + largo(60) + ph('Ejemplo: Ospina', et) + ' required', false, ic);
       case 'nombre_completo': et = x.etiqueta || 'Nombre y apellido'; return campo('nombre', et, 'type="text" autocomplete="name"' + largo(120) + ph('Ejemplo: Oscar Ospina', et) + ' required', false, ic);
       case 'telefono': et = x.etiqueta || 'Celular con WhatsApp';
-        return campo('telefono', et, 'type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="16"' + ph('Ejemplo: ' + String(PAIS.telefono.ejemplo).replace(/\s/g, ''), et) + ' required', false, ic);
+        return campo('telefono', et, 'type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="24" data-bmf-tel' + ph('Ejemplo: ' + String(PAIS.telefono.ejemplo).replace(/\s/g, ''), et) + ' required', false, ic);
       case 'departamento': et = x.etiqueta || niveles[0].etiqueta; return lista('departamento', et, ic, x.ejemplo || et);
       case 'ciudad': et = x.etiqueta || niveles[1].etiqueta; return lista('ciudad', et, ic, x.ejemplo || et);
       case 'direccion': et = x.etiqueta || dirs[0].etiqueta;
@@ -992,21 +1002,27 @@
     if (dialogo.close) dialogo.close(); else dialogo.removeAttribute('open');
     document.documentElement.classList.remove('bmf-abierto');
   }
-  /* «¡Espera!»: si intenta cerrar sin pedir, una vez por visita, un descuento extra (lo decide la tienda). Si dice «No, gracias»,
-     no se le vuelve a ofrecer en ese producto durante `recordar_dias` (en su navegador; 0 = solo esta visita). */
+  /* «¡Espera!»: si intenta cerrar sin pedir, un descuento extra (lo decide la tienda). Si dice «No, gracias», no se le vuelve a ofrecer
+     en ese producto durante `recordar_dias` (en su navegador). Con 0 (titular, 2026-12-03) no se recuerda nada: sale una vez por
+     carga de la página, así que si recarga o sale y vuelve a entrar al producto, el descuento vuelve a salir (hasta que lo acepte).
+     Con 1 o más días, «una vez por visita» como antes y, tras «No, gracias», se calla ese número de días. */
   var CLAVE_ESPERA = 'bm_formulario_espera_' + P.id, CLAVE_ESPERA_NO = 'bm_formulario_espera_no_' + P.id;
+  var esperaMostrada = false;
+  function diasEspera() { return Number(CFG.downsell && CFG.downsell.recordar_dias) || 0; }
+  function esperaYaVista() { return diasEspera() > 0 ? !!guardado(sessionStorage, CLAVE_ESPERA) : esperaMostrada; }
   function rechazoVigente() {
     var dias = Number(CFG.downsell && CFG.downsell.recordar_dias), cuando = Number(guardado(localStorage, CLAVE_ESPERA_NO)) || 0;
     return dias > 0 && cuando > 0 && Date.now() - cuando < dias * 86400000;
   }
   function debeEspera() {
     var k = CFG.downsell;
-    return !!(k && k.activo && estado && !estado.downsell && !embudo && !dialogo.querySelector('form').hidden && !guardado(sessionStorage, CLAVE_ESPERA) && !rechazoVigente());
+    return !!(k && k.activo && estado && !estado.downsell && !embudo && !dialogo.querySelector('form').hidden && !esperaYaVista() && !rechazoVigente());
   }
   /* Diseño de fábrica como el «No te salgas» de Releasit: título, subtítulo, franja, sello con el descuento, pregunta, botón degradado
      y «No, gracias». La tienda puede cambiar sus colores o reemplazarlo con su HTML, CSS y JavaScript (con variables). */
   function mostrarEspera() {
-    guardar(sessionStorage, CLAVE_ESPERA, 1);
+    esperaMostrada = true;
+    if (diasEspera() > 0) guardar(sessionStorage, CLAVE_ESPERA, 1);
     var k = CFG.downsell, c = dialogo.querySelector('[data-bmf-espera]');
     var antes = estado.downsell; estado.downsell = valorEspera(); var conDesc = total(); estado.downsell = antes;
     var vals = valores(); vals.descuento = textoEspera(); vals.total = dinero(conDesc.neto); vals.ahorro = dinero(conDesc.descEspera);
@@ -1047,7 +1063,7 @@
     var c = dialogo.querySelector('[data-bmf-espera]');
     if (c.hidden) return;
     c.hidden = true;
-    if (!acepta) { guardar(localStorage, CLAVE_ESPERA_NO, Date.now()); return cerrar(); }
+    if (!acepta) { if (diasEspera() > 0) guardar(localStorage, CLAVE_ESPERA_NO, Date.now()); return cerrar(); }
     estado.downsell = valorEspera();
     pintarOfertas(); pintarResumen(); revalidarCodigo();
     var primero = dialogo.querySelector('[aria-invalid="true"]') || dialogo.querySelector('[name=nombre]');
@@ -1104,10 +1120,13 @@
     // El formulario está apagado o sin configurar en la app: el clic vuelve a Releasit como si esta sección no existiera, y
     // el resto de la visita también. Sin botón de Releasit visible, se repite el clic en el botón original (el CTA del kit
     // espera a que Releasit cargue).
+    var r = Array.prototype.slice.call(document.querySelectorAll(RELEASIT)).filter(function (x) { return x.offsetWidth * x.offsetHeight; })[0];
+    // Sin un botón de Releasit visible (la tienda ya no lo usa) no hay a dónde volver: antes el clic se reenviaba a un botón que
+    // espera a Releasit y la persona veía el botón «cargando» sin que abriera nada (titular, 2026-12-03). Ahora el formulario se queda.
+    if (!r) return;
     apagado = true;
     guardar(sessionStorage, CLAVE_APAGADO, 1);
-    var r = Array.prototype.slice.call(document.querySelectorAll(RELEASIT)).filter(function (x) { return x.offsetWidth * x.offsetHeight; })[0];
-    var destino = r || boton || ultimoFoco;
+    var destino = r;
     if (dialogo && dialogo.open) { enviando = false; cerrar(); }
     if (destino && destino.click && !(dialogo && dialogo.contains(destino))) { cederReleasit = true; destino.click(); }
   }
@@ -1280,6 +1299,18 @@
     dialogo.querySelector('form').hidden = true;
     dialogo.querySelector('[data-bmf-embudo]').hidden = true;
     var l = dialogo.querySelector('[data-bmf-listo]');
+    var destino = destinoGracias(j);
+    /* Sin pantalla de «¡Listo!» (titular, 2026-12-03): en un pedido real la persona va directo a la página de gracias de Shopify de su
+       pedido. Si Shopify aún no lo sincronizó, esa misma dirección (/apps/bm/gracias) la lleva a la de la tienda. Solo la prueba
+       (dry) conserva el aviso, para que quien configura vea que funcionó. */
+    if (!j.dry && destino) {
+      l.querySelector('[data-bmf-listo-texto]').textContent = 'Un momento…';
+      var b = l.querySelector('.bmf__boton'); if (b) b.hidden = true;
+      var rg = l.querySelector('[data-bmf-regalos]'); if (rg) rg.innerHTML = '';
+      l.hidden = false;
+      location.href = destino;
+      return;
+    }
     var texto = conVariables(j.dry ? (T.simulacion || j.mensaje) : (T.exito || j.mensaje));
     if (j.agregado) texto = (j.mensaje || 'Lo agregamos a tu pedido.') + ' ' + texto;
     l.querySelector('[data-bmf-listo-texto]').textContent = texto;
@@ -1289,8 +1320,6 @@
     cont.innerHTML = digitales.map(function (g) { return '<a class="bmf__descarga" href="' + esc(g.enlace) + '" target="_blank" rel="noopener">🎁 ' + esc(g.titulo) + '</a>'; }).join('');
     l.hidden = false;
     l.focus();
-    var destino = destinoGracias(j);
-    if (!j.dry && destino) setTimeout(function () { location.href = destino; }, 1200);
   }
   /* A dónde va después de confirmar (lo decide la tienda): la página de gracias de Shopify (de fábrica), un chat de WhatsApp con el
      mensaje ya escrito (con las variables del pedido) o una dirección propia. El pedido ya quedó registrado en los tres casos. */
@@ -1442,11 +1471,22 @@
   }
 
   /* ---------- disparos ---------- */
+  /* Releasit manda (titular, 2026-12-03): si la tienda lo tiene ENCENDIDO, sus botones abren Releasit y los nuestros (el adhesivo, el
+     CTA del kit) también, aunque este formulario esté encendido. Se sabe por lo que Releasit mismo pone en la página
+     (`_RSI_COD_FORM_SETTINGS` al cargar, luego `_rsi`), no por ver un botón: una descripción con botones de Releasit y la app apagada
+     deja botones muertos, y ahí abre este formulario. Así la MISMA plantilla sirve con cualquiera de los dos. */
+  function releasitActivo() { return !!(window._RSI_COD_FORM_SETTINGS || window._rsi || document.getElementById('_rsi-cod-form-modal')); }
   document.addEventListener('click', function (e) {
     if (cederReleasit) { cederReleasit = false; return; }
     if (apagado) return;
     var b = e.target.closest && e.target.closest(DISPAROS + ',' + RELEASIT);
     if (!b || (dialogo && dialogo.contains(b))) return;
+    if (releasitActivo()) {
+      if (b.matches(RELEASIT)) return;
+      var rs = Array.prototype.slice.call(document.querySelectorAll(RELEASIT)).filter(function (x) { return x.offsetWidth * x.offsetHeight && !(dialogo && dialogo.contains(x)); })[0];
+      if (rs) { e.preventDefault(); e.stopImmediatePropagation(); e.stopPropagation(); cederReleasit = true; rs.click(); }
+      return;
+    }
     e.preventDefault(); e.stopImmediatePropagation(); e.stopPropagation();
     abrir(b);
   }, true);
@@ -1571,6 +1611,34 @@
     document.documentElement.classList.remove('bmf-abierto');
     if (widget) { widget.scrollIntoView({ block: 'center', behavior: 'smooth' }); var b = widget.querySelector('.is-sel'); if (b) b.focus({ preventScroll: true }); }
   }
+  /* ---------- botón adhesivo de la plantilla (titular, 2026-12-03) ----------
+     Con el formulario instalado en toda la tienda, el botón adhesivo lo pone el cargador (bm-formulario-global.js). Una página cuya
+     plantilla ya lleva esta sección pero NO ese cargador (las de los zapatos de Ailee, antes con botones en la descripción) lo
+     pone aquí, con el mismo diseño y los colores de la sección: fijo abajo en el celular, y se apaga con «Botón adhesivo». */
+  function crearAdhesivo() {
+    var k = CFG.cta || {};
+    if (!k.flotante || window.BMFormularioGlobal || releasitActivo() || document.querySelector('.bmfg-cta,[data-bm-adhesivo]')) return;
+    if (!document.getElementById('bmf-adhesivo-estilos')) {
+      var st = document.createElement('style'); st.id = 'bmf-adhesivo-estilos'; if (NONCE) st.setAttribute('nonce', NONCE);
+      st.textContent = '.bmf-adhesivo{display:none}@media (max-width:749px){.bmf-adhesivo{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;' +
+        'position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;min-height:54px;padding:12px 16px;border:0;border-radius:12px;' +
+        'font:inherit;font-size:17px;font-weight:700;text-align:center;cursor:pointer;box-sizing:border-box;box-shadow:0 6px 20px rgba(0,0,0,.25);' +
+        'background:var(--bmf-adhesivo-fondo,#1d9e06);color:var(--bmf-adhesivo-texto,#fff)}.bmf-adhesivo small{font-size:13px;font-weight:500;opacity:.92}' +
+        '.bmf-adhesivo--pildora{border-radius:999px}.bmf-adhesivo--recto{border-radius:0}.bmf-adhesivo:focus-visible{outline:3px solid currentColor;outline-offset:2px}' +
+        'body.bmf-con-adhesivo{padding-bottom:84px}}';
+      document.head.appendChild(st);
+    }
+    var b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('data-bm-cta', 'adhesivo'); b.setAttribute('data-bm-adhesivo', ''); b.setAttribute('aria-haspopup', 'dialog');
+    b.className = 'bmf-adhesivo' + (k.forma === 'pildora' || k.forma === 'recto' ? ' bmf-adhesivo--' + k.forma : '');
+    var fondo = k.color || raiz.style.getPropertyValue('--bmf-acento') || '#1d9e06', texto = k.color_texto || raiz.style.getPropertyValue('--bmf-acento-texto') || '#ffffff';
+    b.style.setProperty('--bmf-adhesivo-fondo', String(fondo).trim()); b.style.setProperty('--bmf-adhesivo-texto', String(texto).trim());
+    b.innerHTML = '<span>' + esc(k.texto || 'Pedir ahora · Pago contra entrega') + '</span>' + (k.subtexto ? '<small>' + esc(k.subtexto) + '</small>' : '');
+    document.body.appendChild(b);
+    document.body.classList.add('bmf-con-adhesivo');
+  }
+  crearAdhesivo();
+
   if (EN_PAGINA) iniciarPagina();
   else if (SELECTOR_PAGINA) iniciarSelectorPagina();
 

@@ -81,6 +81,8 @@
   }
 
   function aplicar(j) {
+    // Releasit manda (titular, 2026-12-03): con Releasit encendido en la tienda, este cargador no toca nada y quedan sus botones.
+    if (window._RSI_COD_FORM_SETTINGS || window._rsi || document.getElementById('_rsi-cod-form-modal')) return;
     estilos();
     var cta = j.cta || {};
     if (G.pagina === 'product') {
