@@ -1,0 +1,41 @@
+{%- comment -%}
+  Formulario de pedido de TODA la tienda (como la app embed de Releasit; app docs/FORMULARIO_PROPIO_PLAN_2026-11-25.md §5).
+  Fuente canónica: claude-skills/core/tema_landing. Se pone UNA vez en layout/theme.liquid, antes de </body>:
+    {%- render 'bm-formulario-global' -%}
+  El diseño, los bloques, las ofertas y los textos viven en la app (por tienda y por producto) y llegan al abrir la página por el
+  App Proxy (/apps/bm/formulario): cambiarlos en la app no escribe en Shopify. Con el formulario encendido oculta «Agregar al
+  carrito», «Comprar ahora» y el pago del carrito, y pone su botón de compra; en el inicio y las colecciones solo si la tienda lo
+  pide. Si la app no responde o el formulario está apagado, los botones de Shopify vuelven: la tienda nunca queda sin poder vender.
+  Una página cuya plantilla ya lleva la sección bm-formulario usa esa sección (el cargador solo oculta los botones).
+  `publico` (2026-11-26, carga): al instalar, la app pone aquí la dirección pública del formulario de ESTA tienda
+  (https://<app>/api/publico/formulario/<tienda>), que la red de Vercel guarda en caché: ver una página ya no ejecuta una función
+  por vista. Sin reemplazar (o si falla), el cargador sigue por el App Proxy como antes.
+{%- endcomment -%}
+{%- assign bmfg_pagina = template.name -%}
+{%- if bmfg_pagina == 'product' or bmfg_pagina == 'cart' or bmfg_pagina == 'index' or bmfg_pagina == 'collection' -%}
+<script>
+  window.BMFormularioGlobal = {
+    pagina: {{ bmfg_pagina | json }},
+    producto: {% if bmfg_pagina == 'product' and product %}{{ product.id | json }}{% else %}null{% endif %},
+    variante: {% if bmfg_pagina == 'product' and product %}{{ product.selected_or_first_available_variant.id | json }}{% else %}null{% endif %},
+    carrito: [{%- if bmfg_pagina == 'cart' -%}{%- for i in cart.items limit: 10 -%}{"url": {{ i.url | json }}, "titulo": {{ i.product.title | json }}, "cantidad": {{ i.quantity | json }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}{%- endif -%}],
+    css: {{ 'bm-formulario.css' | asset_url | json }},
+    js: {{ 'bm-formulario.js' | asset_url | json }},
+    proxy: '/apps/bm',
+    publico: 'https://app.vera-drop.com/api/x/formulario/ailee/publico'
+  };
+  document.documentElement.classList.add('bmfg-espera', 'bmfg-' + window.BMFormularioGlobal.pagina);
+</script>
+<style>
+  /* Mientras la app responde (máx. 4 s), los botones de compra de la página de producto y del carrito no se ven: así no aparecen
+     y desaparecen. Si la app no responde, vuelven. */
+  html.bmfg-espera.bmfg-product form[action*="/cart/add"] [type="submit"], html.bmfg-espera.bmfg-product form[action*="/cart/add"] .shopify-payment-button,
+  html.bmfg-espera.bmfg-cart [name="checkout"], html.bmfg-espera.bmfg-cart .additional-checkout-buttons { visibility: hidden; }
+  html.bmfg-oculta form[action*="/cart/add"] [type="submit"], html.bmfg-oculta form[action*="/cart/add"] [name="add"],
+  html.bmfg-oculta form[action*="/cart/add"] .shopify-payment-button, html.bmfg-oculta .shopify-payment-button,
+  html.bmfg-oculta .quick-add, html.bmfg-oculta .quick-add__submit, html.bmfg-oculta [data-shopify="payment-button"],
+  html.bmfg-oculta-carrito [name="checkout"], html.bmfg-oculta-carrito .cart__dynamic-checkout-buttons,
+  html.bmfg-oculta-carrito .additional-checkout-buttons, html.bmfg-oculta-carrito .cart__ctas button { display: none !important; }
+</style>
+<script src="{{ 'bm-formulario-global.js' | asset_url }}" defer></script>
+{%- endif -%}
