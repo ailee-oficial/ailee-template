@@ -271,3 +271,76 @@ html.bmf-abierto { overflow: hidden; }
   border: 1.5px solid var(--bmf-borde, #cfcfcf); border-radius: 8px; cursor: pointer; }
 .bmf-pagina .bmf__ofertas--tarjetas { grid-template-columns: repeat(auto-fit, minmax(96px, 200px)); justify-content: start; }
 .bmf-pagina .bmf__unidades--bajo { max-width: 640px; }
+/* 2026-12-02: campos como bloques (Releasit), flecha propia, íconos, producto con descuento, casillas destacadas y el «¡Espera!». */
+.bmf__producto[hidden] { display: none; }
+.bmf__nombre { text-decoration: none; }
+.bmf__chip { justify-self: start; margin-top: 4px; padding: 2px 8px; font-size: 12px; font-weight: 700; color: #fff; background: var(--bmf-descuento, #d32f2f); border-radius: 999px; }
+.bmf__precio { display: grid; justify-items: end; }
+.bmf__precio s { font-size: 13px; font-weight: 400; opacity: .55; }
+.bmf__ahorro { justify-content: flex-end !important; font-size: 14px !important; font-weight: 700; color: var(--bmf-descuento, #d32f2f); }
+.bmf-campo__caja { position: relative; display: block; min-width: 0; }
+.bmf-campo__icono { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); pointer-events: none; color: color-mix(in srgb, var(--bmf-texto, #1a1a1a) 50%, transparent); }
+.bmf-campo--icono input, .bmf-campo--icono select { padding-left: 40px; }
+/* Un solo dibujo de flecha en todos los desplegables (datos, tallas y la página): centrada y siempre al mismo lado. */
+.bmf-campo select, .bmf-pagina .bmf-campo select { -webkit-appearance: none; -moz-appearance: none; appearance: none; padding-right: 38px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 12px center; background-size: 16px 16px; text-overflow: ellipsis; }
+.bmf-campo select::-ms-expand { display: none; }
+.bmf--sin-etiquetas .bmf-campo { gap: 0; }
+/* Casillas y regalos destacados (como el envío prioritario de Releasit): fondo crema y borde punteado ámbar; «animada», el borde se mueve. */
+.bmf-extra--destacada { --bmf-extra-fondo-d: rgba(255, 248, 230, 1); --bmf-extra-borde-d: rgba(242, 169, 0, 1);
+  background: var(--bmf-extra-fondo, var(--bmf-extra-fondo-d)); border: 2px dashed var(--bmf-extra-borde, var(--bmf-extra-borde-d)); }
+.bmf-extra--destacada input { accent-color: var(--bmf-extra-borde, var(--bmf-extra-borde-d)); }
+.bmf-extra--destacada .bmf-extra__precio, .bmf-extra--destacada .bmf-regalo__gratis { color: inherit; }
+.bmf-extra--animada { border-color: transparent; background:
+  linear-gradient(var(--bmf-extra-fondo, var(--bmf-extra-fondo-d)), var(--bmf-extra-fondo, var(--bmf-extra-fondo-d))) padding-box,
+  repeating-linear-gradient(90deg, var(--bmf-extra-borde, var(--bmf-extra-borde-d)) 0 10px, transparent 10px 18px) border-box;
+  background-size: auto, 36px 100%; animation: bmf-borde 1.2s linear infinite; }
+@keyframes bmf-borde { to { background-position: 0 0, 36px 0; } }
+.bmf-propio { margin: 0 0 12px; }
+.bmf-propio:empty { display: none; margin: 0; }
+/* «¡Espera!» */
+.bmf-espera__x { position: absolute; top: 8px; right: 10px; width: 40px; height: 40px; font-size: 26px; line-height: 1; color: inherit; background: none; border: 0; cursor: pointer; opacity: .6; }
+.bmf-espera__sub { font-size: 15px; opacity: .85; }
+.bmf-espera__pregunta { font-weight: 700; }
+.bmf-espera--estrella { --bmf-espera-1: #1d9e06; --bmf-espera-2: #f5c400; overflow-y: auto; }
+.bmf-espera--estrella .bmf-espera__titulo { margin: 0 0 4px; font-size: 30px; font-weight: 800; }
+.bmf-espera--estrella .bmf-espera__sub { margin: 0 0 12px; }
+.bmf-espera__placa { margin: 0 auto 14px !important; max-width: 34ch; font-weight: 800; font-size: 14px; letter-spacing: .02em; text-transform: uppercase; }
+.bmf-espera__sello { display: grid; place-items: center; width: 132px; height: 132px; margin: 0 auto 16px; color: #fff;
+  background: linear-gradient(135deg, var(--bmf-espera-1), var(--bmf-espera-2));
+  clip-path: polygon(50% 0, 61% 12%, 75% 6%, 79% 21%, 94% 22%, 89% 37%, 100% 50%, 89% 63%, 94% 78%, 79% 79%, 75% 94%, 61% 88%, 50% 100%, 39% 88%, 25% 94%, 21% 79%, 6% 78%, 11% 63%, 0 50%, 11% 37%, 6% 22%, 21% 21%, 25% 6%, 39% 12%);
+  animation: bmf-sello 2.4s ease-in-out infinite; }
+.bmf-espera__sello span { display: grid; line-height: 1; text-shadow: 0 1px 2px rgba(0, 0, 0, .25); }
+.bmf-espera__sello b { font-size: 34px; font-weight: 900; }
+.bmf-espera__sello small { margin-top: 4px; font-size: 11px; font-weight: 800; letter-spacing: .08em; }
+@keyframes bmf-sello { 50% { transform: scale(1.06) rotate(-4deg); } }
+.bmf-espera__si { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 54px; padding: 12px 16px; font: inherit;
+  font-size: 15px; font-weight: 800; text-transform: uppercase; color: #fff; border: 0; border-radius: var(--bmf-radio, 12px); cursor: pointer;
+  background: linear-gradient(90deg, var(--bmf-espera-1, #1d9e06), var(--bmf-espera-2, #f5c400)); box-shadow: 0 6px 16px color-mix(in srgb, var(--bmf-espera-1, #1d9e06) 35%, transparent); }
+.bmf-espera__no { display: block; width: 100%; min-height: 46px; margin-top: 10px; font: inherit; font-size: 15px; color: inherit; background: var(--bmf-fondo, #fff);
+  border: 1.5px solid var(--bmf-borde, #cfcfcf); border-radius: var(--bmf-radio, 12px); cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .bmf-espera__sello, .bmf-extra--animada { animation: none; } }
+/* Campos propios de selección única: sin borde de fieldset, cada opción en su renglón. */
+fieldset.bmf-opciones { border: 0; padding: 0; margin: 0 0 10px; min-width: 0; }
+fieldset.bmf-opciones legend { padding: 0; margin-bottom: 6px; font-size: 13.5px; font-weight: 600; }
+.bmf-opciones .bmf-casilla { margin: 0 0 8px; }
+.bmf-campo > .bmf-casilla { margin: 0; }
+.bmf-paso__precio .bmf__chip { vertical-align: middle; }
+/* Las casillas y opciones de un campo propio no heredan el alto ni el ancho de las cajas de texto. */
+.bmf-campo .bmf-casilla input { width: 20px; height: 20px; min-height: 0; padding: 0; border: 0; background: none; }
+fieldset.bmf-opciones .bmf-casilla { align-items: center; padding: 10px 12px; border: 1px solid color-mix(in srgb, var(--bmf-texto, #1a1a1a) 18%, transparent); border-radius: 10px; }
+fieldset.bmf-opciones .bmf-casilla:has(input:checked) { border-color: var(--bmf-acento, #1d9e06); background: color-mix(in srgb, var(--bmf-acento, #1d9e06) 7%, transparent); }
+/* Selector de cantidad (sin ofertas): − 1 + como el de Shopify; cada unidad elige su talla y color debajo. */
+.bmf-cantidad { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 4px 0 10px; }
+.bmf-cantidad__txt { font-weight: 600; font-size: 14px; }
+.bmf-cantidad__control { display: inline-flex; align-items: center; border: 1px solid color-mix(in srgb, var(--bmf-texto, #1a1a1a) 22%, transparent); border-radius: 10px; overflow: hidden; }
+.bmf-cantidad__control button { width: 44px; height: 44px; border: 0; background: none; font: inherit; font-size: 20px; color: inherit; cursor: pointer; }
+.bmf-cantidad__control button:disabled { opacity: .35; cursor: default; }
+.bmf-cantidad__control output { min-width: 36px; text-align: center; font-weight: 700; font-size: 16px; }
+/* Imagen sin elegir: solo en la vista previa, un recuadro que dice dónde va (en la tienda no sale). */
+.bmf-pieza--hueco { display: grid; gap: 4px; place-items: center; text-align: center; min-height: 120px; padding: 16px; margin: 6px 0 12px;
+  border: 2px dashed color-mix(in srgb, var(--bmf-texto, #1a1a1a) 30%, transparent); border-radius: 12px;
+  background: color-mix(in srgb, var(--bmf-texto, #1a1a1a) 4%, transparent); font-size: 13px; color: color-mix(in srgb, var(--bmf-texto, #1a1a1a) 70%, transparent); }
+.bmf-pieza--hueco b { font-size: 15px; color: var(--bmf-texto, #1a1a1a); }
+.bmf-pagina--selector .bmf-cantidad { margin-bottom: 6px; }

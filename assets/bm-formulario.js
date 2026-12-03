@@ -19,7 +19,14 @@
   var T = CFG.textos || {};
   var P = CFG.producto;
   var multi = !(P.variantes.length === 1 && /default/i.test(P.variantes[0].titulo || ''));
-  var junto = CFG.apellido === 'junto', complementoOpcional = CFG.complemento === 'opcional';
+  // En la vista previa (la de la app o el editor de temas de Shopify) se ven los huecos por llenar, como la imagen sin elegir.
+  var VISTA = window.BMF_VISTA === true || !!(window.Shopify && window.Shopify.designMode);
+  // El nonce de la página (si su CSP lo pide): el código propio de la tienda corre con él.
+  var NONCE = (document.currentScript && (document.currentScript.nonce || document.currentScript.getAttribute('nonce'))) || '';
+  var CAMPOS = listaCampos(), OCULTAS = CFG.etiquetas_ocultas === true;
+  var junto = CAMPOS.some(function (x) { return x.clave === 'nombre_completo'; });
+  var complementoOpcional = !CAMPOS.some(function (x) { return x.clave === 'complemento' && x.requerido !== 'opcional'; });
+  var correoObligatorio = CAMPOS.some(function (x) { return x.clave === 'correo' && x.requerido !== 'opcional'; });
   var ultimoEnvio = null;
   var dialogo = null, estado = null, enviando = false, cederReleasit = false, ultimoFoco = null, sondeo = null;
   var CLAVE_APAGADO = 'bm_formulario_apagado';
@@ -167,7 +174,12 @@
   })();
 
   /* ---------- ofertas y total ---------- */
+  /* Sin bloques de oferta, la tienda puede poner un selector de cantidad (− 1 +): cada unidad con su talla y color, sin descuento.
+     El servidor acepta de 1 al máximo (precio.ts → cantidad_libre). */
+  var LIBRE = CFG.cantidad_libre && CFG.cantidad_libre.activo && !(CFG.ofertas || []).filter(function (x) { return x && x.cantidad >= 1; }).length
+    ? Math.max(2, Math.min(10, Number(CFG.cantidad_libre.max) || 5)) : 0;
   function ofertas() {
+    if (LIBRE) return [{ titulo: '', cantidad: estado && estado.lineas.length ? estado.lineas.length : 1, descuento: 0, placa: '', destacada: true }];
     var o = (CFG.ofertas || []).filter(function (x) { return x && x.cantidad >= 1; });
     return o.length ? o : [{ titulo: '', cantidad: 1, descuento: 0, placa: '', destacada: true }];
   }
@@ -184,14 +196,22 @@
     if ((o.tipo || 'porcentaje') === 'porcentaje') return o.descuento ? o.descuento + ' %' : '';
     return t && t.bruto > t.productos ? dinero(descuentoOferta(o, t.bruto)) : '';
   }
+  /* Descuento del «¡Espera!» sobre lo que queda tras la oferta: un porcentaje o un monto fijo que nunca pasa de la mitad. El que se
+     cobra lo recalcula el servidor con la misma regla (precio.ts). */
+  function valorEspera() { var k = CFG.downsell || {}; return k.tipo === 'monto' ? Number(k.monto) || 0 : Number(k.descuento) || 0; }
+  function descuentoEspera(base, valor) {
+    if (!valor) return 0;
+    if ((CFG.downsell || {}).tipo === 'monto') return Math.min(Math.round(valor * 100), Math.floor(base / 2));
+    return Math.round(base * valor / 100);
+  }
+  function textoEspera() { var k = CFG.downsell || {}; return k.tipo === 'monto' ? dinero(Math.round(valorEspera() * 100)) : valorEspera() + ' %'; }
   function total() {
-    // «Ahorras» es solo el descuento de la oferta elegida (el mismo que muestra su tarjeta), no contra el precio tachado.
-    var bruto = 0;
-    estado.lineas.forEach(function (id) { var v = variante(id) || {}; bruto += v.precio || 0; });
-    var o = ofertas()[estado.oferta], desc = descuentoOferta(o, bruto);
+    // `antes` es la suma del precio de comparación de Shopify (o el de venta, si no hay): el resumen parte de ahí si la tienda quiere.
+    var bruto = 0, antes = 0;
+    estado.lineas.forEach(function (id) { var v = variante(id) || {}; bruto += v.precio || 0; antes += Math.max(v.antes || 0, v.precio || 0); });
+    var o = ofertas()[estado.oferta], descOferta = descuentoOferta(o, bruto), desc = descOferta;
     var paso = Math.pow(10, 2 - PAIS.dinero.decimales);
-    // Descuento extra del «¡Espera!» (si la persona lo aceptó), sobre lo que queda tras la oferta.
-    if (estado.downsell) desc += Math.round((bruto - desc) * estado.downsell / 100);
+    desc += descuentoEspera(bruto - descOferta, estado.downsell);
     var productos = Math.round((bruto - desc) / paso) * paso;
     // El envío lo define la tienda (0 = gratis) y suma al total; el que se cobra lo recalcula el servidor.
     var envio = Math.max(0, Math.round((Number(CFG.metodo_envio && CFG.metodo_envio.costo) || 0) * 100));
@@ -203,7 +223,8 @@
     // Casillas extra marcadas (p. ej. envío prioritario): suman su precio.
     var extras = 0;
     (CFG.casillas || []).forEach(function (c, i) { if (estado.casillas && estado.casillas[i]) extras += precioCasilla(c); });
-    return { neto: productos - porCodigo + envio + extras, productos: productos, bruto: bruto, ahorro: bruto - productos, envio: envio, codigo: porCodigo, extras: extras };
+    return { neto: productos - porCodigo + envio + extras, productos: productos, bruto: bruto, antes: antes, ahorro: bruto - productos, descOferta: descOferta,
+      descEspera: bruto - descOferta - productos, envio: envio, codigo: porCodigo, extras: extras };
   }
   function fijarOferta(i, inicial) {
     var o = ofertas(), n = o[i].cantidad, base = estado.lineas[0] || inicial || P.inicial;
@@ -213,16 +234,134 @@
   }
 
   /* ---------- pintar ---------- */
-  function campo(nombre, etiqueta, attrs, opcional) {
-    // Obligatorio: asterisco rojo (como Releasit); opcional: «(opcional)».
-    return '<div class="bmf-campo"><label for="bmf-' + nombre + '">' + esc(etiqueta) + (opcional ? ' <span class="bmf-opc">(opcional)</span>' : ' <span class="bmf-req" aria-hidden="true">*</span>') + '</label>' +
-      '<input id="bmf-' + nombre + '" name="' + nombre + '" ' + attrs + ' aria-describedby="bmf-' + nombre + '-e">' +
+  function etiquetaCampo(nombre, etiqueta, opcional) {
+    // Obligatorio: asterisco rojo (como Releasit); opcional: «(opcional)». Con los nombres ocultos queda para el lector de pantalla.
+    return '<label for="bmf-' + nombre + '"' + (OCULTAS ? ' class="bmf-oculto"' : '') + '>' + esc(etiqueta) +
+      (opcional ? ' <span class="bmf-opc">(opcional)</span>' : ' <span class="bmf-req" aria-hidden="true">*</span>') + '</label>';
+  }
+  function campo(nombre, etiqueta, attrs, opcional, ic) {
+    return '<div class="bmf-campo' + (ic ? ' bmf-campo--icono' : '') + '">' + etiquetaCampo(nombre, etiqueta, opcional) +
+      '<span class="bmf-campo__caja">' + iconoCampo(ic) + '<input id="bmf-' + nombre + '" name="' + nombre + '" ' + attrs + ' aria-describedby="bmf-' + nombre + '-e"></span>' +
       '<p class="bmf-error" id="bmf-' + nombre + '-e" role="alert"></p></div>';
   }
-  function lista(nombre, etiqueta) {
-    return '<div class="bmf-campo"><label for="bmf-' + nombre + '">' + esc(etiqueta) + ' <span class="bmf-req" aria-hidden="true">*</span></label>' +
-      '<select id="bmf-' + nombre + '" name="' + nombre + '" required aria-describedby="bmf-' + nombre + '-e"></select>' +
+  function lista(nombre, etiqueta, ic, vacio) {
+    return '<div class="bmf-campo' + (ic ? ' bmf-campo--icono' : '') + '">' + etiquetaCampo(nombre, etiqueta, false) +
+      '<span class="bmf-campo__caja">' + iconoCampo(ic) + '<select id="bmf-' + nombre + '" name="' + nombre + '" required data-bmf-vacio="' + esc(vacio || 'Elige') + '" aria-describedby="bmf-' + nombre + '-e"></select></span>' +
       '<p class="bmf-error" id="bmf-' + nombre + '-e" role="alert"></p></div>';
+  }
+  /* ---------- campos de datos ----------
+     Como Releasit: cada campo es un bloque «Campo de datos» que la tienda muestra u oculta, ordena, nombra y pone a lo ancho o a la
+     mitad (dos seguidos a la mitad van lado a lado). Sin bloques, salen los de siempre con las opciones de la sección. Nombre,
+     apellido (o los dos en uno), celular, región, ciudad y dirección siempre se piden: si faltan, van al final. */
+  function listaCampos() {
+    // Se llama al cargar, antes de que corran las demás asignaciones: sus listas van aquí adentro.
+    var CLAVES_CAMPO = ['nombre', 'apellido', 'nombre_completo', 'telefono', 'departamento', 'ciudad', 'direccion', 'complemento', 'correo', 'texto'];
+    var SIEMPRE = ['nombre', 'apellido', 'nombre_completo', 'telefono', 'departamento', 'ciudad', 'direccion'];
+    var ic = CFG.iconos_campos !== false, l;
+    var propios = (CFG.datos_campos || []).filter(function (x) { return x && CLAVES_CAMPO.indexOf(x.clave) >= 0; });
+    if (propios.length) l = propios.map(function (x) { var y = {}; for (var k in x) y[k] = x[k]; if (y.icono == null) y.icono = ic; return y; });
+    else {
+      var correo = CFG.correo || 'opcional';
+      l = (CFG.apellido === 'junto' ? [{ clave: 'nombre_completo' }] : [{ clave: 'nombre', ancho: 'mitad' }, { clave: 'apellido', ancho: 'mitad' }])
+        .concat([{ clave: 'telefono' }, { clave: 'departamento', ancho: 'mitad' }, { clave: 'ciudad', ancho: 'mitad' }, { clave: 'direccion' },
+          { clave: 'complemento', requerido: CFG.complemento === 'obligatorio' ? 'obligatorio' : 'opcional' }])
+        .concat((CFG.campos || []).map(function (x) { return { clave: 'texto', etiqueta: x.etiqueta, ejemplo: x.ejemplo, requerido: x.obligatorio ? 'obligatorio' : 'opcional' }; }))
+        .concat(correo === 'oculto' ? [] : [{ clave: 'correo', requerido: correo === 'obligatorio' ? 'obligatorio' : 'opcional' }]);
+      l.forEach(function (x) { x.icono = ic; });
+    }
+    // «Datos adicionales para la transportadora» (complemento) sale siempre, salvo que la tienda lo oculte con su bloque: armar la
+    // lista con bloques y no agregarlo no lo quita (2026-12-02: barrio, apartamento y referencias son de la guía de Dropi).
+    var ocultos = {};
+    l.forEach(function (x) { if (x.visible === false) ocultos[x.clave] = 1; });
+    l = l.filter(function (x) { return x.visible !== false || SIEMPRE.indexOf(x.clave) >= 0; });
+    var completo = l.some(function (x) { return x.clave === 'nombre_completo'; }), vistos = {}, textos = 0;
+    l = l.filter(function (x) {
+      if (completo && (x.clave === 'nombre' || x.clave === 'apellido')) return false;
+      if (x.clave === 'texto') { if (!String(x.etiqueta || '').trim() || textos >= 5) return false; x.n = textos++; return true; }
+      if (vistos[x.clave]) return false;
+      vistos[x.clave] = 1; return true;
+    });
+    (completo ? ['nombre_completo'] : ['nombre', 'apellido']).concat(['telefono', 'departamento', 'ciudad', 'direccion']).forEach(function (k) {
+      if (!vistos[k]) l.push({ clave: k, icono: ic });
+    });
+    if (!vistos.complemento && !ocultos.complemento) {
+      var dir = -1;
+      l.forEach(function (x, i) { if (x.clave === 'direccion') dir = i; });
+      l.splice(dir + 1, 0, { clave: 'complemento', icono: ic, requerido: CFG.complemento === 'obligatorio' ? 'obligatorio' : 'opcional' });
+    }
+    l.forEach(function (x) { if (SIEMPRE.indexOf(x.clave) >= 0) x.requerido = 'obligatorio'; x.min = Number(x.min) || 0; x.max = Number(x.max) || 0; });
+    return l;
+  }
+  var ICONOS_CAMPO = {
+    persona: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+    telefono: '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+    lugar: '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+    casa: '<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/>',
+    edificio: '<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M10 21v-4h4v4"/>',
+    correo: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+    lapiz: '<path d="M4 20h4L19 9l-4-4L4 16z"/>'
+  };
+  var ICONO_DE = { nombre: 'persona', apellido: 'persona', nombre_completo: 'persona', telefono: 'telefono', departamento: 'lugar', ciudad: 'lugar',
+    direccion: 'casa', complemento: 'edificio', correo: 'correo', texto: 'lapiz' };
+  function iconoCampo(n) {
+    return ICONOS_CAMPO[n] ? '<svg class="bmf-campo__icono" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONOS_CAMPO[n] + '</svg>' : '';
+  }
+  function htmlCampo(x) {
+    var niveles = PAIS.direccion.niveles, dirs = PAIS.direccion.campos, opc = x.requerido === 'opcional', ic = x.icono ? ICONO_DE[x.clave] : '';
+    var largo = function (def) { return ' maxlength="' + (x.max > 0 ? Math.min(x.max, def) : def) + '"'; };
+    var ph = function (def, et) { var p = x.ejemplo || def || (OCULTAS ? et : ''); return p ? ' placeholder="' + esc(p) + '"' : ''; };
+    var req = opc ? '' : ' required', et;
+    switch (x.clave) {
+      // De fábrica, los nombres y ejemplos del formulario de Releasit de Cosmos (2026-12-02): «Nombre» con «Ejemplo: Oscar»,
+      // «Celular con WhatsApp» con «Ejemplo: 3102334223»… La tienda cambia el nombre y el «Texto dentro del campo» de cada uno.
+      case 'nombre': et = x.etiqueta || 'Nombre'; return campo('nombre', et, 'type="text" autocomplete="given-name"' + largo(60) + ph('Ejemplo: Oscar', et) + ' required', false, ic);
+      case 'apellido': et = x.etiqueta || 'Apellido'; return campo('apellido', et, 'type="text" autocomplete="family-name"' + largo(60) + ph('Ejemplo: Ospina', et) + ' required', false, ic);
+      case 'nombre_completo': et = x.etiqueta || 'Nombre y apellido'; return campo('nombre', et, 'type="text" autocomplete="name"' + largo(120) + ph('Ejemplo: Oscar Ospina', et) + ' required', false, ic);
+      case 'telefono': et = x.etiqueta || 'Celular con WhatsApp';
+        return campo('telefono', et, 'type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="16"' + ph('Ejemplo: ' + String(PAIS.telefono.ejemplo).replace(/\s/g, ''), et) + ' required', false, ic);
+      case 'departamento': et = x.etiqueta || niveles[0].etiqueta; return lista('departamento', et, ic, x.ejemplo || et);
+      case 'ciudad': et = x.etiqueta || niveles[1].etiqueta; return lista('ciudad', et, ic, x.ejemplo || et);
+      case 'direccion': et = x.etiqueta || dirs[0].etiqueta;
+        return campo('direccion', et, 'type="text" autocomplete="address-line1"' + largo(dirs[0].max) + ph('Ejemplo: ' + dirs[0].ejemplo, et) + ' required', false, ic);
+      case 'complemento': et = x.etiqueta || dirs[1].etiqueta;
+        return campo('complemento', et, 'type="text" autocomplete="address-line2"' + largo(dirs[1].max) + ph('Ejemplo: ' + dirs[1].ejemplo, et) + req, opc, ic);
+      case 'correo': et = x.etiqueta || 'Correo electrónico';
+        return campo('correo', et, 'type="email" autocomplete="email"' + largo(120) + ph('Ejemplo: oscarospina@gmail.com', et) + req, opc, ic);
+      default: return campoPropio(x, opc, req, ic, largo, ph);
+    }
+  }
+  /* Campo propio como en Releasit: texto, número, fecha, desplegable, selección única o casilla. Las opciones van separadas por
+     comas. Viaja a «Detalles adicionales» del pedido con su nombre. */
+  function campoPropio(x, opc, req, ic, largo, ph) {
+    var et = x.etiqueta, n = 'extra' + x.n, ops = String(x.opciones || '').split(',').map(function (o) { return o.trim(); }).filter(Boolean).slice(0, 30);
+    var err = '<p class="bmf-error" id="bmf-' + n + '-e" role="alert"></p>';
+    if (x.formato === 'lista' && ops.length) {
+      return '<div class="bmf-campo' + (ic ? ' bmf-campo--icono' : '') + '">' + etiquetaCampo(n, et, opc) + '<span class="bmf-campo__caja">' + iconoCampo(ic) +
+        '<select id="bmf-' + n + '" name="' + n + '"' + req + ' aria-describedby="bmf-' + n + '-e"><option value="">' + esc(x.ejemplo || (OCULTAS ? et : 'Elige')) + '</option>' +
+        ops.map(function (o) { return '<option value="' + esc(o) + '">' + esc(o) + '</option>'; }).join('') + '</select></span>' + err + '</div>';
+    }
+    if (x.formato === 'opciones' && ops.length) {
+      return '<fieldset class="bmf-campo bmf-opciones" aria-describedby="bmf-' + n + '-e"><legend>' + esc(et) +
+        (opc ? ' <span class="bmf-opc">(opcional)</span>' : ' <span class="bmf-req" aria-hidden="true">*</span>') + '</legend>' +
+        ops.map(function (o, i) { return '<label class="bmf-casilla"><input type="radio" name="' + n + '" value="' + esc(o) + '"' + (i ? '' : ' id="bmf-' + n + '"') + req + '><span>' + esc(o) + '</span></label>'; }).join('') +
+        err + '</fieldset>';
+    }
+    if (x.formato === 'casilla') {
+      return '<div class="bmf-campo"><label class="bmf-casilla"><input type="checkbox" id="bmf-' + n + '" name="' + n + '" value="Sí"' + req + ' aria-describedby="bmf-' + n + '-e"><span>' + esc(et) +
+        (opc ? '' : ' <span class="bmf-req" aria-hidden="true">*</span>') + '</span></label>' + err + '</div>';
+    }
+    if (x.formato === 'fecha') return campo(n, et, 'type="date" data-bmf-extra="' + x.n + '"' + req, opc, ic);
+    if (x.formato === 'numero') return campo(n, et, 'type="text" inputmode="numeric"' + largo(40) + ' data-bmf-extra="' + x.n + '"' + ph(et, et) + req, opc, ic);
+    return campo(n, et, 'type="text"' + largo(200) + ' data-bmf-extra="' + x.n + '"' + ph(et, et) + req, opc, ic);
+  }
+  function htmlCampos() {
+    var out = '', i = 0;
+    while (i < CAMPOS.length) {
+      var a = CAMPOS[i], b = CAMPOS[i + 1];
+      if (a.ancho === 'mitad' && b && b.ancho === 'mitad') { out += '<div class="bmf__fila">' + htmlCampo(a) + htmlCampo(b) + '</div>'; i += 2; }
+      else { out += htmlCampo(a); i++; }
+    }
+    return out;
   }
   /* Partes del formulario en el orden que decide la tienda o la página (`orden`), con los bloques de texto e imagen donde se
      pusieron (`piezas`, cada una «antes de» una parte o al final). Una parte que falta en el orden va después, en el de fábrica. */
@@ -231,8 +370,19 @@
     var pedido = String(CFG.orden || '').split(',').map(function (x) { return x.trim(); }).filter(function (x, i, a) { return PARTES.indexOf(x) >= 0 && a.indexOf(x) === i; });
     return pedido.concat(PARTES.filter(function (x) { return pedido.indexOf(x) < 0; }));
   }
+  /* La imagen de un bloque: la elegida de Files o cualquier enlace público https (el CDN de Shopify u otro). Sin ninguna, en la
+     tienda no sale nada; en la vista previa, un recuadro que dice dónde va. */
+  function enlaceImagen(u) {
+    u = String(u || '').trim();
+    return /^https:\/\/[^\s"'<>]{4,1000}$/i.test(u) ? u : '';
+  }
   function pieza(x) {
-    if (x.tipo === 'imagen') return x.imagen ? '<img class="bmf__imagen bmf-pieza" src="' + esc(x.imagen) + '" alt="" loading="lazy">' : '';
+    if (x.tipo === 'imagen') {
+      var src = x.imagen || enlaceImagen(x.enlace);
+      if (src) return '<img class="bmf__imagen bmf-pieza" src="' + esc(src) + '" alt="" loading="lazy">';
+      return VISTA ? '<div class="bmf-pieza bmf-pieza--hueco" role="img" aria-label="Imagen sin elegir"><b>Tu imagen aquí</b>' +
+        '<span>Elige una foto de tu tienda o pega el enlace de la imagen. En la tienda no sale hasta que tenga imagen.</span></div>' : '';
+    }
     if (!x.titulo && !x.texto) return '';
     var estilo = (x.fondo ? 'background:' + esc(x.fondo) + ';' : '') + (x.color ? 'color:' + esc(x.color) + ';' : '');
     return '<div class="bmf-pieza bmf-pieza--texto bmf-pieza--' + (x.alineacion === 'izquierda' ? 'izquierda' : 'centro') + (x.fondo ? ' bmf-pieza--fondo' : '') + '"' +
@@ -241,7 +391,37 @@
       (x.texto ? '<p class="bmf-pieza__texto" data-bmf-variable="' + esc(x.texto) + '"></p>' : '') + '</div>';
   }
   function piezasEn(lugar) { return (CFG.piezas || []).filter(function (x) { return (x.posicion || 'datos') === lugar; }).map(pieza).join(''); }
-  function armarPartes(f) { return ordenPartes().map(function (k) { return piezasEn(k) + f[k](); }).join('') + piezasEn('final'); }
+  /* Casillas y regalos van en «extras» salvo que la tienda los ponga en otro lugar (p. ej. justo antes del botón, como el envío
+     prioritario de Releasit). Los bloques de código, igual: un hueco que se llena con su HTML al construir. */
+  function extrasEn(lugar) {
+    return (CFG.casillas || []).map(function (c, i) { return (c.posicion || 'extras') === lugar ? htmlCasilla(c, i) : ''; }).join('') +
+      (CFG.regalos || []).map(function (g) { return (g.posicion || 'extras') === lugar ? htmlRegalo(g) : ''; }).join('');
+  }
+  function codigosEn(lugar) {
+    return (CFG.codigos || []).map(function (x) { return (x.posicion || 'final') === lugar ? '<div class="bmf-propio" data-bmf-codigo-aqui="' + Number(x.n) + '"></div>' : ''; }).join('');
+  }
+  function armarPartes(f) {
+    return ordenPartes().map(function (k) { return piezasEn(k) + (k === 'extras' ? '' : extrasEn(k)) + codigosEn(k) + f[k](); }).join('') +
+      piezasEn('final') + extrasEn('final') + codigosEn('final');
+  }
+  function estiloExtra(x) {
+    var e = x.estilo === 'destacada' || x.estilo === 'animada' ? x.estilo : '';
+    var st = (x.fondo ? '--bmf-extra-fondo:' + esc(x.fondo) + ';' : '') + (x.borde ? '--bmf-extra-borde:' + esc(x.borde) + ';' : '');
+    return { clase: e ? ' bmf-extra--destacada' + (e === 'animada' ? ' bmf-extra--animada' : '') : '', style: st ? ' style="' + st + '"' : '' };
+  }
+  function htmlCasilla(c, i) {
+    var e = estiloExtra(c), precio = dinero(precioCasilla(c)), foto = c.imagen || (c.producto && c.producto.imagen);
+    var propio = c.casilla_texto ? conVariables(c.casilla_texto, { titulo: c.titulo, title: c.titulo, precio: precio, price: precio }) : '';
+    return '<label class="bmf-extra' + e.clase + '"' + e.style + '><input type="checkbox" data-bmf-casilla="' + i + '"' + (c.marcada ? ' checked' : '') + '>' +
+      (foto ? '<img src="' + esc(foto) + '" alt="" width="40" height="40" loading="lazy">' : '') +
+      '<span class="bmf-extra__txt"><b>' + esc(propio || c.titulo) + '</b>' + (c.texto ? '<small>' + esc(c.texto) + '</small>' : '') + '</span>' +
+      (propio ? '' : '<b class="bmf-extra__precio">+ ' + precio + (c.producto && c.descuento && c.producto.precio ? '<s>' + dinero(c.producto.precio) + '</s>' : '') + '</b>') + '</label>';
+  }
+  function htmlRegalo(g) {
+    var e = estiloExtra(g);
+    return '<div class="bmf-regalo' + e.clase + '"' + e.style + '>' + (g.imagen ? '<img src="' + esc(g.imagen) + '" alt="" width="40" height="40" loading="lazy">' : '<span class="bmf-regalo__icono" aria-hidden="true">🎁</span>') +
+      '<span class="bmf-extra__txt"><b>' + esc(g.titulo) + '</b>' + (g.texto ? '<small>' + esc(g.texto) + '</small>' : '') + '</span><b class="bmf-regalo__gratis">' + esc((CFG.metodo_envio || {}).gratis_texto || 'Gratis') + '</b></div>';
+  }
   /* Íconos de botón (como Releasit: camión, carrito, bolsa, WhatsApp, candado). Dibujados aquí: sin fuentes ni archivos externos. */
   var ICONOS = {
     camion: '<path d="M3 6h11v9H3zM14 9h4l3 3v3h-7z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>',
@@ -264,12 +444,63 @@
     if (c && c.producto && c.producto.precio) return Math.round(c.producto.precio * (100 - (Number(c.descuento) || 0)) / 100 / paso) * paso;
     return Math.round((Number(c && c.precio) || 0) * 100);
   }
-  function construir() {
-    var niveles = PAIS.direccion.niveles, campos = PAIS.direccion.campos, correo = CFG.correo || 'opcional';
-    (CFG.campos || []).forEach(function (x, i) {
-      REGLAS['extra' + i] = function (v) { return !x.obligatorio || v.trim() ? '' : 'Escribe ' + String(x.etiqueta).toLowerCase() + '.'; };
+  /* ---------- código propio de la tienda (HTML, CSS y JavaScript) ----------
+     El HTML de un bloque admite variables ({producto}, {total}…): cada texto con una queda como hueco que se repinta cuando la
+     persona elige. El JavaScript va como texto en la página y corre aquí, una vez, con `bmf` (su lugar, el total y los eventos). */
+  function conHuecos(frag) {
+    var w = document.createTreeWalker(frag, NodeFilter.SHOW_TEXT, null), nodos = [], n;
+    while ((n = w.nextNode())) if (/\{[a-z_]+\}/.test(n.nodeValue) && !(n.parentNode && /^(STYLE|SCRIPT)$/.test(n.parentNode.nodeName))) nodos.push(n);
+    nodos.forEach(function (t) { var sp = document.createElement('span'); sp.setAttribute('data-bmf-variable', t.nodeValue); sp.textContent = conVariables(t.nodeValue); t.parentNode.replaceChild(sp, t); });
+    return frag;
+  }
+  var ESCUCHAS = { abrir: [], cambio: [], enviado: [] };
+  function emitir(ev, dato) { (ESCUCHAS[ev] || []).forEach(function (fn) { try { fn(dato); } catch (e) { /* el código de la tienda nunca frena el pedido */ } }); }
+  function contexto(lugar, extra) {
+    var c = { raiz: lugar, formulario: dialogo, total: function () { var t = estado ? total() : null; return t ? { total: t.neto / 100, productos: t.productos / 100, ahorro: t.ahorro / 100, cantidad: estado.lineas.length } : null; },
+      valores: function () { return valores(); }, on: function (ev, fn) { if (ESCUCHAS[ev] && typeof fn === 'function') ESCUCHAS[ev].push(fn); } };
+    for (var k in (extra || {})) c[k] = extra[k];
+    return c;
+  }
+  var nCodigo = 0;
+  function correrJs(clave, ctx) {
+    var fuente = raiz.querySelector('script[data-bmf-js="' + clave + '"]');
+    if (!fuente || !String(fuente.textContent).trim()) return;
+    var id = 'c' + (++nCodigo);
+    window.BMFormularioCodigo = window.BMFormularioCodigo || {};
+    window.BMFormularioCodigo[id] = ctx;
+    var sc = document.createElement('script');
+    if (NONCE) sc.nonce = NONCE;
+    sc.textContent = '(function (bmf) {\ntry {\n' + fuente.textContent + '\n} catch (e) { console.warn("bm-formulario: código propio", e); }\n})(window.BMFormularioCodigo[' + JSON.stringify(id) + ']);';
+    document.head.appendChild(sc);
+    sc.parentNode.removeChild(sc);
+  }
+  function correrCodigos() {
+    correrJs('propio', contexto(dialogo.querySelector('form')));
+    (CFG.codigos || []).forEach(function (x) {
+      var lugar = dialogo.querySelector('[data-bmf-codigo-aqui="' + Number(x.n) + '"]');
+      if (lugar) correrJs('codigo-' + Number(x.n), contexto(lugar));
     });
-    var h = '<dialog class="bmf' + (CFG.estilo === 'centro' ? ' bmf--centro' : '') + '" aria-labelledby="bmf-titulo">' +
+  }
+  function construir() {
+    // Reglas de cada campo: las del país, más el largo mínimo y el texto de error que puso la tienda en su bloque.
+    CAMPOS.forEach(function (x) {
+      var nombre = x.clave === 'nombre_completo' ? 'nombre' : x.clave === 'texto' ? 'extra' + x.n : x.clave;
+      var elige = x.clave === 'texto' && /^(lista|opciones|casilla|fecha)$/.test(x.formato || '');
+      var base = x.clave === 'texto' ? function (v) {
+        if (x.requerido === 'opcional' || v.trim()) return x.formato === 'numero' && v.trim() && !/^\d+$/.test(v.trim()) ? 'Escribe solo números.' : '';
+        return x.formato === 'casilla' ? 'Marca la casilla.' : (elige ? 'Elige ' : 'Escribe ') + String(x.etiqueta).toLowerCase() + '.';
+      } : REGLAS[nombre];
+      if (!base) return;
+      var esLista = x.clave === 'departamento' || x.clave === 'ciudad' || elige;
+      REGLAS[nombre] = function (v) {
+        var t = String(v || '').trim();
+        if (x.requerido === 'opcional' && !t) return '';
+        var m = base(v);
+        if (!m && !esLista && x.min > 0 && t.length < x.min) m = 'Escribe al menos ' + x.min + ' caracteres.';
+        return m && x.error ? x.error : m;
+      };
+    });
+    var h = '<dialog class="bmf' + (CFG.estilo === 'centro' ? ' bmf--centro' : '') + (OCULTAS ? ' bmf--sin-etiquetas' : '') + '" aria-labelledby="bmf-titulo">' +
       '<form class="bmf__caja" novalidate>' +
       (CFG.contador && CFG.contador.activo ? '<p class="bmf__contador bmf__contador--' + esc(CFG.contador.estilo || 'franja') + '" data-bmf-contador role="timer" aria-live="off"' +
         (CFG.contador.color ? ' style="--bmf-contador:' + esc(CFG.contador.color) + '"' : '') + '></p>' : '') +
@@ -283,17 +514,7 @@
       '<fieldset class="bmf__ofertas" data-bmf-ofertas><legend class="bmf-oculto">Elige tu oferta</legend></fieldset>' +
       '<p class="bmf__oferta-nota" data-bmf-oferta-nota hidden></p>' +
               '<div class="bmf__unidades" data-bmf-unidades></div>'); },
-        extras: function () { return ((CFG.casillas || []).map(function (c, i) {
-                return '<label class="bmf-extra"><input type="checkbox" data-bmf-casilla="' + i + '"' + (c.marcada ? ' checked' : '') + '>' +
-                  ((c.imagen || (c.producto && c.producto.imagen)) ? '<img src="' + esc(c.imagen || c.producto.imagen) + '" alt="" width="40" height="40" loading="lazy">' : '') +
-                  '<span class="bmf-extra__txt"><b>' + esc(c.titulo) + '</b>' + (c.texto ? '<small>' + esc(c.texto) + '</small>' : '') + '</span>' +
-                  '<b class="bmf-extra__precio">+ ' + dinero(precioCasilla(c)) +
-            (c.producto && c.descuento && c.producto.precio ? '<s>' + dinero(c.producto.precio) + '</s>' : '') + '</b></label>';
-              }).join('') +
-              (CFG.regalos || []).map(function (g) {
-                return '<div class="bmf-regalo">' + (g.imagen ? '<img src="' + esc(g.imagen) + '" alt="" width="40" height="40" loading="lazy">' : '<span class="bmf-regalo__icono" aria-hidden="true">🎁</span>') +
-                  '<span class="bmf-extra__txt"><b>' + esc(g.titulo) + '</b>' + (g.texto ? '<small>' + esc(g.texto) + '</small>' : '') + '</span><b class="bmf-regalo__gratis">' + esc((CFG.metodo_envio || {}).gratis_texto || 'Gratis') + '</b></div>';
-              }).join('')); },
+        extras: function () { return extrasEn('extras'); },
         codigo: function () { return ((CFG.codigo && CFG.codigo.activo ? '<div class="bmf__codigo" data-bmf-codigo>' +
                 '<button type="button" class="bmf__codigo-abrir" data-bmf-codigo-abrir aria-expanded="false">' + esc(CFG.codigo.texto || '¿Tienes un código de descuento?') + '</button>' +
                 '<div class="bmf__codigo-fila" hidden><label class="bmf-oculto" for="bmf-codigo">Código de descuento</label>' +
@@ -302,22 +523,11 @@
                 '<p class="bmf-error" id="bmf-codigo-e" role="alert"></p><p class="bmf__codigo-ok" data-bmf-codigo-ok hidden></p></div>' : '')); },
         resumen: function () { return ('<div class="bmf__resumen" data-bmf-resumen aria-live="polite"></div>'); },
         datos: function () { return ('<h3 class="bmf__datos" data-bmf-texto="datos_titulo" data-bmf-defecto="¿A dónde te lo enviamos?"></h3>' +
-              (junto ? campo('nombre', 'Nombre y apellido', 'type="text" autocomplete="name" maxlength="120" required')
-                : '<div class="bmf__fila">' + campo('nombre', 'Nombre', 'type="text" autocomplete="given-name" maxlength="60" required') +
-                  campo('apellido', 'Apellido', 'type="text" autocomplete="family-name" maxlength="60" required') + '</div>') +
-              campo('telefono', 'Celular (WhatsApp)', 'type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="16" placeholder="' + esc(PAIS.telefono.ejemplo) + '" required') +
-              '<div class="bmf__fila">' + lista('departamento', niveles[0].etiqueta) + lista('ciudad', niveles[1].etiqueta) + '</div>' +
-              campo('direccion', campos[0].etiqueta, 'type="text" autocomplete="address-line1" maxlength="' + campos[0].max + '" placeholder="' + esc(campos[0].ejemplo) + '" required') +
-              campo('complemento', campos[1].etiqueta, 'type="text" autocomplete="address-line2" maxlength="' + campos[1].max + '" placeholder="' + esc(campos[1].ejemplo) + '"' +
-                (complementoOpcional ? '' : ' required'), complementoOpcional) +
-              (CFG.campos || []).map(function (x, i) {
-                return campo('extra' + i, x.etiqueta, 'type="text" maxlength="200" data-bmf-extra="' + i + '"' + (x.ejemplo ? ' placeholder="' + esc(x.ejemplo) + '"' : '') + (x.obligatorio ? ' required' : ''), !x.obligatorio);
-              }).join('') +
-              (correo === 'oculto' ? '' : campo('correo', 'Correo', 'type="email" autocomplete="email" maxlength="120" placeholder="tucorreo@ejemplo.com"' + (correo === 'obligatorio' ? ' required' : ''), correo === 'opcional')) +
+              htmlCampos() +
               // Consentimiento de marketing (como Releasit): suscribe al cliente a correos y SMS de la tienda en Shopify. Los avisos del
               // pedido no dependen de esta casilla. Nace sin marcar salvo que la tienda decida otra cosa.
               (CFG.marketing && CFG.marketing.mostrar ? '<label class="bmf-casilla"><input type="checkbox" name="acepta_marketing"' + (CFG.marketing.marcada ? ' checked' : '') + '>' +
-                '<span>' + esc(CFG.marketing.texto || 'Acepto recibir notificaciones de pedidos, nuevos productos y ofertas') + '</span></label>' : '')); },
+                '<span>' + esc(CFG.marketing.texto || 'Acepto recibir notificaciones de mi pedido, nuevos productos y ofertas') + '</span></label>' : '')); },
         boton: function () { return ('<p class="bmf__mensaje" data-bmf-mensaje role="status" aria-live="polite"></p>' +
               '<button type="submit" class="bmf__boton' + claseBoton(CFG.boton) + '" data-bmf-enviar><span class="bmf__boton-linea">' + icono(CFG.boton && CFG.boton.icono) + '<span data-bmf-boton-texto data-bmf-texto="boton" data-bmf-defecto="Confirmar pedido"></span><b data-bmf-boton-total></b></span>' +
         (CFG.boton && CFG.boton.subtexto ? '<small class="bmf__boton-sub" data-bmf-boton-sub></small>' : '') + '</button>' +
@@ -339,7 +549,11 @@
     dialogo.style.cssText = raiz.getAttribute('style') || '';
     document.body.appendChild(dialogo);
     var propio = raiz.querySelector('template[data-bmf-propio]');
-    if (propio) dialogo.querySelector('[data-bmf-propio-aqui]').appendChild(propio.content.cloneNode(true));
+    if (propio) dialogo.querySelector('[data-bmf-propio-aqui]').appendChild(conHuecos(propio.content.cloneNode(true)));
+    Array.prototype.forEach.call(dialogo.querySelectorAll('[data-bmf-codigo-aqui]'), function (n) {
+      var t = raiz.querySelector('template[data-bmf-codigo="' + n.getAttribute('data-bmf-codigo-aqui') + '"]');
+      if (t) n.appendChild(conHuecos(t.content.cloneNode(true)));
+    });
     dialogo.addEventListener('click', function (e) {
       if (e.target === dialogo || e.target.closest('[data-bmf-cerrar]')) cerrar();
       if (e.target.closest('[data-bmf-espera-si]')) return responderEspera(true);
@@ -352,6 +566,16 @@
       if (e.target.closest('[data-bmf-no]')) return responderPaso(false);
       var mas = e.target.closest('[data-bmf-cant]');
       if (mas) return cambiarCantidadPaso(Number(mas.getAttribute('data-bmf-cant')));
+      var lb = e.target.closest('[data-bmf-libre]');
+      if (lb && LIBRE) {
+        var paso = Number(lb.getAttribute('data-bmf-libre')), n = Math.max(1, Math.min(LIBRE, estado.lineas.length + paso));
+        while (estado.lineas.length < n) estado.lineas.push(estado.lineas[estado.lineas.length - 1] || P.inicial);
+        estado.lineas.length = n;
+        pintarOfertas(); pintarUnidades(); pintarResumen(); revalidarCodigo(); sincronizarCarrito(); programarAbandono(); aPagina();
+        var otra = dialogo.querySelector('[data-bmf-libre="' + paso + '"]');
+        (otra && !otra.disabled ? otra : dialogo.querySelector('[data-bmf-libre="' + -paso + '"]')).focus();
+        return;
+      }
       var of = e.target.closest('[data-bmf-oferta]');
       if (of) { fijarOferta(Number(of.getAttribute('data-bmf-oferta'))); pintarOfertas(); pintarUnidades(); pintarResumen(); revalidarCodigo(); sincronizarCarrito(); programarAbandono(); }
     });
@@ -375,7 +599,7 @@
         var iu = Number(u);
         estado.lineas[iu] = op !== null ? varianteTrasCambio(P, estado.lineas[iu], Number(op), e.target.value) : e.target.value;
         conFoco(e.target, function () { if (iu === 0) pintarOfertas(); pintarUnidades(); });
-        pintarResumen(); revalidarCodigo(); sincronizarCarrito();
+        pintarResumen(); revalidarCodigo(); sincronizarCarrito(); aPagina();
       }
       var pu = e.target.getAttribute('data-bmf-paso-unidad');
       if (pu !== null && embudo) {
@@ -397,6 +621,7 @@
       enviar();
     });
     llenarDepartamentos();
+    correrCodigos();
   }
   /* Las ofertas de cantidad en uno de dos diseños (los decide la tienda o la página): «lista» (filas con su radio, como Releasit) o
      «tarjetas» (columnas con foto arriba, precio, «Ahorra X %» y «Seleccionar», como el diseño de Releasit Pro). `attr` distingue el
@@ -446,11 +671,24 @@
     unidades.classList.toggle('bmf__unidades--en-oferta', !!dentro);
     unidades.classList.toggle('bmf__unidades--bajo', !!(TARJETAS && VAR.en_oferta !== false));
   }
+  function htmlCantidad(n, attr, idTxt) {
+    var txt = esc(CFG.cantidad_libre.texto || 'Cantidad');
+    return '<div class="bmf-cantidad"><span class="bmf-cantidad__txt" id="' + idTxt + '">' + txt + '</span><span class="bmf-cantidad__control" role="group" aria-labelledby="' + idTxt + '">' +
+      '<button type="button" ' + attr + '="-1" aria-label="Quitar una"' + (n <= 1 ? ' disabled' : '') + '>−</button><output aria-live="polite">' + n + '</output>' +
+      '<button type="button" ' + attr + '="1" aria-label="Agregar una"' + (n >= LIBRE ? ' disabled' : '') + '>+</button></span></div>';
+  }
   function pintarOfertas() {
     var cont = dialogo.querySelector('[data-bmf-ofertas]'), o = ofertas();
     var eleccion = dialogo.querySelector('[data-bmf-eleccion]');
     // Con las ofertas en la página, el formulario solo muestra lo que eligió (con «Cambiar»).
     if (EN_PAGINA) { cont.hidden = true; pintarEleccion(eleccion); return; }
+    if (LIBRE) {
+      var n = estado.lineas.length;
+      cont.hidden = false;
+      cont.classList.remove('bmf__ofertas--tarjetas');
+      cont.innerHTML = '<legend class="bmf-oculto">' + esc(CFG.cantidad_libre.texto || 'Cantidad') + '</legend>' + htmlCantidad(n, 'data-bmf-libre', 'bmf-cant-txt');
+      return;
+    }
     if (o.length < 2) { cont.hidden = true; return; }
     cont.hidden = false;
     cont.classList.toggle('bmf__ofertas--tarjetas', TARJETAS);
@@ -477,33 +715,53 @@
     cont.innerHTML = estado.lineas.map(function (id, i) { return selectoresUnidad(P, id, i, estado.lineas.length, 'data-bmf-unidad', 'bmf-u'); }).join('');
   }
   function fotoElegida() { var v = variante(estado && estado.lineas[0]); return (v && v.imagen) || P.imagen; }
+  /* La fila del producto: con ofertas de cantidad en el formulario no sale (la oferta ya lo muestra). Si sale, lleva el precio con
+     los descuentos ya aplicados, el anterior tachado y el porcentaje que se ahorra. */
+  function conComparacion() { return (CFG.resumen || {}).comparacion !== false || (CFG.ofertas_estilo || {}).comparacion === true; }
   function pintarProducto(t) {
     var c = dialogo.querySelector('[data-bmf-producto]');
     if (!c) return;
-    var v = variante(estado.lineas[0]), foto = fotoElegida();
+    c.hidden = !EN_PAGINA && ofertas().length >= 2;
+    if (c.hidden) return;
+    var v = variante(estado.lineas[0]), foto = fotoElegida(), ref = conComparacion() ? t.antes : t.bruto;
+    var pct = ref > t.productos ? Math.round((ref - t.productos) * 100 / ref) : 0;
     c.innerHTML = '<span class="bmf__foto">' + (foto ? '<img src="' + esc(foto) + '" alt="" width="64" height="64" loading="lazy">' : '') +
       '<span class="bmf__cant" aria-label="' + estado.lineas.length + ' unidades">' + estado.lineas.length + '</span></span>' +
-      '<span class="bmf__nombre">' + esc(P.titulo) + (multi && v && estado.lineas.length === 1 ? '<small>' + esc(v.titulo) + '</small>' : '') + '</span>' +
-      '<b class="bmf__precio">' + dinero(t.neto) + '</b>';
+      '<span class="bmf__nombre">' + esc(P.titulo) + (multi && v && estado.lineas.length === 1 ? '<small>' + esc(v.titulo) + '</small>' : '') +
+      (pct ? '<span class="bmf__chip">−' + pct + ' %</span>' : '') + '</span>' +
+      '<span class="bmf__precio"><b>' + dinero(t.productos) + '</b>' + (pct ? '<s>' + dinero(ref) + '</s>' : '') + '</span>';
   }
+  /* Cada descuento dice de dónde sale (2026-12-02: «Descuento de la oferta» y «Descuento extra» se confundían). Una tienda que
+     guardó el nombre de antes sin cambiarlo ve el nuevo; uno escrito por ella se respeta. */
+  function nombreResumen(propio, viejo, nuevo) { return !propio || propio === viejo ? nuevo : propio; }
   function pintarResumen() {
     var t = total();
     pintarProducto(t);
     // Como el checkout de Releasit: subtotal, envío (opcional), descuentos en rojo y total; debajo, el método de envío.
     var R = CFG.resumen || {}, E = CFG.metodo_envio || {}, gratis = esc(E.gratis_texto || 'Gratis');
     var valorEnvio = t.envio ? dinero(t.envio) : gratis;
+    // Como Releasit: parte del precio de comparación de Shopify (si la tienda lo quiere) y muestra cada descuento en su línea.
+    var base = conComparacion() ? t.antes : t.bruto, ahorroTotal = base - t.productos + t.codigo;
+    var linea = function (etq, monto) {
+      return monto > 0 ? '<p class="bmf__descuento"><span>' + esc(etq) + ' <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21.4 11.6 12.4 2.6A2 2 0 0 0 11 2H4a2 2 0 0 0-2 2v7c0 .5.2 1 .6 1.4l9 9a2 2 0 0 0 2.8 0l7-7a2 2 0 0 0 0-2.8ZM6.5 8A1.5 1.5 0 1 1 6.5 5a1.5 1.5 0 0 1 0 3Z"/></svg></span><b>- ' + dinero(monto) + '</b></p>' : '';
+    };
+    var vals = valores(); vals.ahorro = ahorroTotal > 0 ? dinero(ahorroTotal) : '';
+    var R2 = R.ahorro === undefined || R.ahorro === null ? 'Ahorras {ahorro}' : R.ahorro;
     dialogo.querySelector('[data-bmf-resumen]').innerHTML =
       '<div class="bmf__cuenta">' +
-      '<p><span>' + esc(R.subtotal || 'Subtotal') + '</span><b>' + dinero(t.bruto) + '</b></p>' +
+      '<p><span>' + esc(R.subtotal || 'Subtotal') + '</span><b>' + dinero(base) + '</b></p>' +
       (R.envio ? '<p><span>' + esc(R.envio_texto || 'Envío') + '</span><b>' + valorEnvio + '</b></p>' : '') +
-      (t.ahorro > 0 ? '<p class="bmf__descuento"><span>' + esc(R.descuentos || 'Descuentos') + ' <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21.4 11.6 12.4 2.6A2 2 0 0 0 11 2H4a2 2 0 0 0-2 2v7c0 .5.2 1 .6 1.4l9 9a2 2 0 0 0 2.8 0l7-7a2 2 0 0 0 0-2.8ZM6.5 8A1.5 1.5 0 1 1 6.5 5a1.5 1.5 0 0 1 0 3Z"/></svg></span><b>- ' + dinero(t.ahorro) + '</b></p>' : '') +
+      linea(nombreResumen(R.oferta, 'Descuento de la oferta', 'Descuento del precio'), base - t.bruto) +
+      linea(nombreResumen(R.descuentos, 'Descuentos', 'Descuento por cantidad'), t.descOferta) +
+      linea(nombreResumen(R.extra, 'Descuento extra', 'Descuento especial'), t.descEspera) +
       (estado.codigo ? '<p class="bmf__descuento"><span>' + esc(estado.codigo.codigo) + '</span><b>' +
         (estado.codigo.tipo === 'envio_gratis' ? esc(E.gratis_texto || 'Envío gratis') : '- ' + dinero(t.codigo)) + '</b></p>' : '') +
       (CFG.casillas || []).map(function (c, i) {
         return estado.casillas && estado.casillas[i] ? '<p><span>' + esc(c.titulo) + '</span><b>' + dinero(precioCasilla(c)) + '</b></p>' : '';
       }).join('') +
       (CFG.regalos || []).map(function (g) { return '<p class="bmf__regalo-linea"><span>🎁 ' + esc(g.titulo) + '</span><b>' + gratis + '</b></p>'; }).join('') +
-      '<p class="bmf__total"><span>' + esc(R.total || 'Total') + '</span><b>' + dinero(t.neto) + '</b></p></div>' +
+      '<p class="bmf__total"><span>' + esc(R.total || 'Total') + '</span><b>' + dinero(t.neto) + '</b></p>' +
+      (R2 && ahorroTotal > 0 ? '<p class="bmf__ahorro">' + esc(conVariables(R2, vals)) + '</p>' : '') + '</div>' +
       (E.mostrar === false ? '' : '<p class="bmf__metodo-titulo">' + esc(E.titulo || 'Método de envío') + '</p>' +
         '<div class="bmf__metodo"><span class="bmf__metodo-radio" aria-hidden="true"></span>' +
         (E.icono ? '<img src="' + esc(E.icono) + '" alt="" width="28" height="28" loading="lazy">' : '') +
@@ -512,18 +770,19 @@
     var textoBoton = String((ofertas()[estado.oferta] || {}).boton || T.boton || '');
     dialogo.querySelector('[data-bmf-boton-total]').textContent = /\{(total|order_total)\}/.test(textoBoton) ? '' : ' · ' + dinero(t.neto);
     refrescarTextos();
+    emitir('cambio', { total: t.neto / 100 });
   }
   function llenarDepartamentos() {
     var sel = dialogo.querySelector('[name=departamento]');
     // País sin lista de respaldo (p. ej. El Salvador): espera la cobertura de la tienda.
     if (!LUGARES.length) { sel.innerHTML = '<option value="">' + (sinLugares ? 'No disponible' : 'Cargando…') + '</option>'; sel.disabled = true; llenarCiudades('', ''); return; }
     sel.disabled = false;
-    sel.innerHTML = '<option value="">Elige</option>' + LUGARES.map(function (d) { return '<option value="' + esc(d.c) + '">' + esc(d.n) + '</option>'; }).join('');
+    sel.innerHTML = '<option value="">' + esc(sel.getAttribute('data-bmf-vacio') || 'Elige') + '</option>' + LUGARES.map(function (d) { return '<option value="' + esc(d.c) + '">' + esc(d.n) + '</option>'; }).join('');
     llenarCiudades('', '');
   }
   function llenarCiudades(codigo, elegida) {
     var sel = dialogo.querySelector('[name=ciudad]'), d = LUGARES.filter(function (x) { return x.c === codigo; })[0];
-    sel.innerHTML = '<option value="">Elige</option>' +
+    sel.innerHTML = '<option value="">' + esc(sel.getAttribute('data-bmf-vacio') || 'Elige') + '</option>' +
       (d ? d.ciudades.map(function (c) {
         return '<option value="' + esc(c.nombre) + '"' + (c.id ? ' data-id="' + esc(c.id) + '"' : '') + (c.nombre === elegida ? ' selected' : '') + '>' + esc(c.nombre) + '</option>';
       }).join('') : '');
@@ -610,7 +869,7 @@
       return v.trim().length >= PAIS.direccion.campos[1].min ? '' : 'Escribe barrio, apartamento o una referencia.';
     },
     correo: function (v) {
-      if (!v.trim()) return CFG.correo === 'obligatorio' ? 'Escribe tu correo.' : '';
+      if (!v.trim()) return correoObligatorio ? 'Escribe tu correo.' : '';
       return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : 'Revisa el correo.';
     }
   };
@@ -625,10 +884,18 @@
     e.textContent = msg || '';
     c.setAttribute('aria-invalid', msg ? 'true' : 'false');
   }
+  /* El valor de un campo por su nombre: de una lista de opciones, la marcada; de una casilla, «Sí» si está marcada. */
+  function valorCampo(raizCampos, n) {
+    var c = raizCampos.querySelector('[name="' + n + '"]');
+    if (!c) return '';
+    if (c.type === 'radio') { var k = raizCampos.querySelector('[name="' + n + '"]:checked'); return k ? k.value : ''; }
+    if (c.type === 'checkbox') return c.checked ? (c.value || 'Sí') : '';
+    return c.value || '';
+  }
   function validar(nombre) {
     var c = dialogo.querySelector('[name=' + nombre + ']');
     if (!c) return '';
-    var m = REGLAS[nombre](c.value || '');
+    var m = REGLAS[nombre](valorCampo(dialogo, nombre));
     marcar(nombre, m);
     return m;
   }
@@ -642,14 +909,26 @@
     var elegida = -1;
     if (idx >= 1 && idx <= o.length) elegida = idx - 1;
     else if (cant >= 1) o.forEach(function (x, i) { if (elegida < 0 && x.cantidad === cant) elegida = i; });
+    // Si en la página puso 2 o más en el selector de cantidad del tema, abre en la oferta de esa cantidad (si la hay).
+    var qp = cantidadDePagina();
+    if (elegida < 0 && qp > 1) o.forEach(function (x, i) { if (elegida < 0 && x.cantidad === qp) elegida = i; });
     if (elegida < 0) o.forEach(function (x, i) { if (elegida < 0 && x.destacada) elegida = i; });
     if (EN_PAGINA && pag) elegida = pag.oferta;
-    var url = new URLSearchParams(location.search).get('variant');
-    var inicial = (boton && boton.getAttribute('data-variant-id')) || (variante(url) ? url : P.inicial);
+    // La talla y el color que ya eligió en la página (nuestro selector, el del tema o ?variant=) son los de la primera unidad; las
+    // demás de la oferta salen igual y la persona las cambia.
+    var inicial = (boton && variante(boton.getAttribute('data-variant-id')) && boton.getAttribute('data-variant-id')) || varianteDePagina();
     estado = { clave: nuevaClave(), oferta: 0, lineas: [], codigo: null, downsell: 0,
       casillas: (CFG.casillas || []).map(function (c, i) { var x = dialogo.querySelector('[data-bmf-casilla="' + i + '"]'); if (x) x.checked = !!c.marcada; return !!c.marcada; }) };
     fijarOferta(Math.max(0, elegida), inicial);
     estado.lineas = EN_PAGINA && pag ? pag.lineas.slice() : estado.lineas.map(function () { return inicial; });
+    if (LIBRE) {
+      // Lo que ya eligió en la página (nuestro selector con la talla y color de cada una, el de cantidad del tema o el del botón).
+      if (pag && !EN_PAGINA && pag.lineas.length) estado.lineas = pag.lineas.slice(0, LIBRE);
+      else {
+        var nq = Math.max(1, Math.min(LIBRE, cant >= 1 ? cant : qp));
+        while (estado.lineas.length < nq) estado.lineas.push(inicial);
+      }
+    }
     pintarOfertas(); pintarUnidades(); pintarResumen();
     sincronizarCarrito();
     var previos = CFG.recordar ? guardado(localStorage, CLAVE_DATOS) : null;
@@ -672,6 +951,7 @@
     pintarCodigo('');
     iniciarContador();
     pixel('InitiateCheckout', datosPixel(total()), 'ic-' + estado.clave);
+    emitir('abrir', { total: total().neto / 100 });
     if (typeof dialogo.showModal === 'function') dialogo.showModal(); else dialogo.setAttribute('open', '');
     document.documentElement.classList.add('bmf-abierto');
     var primero = dialogo.querySelector('[name=nombre]');
@@ -723,22 +1003,52 @@
     var k = CFG.downsell;
     return !!(k && k.activo && estado && !estado.downsell && !embudo && !dialogo.querySelector('form').hidden && !guardado(sessionStorage, CLAVE_ESPERA) && !rechazoVigente());
   }
+  /* Diseño de fábrica como el «No te salgas» de Releasit: título, subtítulo, franja, sello con el descuento, pregunta, botón degradado
+     y «No, gracias». La tienda puede cambiar sus colores o reemplazarlo con su HTML, CSS y JavaScript (con variables). */
   function mostrarEspera() {
     guardar(sessionStorage, CLAVE_ESPERA, 1);
     var k = CFG.downsell, c = dialogo.querySelector('[data-bmf-espera]');
-    var antes = estado.downsell; estado.downsell = k.descuento; var conDesc = total(); estado.downsell = antes;
-    var vals = valores(); vals.descuento = k.descuento + ' %'; vals.total = dinero(conDesc.neto);
-    c.innerHTML = '<p class="bmf__espera-icono" aria-hidden="true">🎁</p><h3 id="bmf-espera-t">' + esc(conVariables(k.titulo || '¡Espera! Te damos {descuento} extra', vals)) + '</h3>' +
-      (k.texto ? '<p>' + esc(conVariables(k.texto, vals)) + '</p>' : '') +
-      (k.placa ? '<p class="bmf__espera-placa">' + esc(conVariables(k.placa, vals)) + '</p>' : '') +
-      '<button type="button" class="bmf__boton" data-bmf-espera-si>' + esc(conVariables(k.si || 'Quiero mi descuento', vals)) + '</button>' +
-      '<button type="button" class="bmf__no" data-bmf-espera-no>' + esc(conVariables(k.no || 'No, gracias', vals)) + '</button>';
+    var antes = estado.downsell; estado.downsell = valorEspera(); var conDesc = total(); estado.downsell = antes;
+    var vals = valores(); vals.descuento = textoEspera(); vals.total = dinero(conDesc.neto); vals.ahorro = dinero(conDesc.descEspera);
+    var txt = function (x, def) { return esc(conVariables(x || def || '', vals)); };
+    var propio = raiz.querySelector('template[data-bmf-espera-propio]');
+    c.className = 'bmf__espera bmf-espera' + (propio ? ' bmf-espera--propio' : k.diseno === 'simple' ? '' : ' bmf-espera--estrella');
+    c.style.cssText = (k.color_1 ? '--bmf-espera-1:' + k.color_1 + ';' : '') + (k.color_2 ? '--bmf-espera-2:' + k.color_2 + ';' : '');
+    var x = '<button type="button" class="bmf-espera__x" data-bmf-espera-no aria-label="Cerrar">&times;</button>';
+    if (propio) {
+      c.innerHTML = x;
+      var frag = propio.content.cloneNode(true), w = document.createTreeWalker(frag, NodeFilter.SHOW_TEXT, null), n;
+      while ((n = w.nextNode())) if (!(n.parentNode && /^(STYLE|SCRIPT)$/.test(n.parentNode.nodeName))) n.nodeValue = conVariables(n.nodeValue, vals);
+      c.appendChild(frag);
+      var t1 = c.querySelector('h1,h2,h3,h4'); if (t1 && !t1.id) t1.id = 'bmf-espera-t';
+    } else if (k.diseno === 'simple') {
+      c.innerHTML = x + '<p class="bmf__espera-icono" aria-hidden="true">🎁</p><h3 id="bmf-espera-t">' + txt(k.titulo, '¡Espera! Te damos {descuento} extra') + '</h3>' +
+        (k.subtitulo ? '<p class="bmf-espera__sub">' + txt(k.subtitulo) + '</p>' : '') +
+        (k.texto ? '<p>' + txt(k.texto) + '</p>' : '') +
+        (k.placa ? '<p class="bmf__espera-placa">' + txt(k.placa) + '</p>' : '') +
+        (k.pregunta ? '<p class="bmf-espera__pregunta">' + txt(k.pregunta) + '</p>' : '') +
+        '<button type="button" class="bmf__boton" data-bmf-espera-si>' + txt(k.si, 'Quiero mi descuento') + '</button>' +
+        '<button type="button" class="bmf__no" data-bmf-espera-no>' + txt(k.no, 'No, gracias') + '</button>';
+    } else {
+      var valor = k.tipo === 'monto' ? dinero(Math.round(valorEspera() * 100)) : valorEspera() + '%';
+      c.innerHTML = x + '<h3 id="bmf-espera-t" class="bmf-espera__titulo">' + txt(k.titulo, '¡Espera!') + '</h3>' +
+        (k.subtitulo ? '<p class="bmf-espera__sub">' + txt(k.subtitulo) + '</p>' : '') +
+        (k.placa ? '<p class="bmf-espera__placa">' + txt(k.placa) + '</p>' : '') +
+        '<div class="bmf-espera__sello" aria-hidden="true"><span><b>' + esc(valor) + '</b><small>DESCUENTO</small></span></div>' +
+        (k.texto ? '<p class="bmf-espera__texto">' + txt(k.texto) + '</p>' : '') +
+        (k.pregunta ? '<p class="bmf-espera__pregunta">' + txt(k.pregunta) + '</p>' : '') +
+        '<button type="button" class="bmf-espera__si" data-bmf-espera-si>' + icono(k.icono || 'camion') + '<span>' + txt(k.si, 'Completa tu pedido con {descuento} de descuento') + '</span></button>' +
+        '<button type="button" class="bmf-espera__no" data-bmf-espera-no>' + txt(k.no, 'No, gracias') + '</button>';
+    }
     c.hidden = false; c.focus();
+    correrJs('espera', contexto(c, { descuento: vals.descuento, aceptar: function () { responderEspera(true); }, salir: function () { responderEspera(false); } }));
   }
   function responderEspera(acepta) {
-    dialogo.querySelector('[data-bmf-espera]').hidden = true;
+    var c = dialogo.querySelector('[data-bmf-espera]');
+    if (c.hidden) return;
+    c.hidden = true;
     if (!acepta) { guardar(localStorage, CLAVE_ESPERA_NO, Date.now()); return cerrar(); }
-    estado.downsell = CFG.downsell.descuento;
+    estado.downsell = valorEspera();
     pintarOfertas(); pintarResumen(); revalidarCodigo();
     var primero = dialogo.querySelector('[aria-invalid="true"]') || dialogo.querySelector('[name=nombre]');
     if (primero) primero.focus();
@@ -889,7 +1199,7 @@
 
   /* El cuerpo del envío: lo mismo para el pedido y para el carrito abandonado. */
   function cuerpoEnvio() {
-    var f = dialogo.querySelector('form'), v = function (n) { var c = f.querySelector('[name=' + n + ']'); return c ? c.value.trim() : ''; };
+    var f = dialogo.querySelector('form'), v = function (n) { return valorCampo(f, n).trim(); };
     // Una línea por variante, en el orden en que se eligieron (la primera es la variante del envío).
     var lineas = agrupar();
     var o = ofertas()[estado.oferta], t = total(), nom = junto ? partirNombre(v('nombre')) : null;
@@ -905,7 +1215,7 @@
       casillas: (CFG.casillas || []).filter(function (c, i) { return estado.casillas[i]; }).map(function (c) { return String(c.titulo).slice(0, 80); }),
       regalos: (CFG.regalos || []).map(function (g) { return String(g.titulo).slice(0, 80); }),
       descuento_espera: estado.downsell || 0,
-      extras: (CFG.campos || []).reduce(function (m, x, i) { var val = v('extra' + i); if (val) m[String(x.etiqueta).slice(0, 40)] = val; return m; }, {}),
+      extras: CAMPOS.filter(function (x) { return x.clave === 'texto'; }).reduce(function (m, x) { var val = v('extra' + x.n); if (val) m[String(x.etiqueta).slice(0, 40)] = val; return m; }, {}),
       visita: visita(), total_mostrado: t.neto / 100, atribucion: guardado(sessionStorage, CLAVE_ATRIB) || {}, fbp: cookie('_fbp'), fbc: cookie('_fbc'),
       // Cookies de TikTok para la compra del servidor (solo si existen: la app las acepta desde el 2026-12-02).
       ttp: cookie('_ttp') || undefined, ttclid: cookie('ttclid') || undefined
@@ -920,7 +1230,7 @@
       var c = dialogo.querySelector('[name=' + errores[0][0] + ']'); if (c) c.focus();
       return;
     }
-    var f = dialogo.querySelector('form'), v = function (n) { var c = f.querySelector('[name=' + n + ']'); return c ? c.value.trim() : ''; };
+    var f = dialogo.querySelector('form'), v = function (n) { return valorCampo(f, n).trim(); };
     var t = total(), cuerpo = cuerpoEnvio();
     ultimoEnvio = cuerpo;
     if (CFG.recordar) guardar(localStorage, CLAVE_DATOS, { nombre: cuerpo.nombre, apellido: cuerpo.apellido, telefono: v('telefono'),
@@ -940,6 +1250,7 @@
         if (j.ok) {
           abandono.pedido = true; clearTimeout(abandono.reloj); vaciarCarrito();
           if (!j.dry) pixel('Purchase', datosPixel(t), cuerpo.clave);
+          emitir('enviado', { prueba: !!j.dry, total: t.neto / 100 });
           return listo(j);
         }
         // El servidor respondió y no lo recibió (datos, bloqueo, falla): el próximo intento es un envío nuevo. Solo sin respuesta
@@ -1021,16 +1332,20 @@
     avisarPaso('vista').catch(function () {});
   }
   function precioPaso(p) {
-    var bruto = 0, paso = Math.pow(10, 2 - PAIS.dinero.decimales);
-    embudo.lineas.forEach(function (id) { var v = p.producto.variantes.filter(function (x) { return String(x.id) === String(id); })[0]; bruto += v ? v.precio : 0; });
-    return { bruto: bruto, neto: Math.round(bruto * (100 - (p.descuento || 0)) / 100 / paso) * paso };
+    var bruto = 0, antes = 0, paso = Math.pow(10, 2 - PAIS.dinero.decimales);
+    embudo.lineas.forEach(function (id) {
+      var v = p.producto.variantes.filter(function (x) { return String(x.id) === String(id); })[0];
+      bruto += v ? v.precio : 0; antes += v ? Math.max(v.antes || 0, v.precio) : 0;
+    });
+    // `antes`: el precio de comparación de Shopify, si es mayor (como el resto del formulario); el que se cobra sale del precio real.
+    return { bruto: bruto, antes: antes, neto: Math.round(bruto * (100 - (p.descuento || 0)) / 100 / paso) * paso };
   }
   function pintarPaso(p) {
     var c = dialogo.querySelector('[data-bmf-embudo]'), conVariantes = !(p.producto.variantes.length === 1 && /default/i.test(p.producto.variantes[0].titulo || ''));
     var foto = p.imagen || p.producto.imagen;
     var pv = precioPaso(p), base = valores();
-    var vp = { producto: p.producto.titulo, precio: dinero(pv.neto), precio_antes: dinero(pv.bruto), descuento: p.descuento ? p.descuento + ' %' : '',
-      ahorro: pv.bruto > pv.neto ? dinero(pv.bruto - pv.neto) : '', cantidad: '1', nombre: base.nombre || '', total: base.total || '', oferta: '', variante: '' };
+    var vp = { producto: p.producto.titulo, precio: dinero(pv.neto), precio_antes: dinero(pv.antes), descuento: p.descuento ? p.descuento + ' %' : '',
+      ahorro: pv.antes > pv.neto ? dinero(pv.antes - pv.neto) : '', cantidad: '1', nombre: base.nombre || '', total: base.total || '', oferta: '', variante: '' };
     var tx = function (t, defecto) { return esc(conVariables(t || defecto, vp)); };
     var imgs = (p.imagenes || []).length ? p.imagenes : (foto ? [foto] : []), alt = tx(p.titulo, p.producto.titulo), tarjeta = p.formato === 'tarjeta' || !imgs.length;
     var medios = tarjeta ? '' : p.formato === 'carrusel' && imgs.length > 1
@@ -1043,7 +1358,7 @@
     c.innerHTML = '<p class="bmf__confirmado">✓ Tu pedido quedó registrado</p>' + medios +
       '<div class="bmf-paso' + (tarjeta ? '' : ' bmf-paso--imagen') + '">' +
       (tarjeta && foto ? '<img class="bmf-paso__foto" src="' + esc(foto) + '" alt="" width="96" height="96">' : '') +
-      '<div class="bmf-paso__txt">' + (p.placa ? '<span class="bmf-oferta__placa bmf-paso__placa">' + esc(p.placa) + '</span>' : '') +
+      '<div class="bmf-paso__txt">' + (p.placa ? '<span class="bmf-oferta__placa bmf-paso__placa">' + tx(p.placa) + '</span>' : '') +
       '<h3>' + tx(p.titulo, '¡Espera! Agrégalo a tu pedido') + '</h3><p class="bmf-paso__producto">' + esc(p.producto.titulo) + '</p>' +
       (p.texto ? '<p class="bmf-paso__texto">' + tx(p.texto) + '</p>' : '') + '</div></div>' +
       (p.contador ? '<p class="bmf-paso__reloj" data-bmf-reloj></p>' : '') +
@@ -1091,7 +1406,8 @@
   }
   function pintarPrecioPaso() {
     var p = CFG.embudo[embudo.paso - 1], t = precioPaso(p);
-    dialogo.querySelector('[data-bmf-paso-precio]').innerHTML = '<b>+ ' + dinero(t.neto) + '</b>' + (t.neto < t.bruto ? ' <s>' + dinero(t.bruto) + '</s>' : '') +
+    var pct = t.antes > t.neto ? Math.round((t.antes - t.neto) * 100 / t.antes) : 0;
+    dialogo.querySelector('[data-bmf-paso-precio]').innerHTML = '<b>+ ' + dinero(t.neto) + '</b>' + (pct ? ' <s>' + dinero(t.antes) + '</s> <span class="bmf__chip">−' + pct + ' %</span>' : '') +
       '<span>Se suma a tu pedido · lo pagas al recibir</span>';
   }
   function responderPaso(acepta) {
@@ -1139,6 +1455,65 @@
      Con `ofertas_lugar: pagina`, las ofertas (y las tallas y colores de cada unidad) salen en la página, justo antes del botón de
      compra; el formulario abre con eso ya elegido y solo muestra el resumen, con «Cambiar». El precio lo decide el servidor igual. */
   var pag = null, widget = null;
+  /* Talla y color (y, sin ofertas, la cantidad) en la página aunque las ofertas estén en el formulario. Página y formulario siempre
+     dicen lo mismo: abrir toma lo de la página y un cambio en el formulario vuelve a la página. */
+  var CANT_PAGINA = !!(LIBRE && CFG.ofertas_estilo.pagina_cantidad);
+  var SELECTOR_PAGINA = !EN_PAGINA && ((CFG.ofertas_estilo.pagina_variantes && multi) || CANT_PAGINA);
+  function iniciarSelectorPagina() {
+    var url = new URLSearchParams(location.search).get('variant'), ini = variante(url) ? url : String(P.inicial);
+    pag = { oferta: -1, lineas: [ini] };
+    widget = document.createElement('div');
+    widget.className = 'bmf-pagina bmf-pagina--selector';
+    widget.setAttribute('data-bmf-pagina', '');
+    widget.style.cssText = raiz.getAttribute('style') || '';
+    widget.innerHTML = (CANT_PAGINA ? '<div data-bmp-cantidad></div>' : '') + '<div class="bmf__unidades" data-bmp-unidades></div>';
+    widget.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-bmp-libre]');
+      if (!b) return;
+      var paso = Number(b.getAttribute('data-bmp-libre')), n = Math.max(1, Math.min(LIBRE, pag.lineas.length + paso));
+      while (pag.lineas.length < n) pag.lineas.push(pag.lineas[pag.lineas.length - 1] || ini);
+      pag.lineas.length = n;
+      pintarSelectorPagina();
+      var otra = widget.querySelector('[data-bmp-libre="' + paso + '"]');
+      (otra && !otra.disabled ? otra : widget.querySelector('[data-bmp-libre="' + -paso + '"]')).focus();
+    });
+    widget.addEventListener('change', function (e) {
+      var u = e.target.getAttribute('data-bmp-unidad'), op = e.target.getAttribute('data-bmf-op');
+      if (u === null) return;
+      var iu = Number(u);
+      pag.lineas[iu] = op !== null ? varianteTrasCambio(P, pag.lineas[iu], Number(op), e.target.value) : e.target.value;
+      conFoco(e.target, pintarSelectorPagina);
+    });
+    pintarSelectorPagina();
+    colocarWidget(0);
+  }
+  function pintarSelectorPagina() {
+    var c = widget.querySelector('[data-bmp-cantidad]'), unidades = widget.querySelector('[data-bmp-unidades]');
+    if (c) c.innerHTML = htmlCantidad(pag.lineas.length, 'data-bmp-libre', 'bmp-cant-txt');
+    unidades.hidden = !multi || VAR.modo === 'primera';
+    unidades.innerHTML = unidades.hidden ? '' : pag.lineas.map(function (id, i) { return selectoresUnidad(P, id, i, pag.lineas.length, 'data-bmp-unidad', 'bmp-u'); }).join('');
+  }
+  /* Lo que cambió en el formulario vuelve a la página: sin ofertas, todas las unidades; con ofertas, la primera. */
+  function aPagina() {
+    if (!pag || EN_PAGINA || !widget || !estado) return;
+    if (CANT_PAGINA) pag.lineas = estado.lineas.slice(); else pag.lineas[0] = estado.lineas[0];
+    pintarSelectorPagina();
+  }
+  /* La variante que eligió en la página: nuestro selector; si no, el formulario de producto del tema (su «id»); si no, ?variant=. */
+  function varianteDePagina() {
+    if (pag && !EN_PAGINA && pag.lineas[0]) return String(pag.lineas[0]);
+    var ids = document.querySelectorAll('form[action*="/cart/add"] [name="id"]');
+    for (var i = 0; i < ids.length; i++) {
+      if (dialogo && dialogo.contains(ids[i])) continue;
+      if (variante(ids[i].value)) return String(ids[i].value);
+    }
+    var url = new URLSearchParams(location.search).get('variant');
+    return variante(url) ? url : String(P.inicial);
+  }
+  function cantidadDePagina() {
+    var q = document.querySelector('form[action*="/cart/add"] input[name="quantity"]');
+    return Math.max(1, Math.floor(Number(q && q.value) || 1));
+  }
   function iniciarPagina() {
     var o = ofertas(), el = -1;
     o.forEach(function (x, i) { if (el < 0 && x.destacada) el = i; });
@@ -1197,6 +1572,7 @@
     if (widget) { widget.scrollIntoView({ block: 'center', behavior: 'smooth' }); var b = widget.querySelector('.is-sel'); if (b) b.focus({ preventScroll: true }); }
   }
   if (EN_PAGINA) iniciarPagina();
+  else if (SELECTOR_PAGINA) iniciarSelectorPagina();
 
   window.BMFormulario = { abrir: abrir, cerrar: cerrar, _celular: celular };
 })();
