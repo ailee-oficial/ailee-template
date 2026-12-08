@@ -164,7 +164,7 @@
     if (faltan.length) {
       var g = faltan[0], msg = b.parentNode.querySelector('.lp-cta-falla');
       if (!msg) { msg = document.createElement('p'); msg.className = 'lp-cta-falla'; msg.setAttribute('role', 'status'); b.insertAdjacentElement('afterend', msg); }
-      msg.textContent = 'Elige tu ' + (g.dataset.nombre || 'opción') + ' antes de continuar.';
+      msg.textContent = 'Falta elegir: ' + (g.dataset.nombre || 'una opción') + '.';
       g.classList.add('lp-opciones--falta');
       g.scrollIntoView({ behavior: reducir ? 'auto' : 'smooth', block: 'center' });
       return;
