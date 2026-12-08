@@ -39,9 +39,18 @@
   {% if section.settings.oferta != blank %}<div style="font-weight:700">{{ section.settings.oferta }}</div>{% endif %}
   {%- if opt_color -%}
   <div class="lp-swatches" role="group" aria-label="{{ opt_color.name }}">
-    {%- for val in opt_color.values -%}<button type="button" class="lp-swatch" data-color="{{ val | handleize }}" aria-pressed="false">{{ val }}</button>{%- endfor -%}
+    {%- for val in opt_color.values -%}<button type="button" class="lp-swatch" data-pos="{{ opt_color.position }}" data-valor="{{ val | handleize }}" data-color="{{ val | handleize }}" aria-pressed="false">{{ val }}</button>{%- endfor -%}
   </div>
   {%- endif -%}
+  {%- comment -%} Las demás opciones (talla, modelo…): el formulario contra entrega puede no dejar elegirlas, así que se eligen aquí. {%- endcomment -%}
+  {%- for o in product.options_with_values -%}
+    {%- if o.values.size > 1 -%}{%- unless opt_color and o.position == opt_color.position -%}
+  <div class="lp-swatches lp-opciones" role="group" aria-label="{{ o.name }}" data-lp-opcion="{{ o.position }}" data-nombre="{{ o.name | downcase | escape }}" data-exigir="{{ section.settings.exigir_opciones }}">
+    <span class="lp-opciones-t">{{ o.name }}:</span>
+    {%- for val in o.values -%}<button type="button" class="lp-swatch lp-opcion" data-pos="{{ o.position }}" data-valor="{{ val | handleize }}" aria-pressed="false">{{ val }}</button>{%- endfor -%}
+  </div>
+    {%- endunless -%}{%- endif -%}
+  {%- endfor -%}
   <div class="lp-existencias" data-lp-existencias data-umbral="{{ section.settings.umbral }}" hidden></div>
   {% render 'lp-cta', texto: section.settings.cta_texto, subtexto: section.settings.cta_subtexto %}
   {%- assign fr = section.settings.franjas | newline_to_br | split: '<br />' -%}
@@ -56,6 +65,7 @@
  {"type":"textarea","id":"subtitulo","label":"Subtítulo"},
  {"type":"text","id":"calificacion","label":"Calificación (solo si es un dato real; vacío la oculta)"},
  {"type":"text","id":"oferta","label":"Oferta (por lo que se lleva, nunca por unidad)","info":"Ej.: 2 por $119.900"},
+ {"type":"checkbox","id":"exigir_opciones","label":"Pedir que elijan talla (y demás opciones) antes de abrir el formulario","default":true,"info":"Si lo apagas, se usa la primera disponible: el pedido puede entrar con una talla que el cliente no eligió."},
  {"type":"range","id":"umbral","label":"Mostrar existencias por debajo de","min":1,"max":50,"step":1,"default":10},
  {"type":"text","id":"cta_texto","label":"Texto del botón","default":"Comprar ahora — Pago contra entrega"},
  {"type":"text","id":"cta_subtexto","label":"Subtexto del botón"},

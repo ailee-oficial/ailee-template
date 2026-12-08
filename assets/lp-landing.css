@@ -69,3 +69,6 @@ html.lp-dinamica-activa .lp-en-vista{opacity:1;transform:none;transition:opacity
 .lp-resena:hover{transform:translateY(-4px);box-shadow:0 8px 22px #0000001f;transition:transform .2s,box-shadow .2s}
 @media (prefers-reduced-motion:reduce){.lp-cinta--animada .lp-cinta__pista{animation:none}html.lp-dinamica-activa .lp-entrada{opacity:1;transform:none}}
 .lp-cta-falla{font-size:13.5px;color:#b91c1c;margin:8px auto 0;max-width:var(--lp-max)}
+.lp-opciones{align-items:center}
+.lp-opciones-t{font-size:14px;font-weight:600;width:100%;text-align:center}
+.lp-opciones--falta{outline:2px solid #dc2626;outline-offset:4px;border-radius:12px}

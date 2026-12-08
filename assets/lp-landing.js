@@ -42,10 +42,40 @@
       var ok = v.inventory_management === 'shopify' && v.inventory_quantity > 0 && v.inventory_quantity <= u;
       n.hidden = !ok; if (ok) n.textContent = '¡Quedan solo ' + v.inventory_quantity + ' unidades!';
     });
-    document.querySelectorAll('.lp-swatch').forEach(function (b) {
-      b.setAttribute('aria-pressed', String(!!b.dataset.color && b.dataset.color === clave(v.option1)));
+    document.querySelectorAll('.lp-swatch[data-pos]').forEach(function (b) {
+      var pos = b.dataset.pos, elegido = b.dataset.color ? true : LP.eleccion[pos] !== undefined;
+      b.setAttribute('aria-pressed', String(elegido && b.dataset.valor === clave(v['option' + pos])));
     });
   });
+  // ── Opciones elegidas por el cliente (posición → valor). El color viene preelegido; talla y demás, no. ──
+  LP.eleccion = {};
+  function posColor() {
+    var s = document.querySelector('.lp-swatch[data-color][data-pos]');
+    return s ? s.dataset.pos : '1';
+  }
+  LP.posColor = posColor;
+  // Variante que cumple todo lo elegido (prefiere la disponible); si la combinación no existe, gana lo último tocado.
+  LP.varianteCon = function (prod, eleccion, ultima) {
+    function cumple(x, e) {
+      return Object.keys(e).every(function (p) { return clave(x['option' + p]) === e[p]; });
+    }
+    var todos = prod.variants.filter(function (x) { return cumple(x, eleccion); });
+    if (!todos.length && ultima) {
+      var base = {}; base[ultima] = eleccion[ultima];
+      var pc = posColor(); if (pc !== ultima && eleccion[pc] !== undefined) base[pc] = eleccion[pc];
+      todos = prod.variants.filter(function (x) { return cumple(x, base); });
+      if (!todos.length) { base = {}; base[ultima] = eleccion[ultima]; todos = prod.variants.filter(function (x) { return cumple(x, base); }); }
+      // Lo elegido que ya no encaja se suelta: el cliente lo vuelve a elegir.
+      Object.keys(eleccion).forEach(function (p) { if (!(p in base)) delete eleccion[p]; });
+    }
+    return todos.find(function (x) { return x.available; }) || todos[0];
+  };
+  // Opciones que faltan por elegir (grupos que lo exigen).
+  LP.faltan = function () {
+    return Array.prototype.filter.call(document.querySelectorAll('[data-lp-opcion]'), function (g) {
+      return g.dataset.exigir !== 'false' && LP.eleccion[g.dataset.lpOpcion] === undefined;
+    });
+  };
   // ── Botón: nunca navega; pulsa el botón del formulario contra entrega ──
   var esperando = false;
   function botonApp() {
@@ -67,19 +97,24 @@
   }
   function formularioAbierto() { return !!formularioVisible(); }
   // ¿El formulario muestra la variante elegida? Algunas apps toman el cambio con retraso.
-  function muestraVariante(f) {
-    var v = LP.variante;
-    if (!f || !v || !v.option1) return true;
-    var color = clave(v.option1);
-    // Formularios con menús (Releasit legacy): manda el valor elegido en el menú.
-    var menus = Array.prototype.filter.call(f.querySelectorAll('select'), function (s) {
-      return Array.prototype.some.call(s.options, function (o) { return clave(o.value || o.textContent) === color; });
+  // Revisa cada opción de la variante (color, talla…), no solo el color.
+  LP.muestraVariante = function (f, v) {
+    if (!f || !v) return true;
+    var texto = '-' + clave(f.innerText || f.textContent || '') + '-';
+    return ['option1', 'option2', 'option3'].every(function (k) {
+      if (!v[k]) return true;
+      var val = clave(v[k]);
+      // Formularios con menús (Releasit legacy): manda el valor elegido en el menú.
+      var menus = Array.prototype.filter.call(f.querySelectorAll('select'), function (s) {
+        return Array.prototype.some.call(s.options, function (o) { return clave(o.value || o.textContent) === val; });
+      });
+      // El primer menú es el del producto principal; los siguientes pueden ser unidades extra de una oferta (2x1).
+      if (menus.length) return clave(menus[0].value) === val;
+      // Formularios con resumen de pedido (Releasit nuevo, «NEGRO / 37»): el texto visible debe nombrar el valor entero.
+      return texto.indexOf('-' + val + '-') !== -1;
     });
-    // El primer menú es el del producto principal; los siguientes pueden ser unidades extra de una oferta (2x1).
-    if (menus.length) return clave(menus[0].value) === color;
-    // Formularios con resumen de pedido (Releasit nuevo): el texto visible debe nombrar el color.
-    return clave(f.innerText || '').indexOf(color) !== -1;
-  }
+  };
+  function muestraVariante(f) { return LP.muestraVariante(f, LP.variante); }
   function cerrarFormulario(f) {
     var x = f.querySelector('[aria-label*="lose" i], [aria-label*="errar" i], [class*="close" i], header button');
     if (x) x.dispatchEvent(new MouseEvent('click', { bubbles: true }));
@@ -124,6 +159,16 @@
     if (!b) return;
     e.preventDefault();
     if (esperando) return;
+    // Sin talla (u otra opción) elegida no se abre: el formulario tomaría la primera disponible.
+    var faltan = LP.faltan();
+    if (faltan.length) {
+      var g = faltan[0], msg = b.parentNode.querySelector('.lp-cta-falla');
+      if (!msg) { msg = document.createElement('p'); msg.className = 'lp-cta-falla'; msg.setAttribute('role', 'status'); b.insertAdjacentElement('afterend', msg); }
+      msg.textContent = 'Elige tu ' + (g.dataset.nombre || 'opción') + ' antes de continuar.';
+      g.classList.add('lp-opciones--falta');
+      g.scrollIntoView({ behavior: reducir ? 'auto' : 'smooth', block: 'center' });
+      return;
+    }
     esperando = true;
     abrirFormulario(b, b.innerHTML);
   });
@@ -131,17 +176,27 @@
   function iniciarColores(raiz, prod) {
     if (!prod) return;
     var pista = (raiz.querySelector('.lp-galeria .lp-carrusel')) || document.querySelector('.lp-galeria .lp-carrusel');
-    function varianteDe(color) {
-      return prod.variants.find(function (x) { return clave(x.option1) === color && x.available; }) ||
-             prod.variants.find(function (x) { return clave(x.option1) === color; });
+    var pc = posColor();
+    // Elige un valor (color, talla…) y fija la variante que cumple todo lo elegido.
+    function elegir(pos, valor) {
+      var e = {}; Object.keys(LP.eleccion).forEach(function (k) { e[k] = LP.eleccion[k]; });
+      e[pos] = valor;
+      var v = LP.varianteCon(prod, e, pos);
+      if (!v) return;  // valor sin variante (p. ej. una foto de detalle en la galería)
+      LP.eleccion = e;
+      var g = document.querySelector('[data-lp-opcion="' + pos + '"]');
+      if (g) g.classList.remove('lp-opciones--falta');
+      if (!LP.faltan().length) { var m = document.querySelectorAll('.lp-cta-falla'); m.forEach(function (n) { n.remove(); }); }
+      LP.fijarVariante(v);
     }
-    raiz.querySelectorAll('.lp-swatch').forEach(function (b) {
+    raiz.querySelectorAll('.lp-swatch[data-pos]').forEach(function (b) {
       if (b.dataset.lpListo) return; b.dataset.lpListo = '1';
       b.addEventListener('click', function () {
-        var color = b.dataset.color;
-        var foto = pista && pista.querySelector('[data-color="' + color + '"]');
-        if (foto) pista.scrollTo({ left: foto.offsetLeft, behavior: reducir ? 'auto' : 'smooth' });
-        LP.fijarVariante(varianteDe(color));
+        if (b.dataset.color) {
+          var foto = pista && pista.querySelector('[data-color="' + b.dataset.color + '"]');
+          if (foto) pista.scrollTo({ left: foto.offsetLeft, behavior: reducir ? 'auto' : 'smooth' });
+        }
+        elegir(b.dataset.pos, b.dataset.valor);
       });
     });
     if (!pista || pista.dataset.lpColores) return; pista.dataset.lpColores = '1';
@@ -150,7 +205,7 @@
       clearTimeout(t);
       t = setTimeout(function () {
         var f = pista.children[Math.round(pista.scrollLeft / pista.clientWidth)], color = f && f.dataset.color;
-        if (color && (!LP.variante || clave(LP.variante.option1) !== color)) { var v = varianteDe(color); if (v) LP.fijarVariante(v); }
+        if (color && (!LP.variante || clave(LP.variante['option' + pc]) !== color)) elegir(pc, color);
       }, 140);
     });
   }
@@ -211,6 +266,7 @@
     if (prod && !LP.variante) {
       var q = new URLSearchParams(location.search).get('variant');
       var v = prod.variants.find(function (x) { return String(x.id) === q; }) || prod.variants.find(function (x) { return x.available; }) || prod.variants[0];
+      if (v && document.querySelector('.lp-swatch[data-color]')) LP.eleccion[posColor()] = clave(v['option' + posColor()]);
       LP.fijarVariante(v);
     }
   }
