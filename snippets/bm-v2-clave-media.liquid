@@ -1,0 +1,26 @@
+{%- comment -%}
+  Clave de color de una foto para la galería v2. Primero respeta el alt (`negro`, `negro_2`…),
+  que permite clasificar todas las fotos. Si está vacío, deriva el color de la variante que tiene
+  esa foto como `featured_media`; así el carrusel y las miniaturas siguen la selección aunque el
+  catálogo de Shopify no tenga textos alternativos. Las fotos sin alt ni variante asociada quedan
+  como genéricas y acompañan a todos los colores.
+  Parámetros: media, producto, pos_color. Imprime solo la clave normalizada.
+{%- endcomment -%}
+{%- capture clave -%}{%- render 'bm-v2-clave-alt', alt: media.alt -%}{%- endcapture -%}
+{%- assign clave = clave | strip -%}
+{%- assign buscada = false -%}
+{%- if clave == blank and media != blank and producto != blank and pos_color > 0 -%}
+  {%- for v in producto.variants -%}
+    {%- if buscada == false and v.featured_media != blank and v.featured_media.id == media.id -%}
+      {%- assign buscada = true -%}
+      {%- case pos_color -%}
+        {%- when 1 -%}{%- assign valor_color = v.option1 -%}
+        {%- when 2 -%}{%- assign valor_color = v.option2 -%}
+        {%- when 3 -%}{%- assign valor_color = v.option3 -%}
+      {%- endcase -%}
+      {%- capture clave -%}{%- render 'bm-v2-clave-alt', alt: valor_color -%}{%- endcapture -%}
+      {%- assign clave = clave | strip -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+{{- clave -}}
