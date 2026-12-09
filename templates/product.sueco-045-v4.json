@@ -10,292 +10,251 @@
 {
   "sections": {
     "ajustes": {
-      "type": "bm-ajustes",
+      "type": "bm-ajustes-v2__kf683be45",
       "settings": {
         "aplicar_fondo": true,
-        "fondo_pagina": "#FAF7F4",
-        "texto_pagina": "#1C1C1C",
+        "fondo_pagina": "#FBF6F1",
+        "texto_pagina": "#2B1D1A",
         "ancho_max": 780,
+        "movimiento_pagina": true,
         "ficha_modo": "oculta",
         "ficha_margen_lateral": 16,
         "ocultar_galeria": true,
         "ocultar_descripcion": true,
-        "ficha_fondo": "#FAF7F4",
-        "ficha_texto": "#1C1C1C",
+        "ficha_fondo": "#FBF6F1",
+        "ficha_texto": "#2B1D1A",
         "ficha_padding": 12,
-        "pie_fondo": "#1C1C1C",
-        "pie_texto": "#FAF7F4",
-        "pie_acento": "#A07040",
-        "cta_fondo": "#1C1C1C",
+        "pie_fondo": "#2B1D1A",
+        "pie_texto": "#FBF6F1",
+        "pie_acento": "#8C5A3C",
+        "cta_fondo": "#2B1D1A",
         "cta_texto": "#FFFFFF",
-        "cta_radio": 30,
+        "cta_radio": 12,
         "cta_alto": 54,
         "cta_letra": 17,
         "rsi_aplicar": true,
         "cta_sombra": true,
-        "cta_fuente": "titulos",
-        "cta_mayusculas": true,
+        "cta_fuente": "tema",
+        "cta_mayusculas": false,
         "cta_animacion": "salto"
       }
     },
     "p01_cinta": {
-      "type": "bm-cinta",
+      "type": "bm-cinta-v2__k305ae034",
       "settings": {
-        "frases": "pago|Pago contra entrega\ncamion|Envío gratis a toda Colombia\ncheck|Hoy ahorras $50.000\nreloj|Llega en 3 a 5 días hábiles",
+        "frases": "pago|Pago contra entrega\ncamion|Envío gratis\nreloj|Llega en 3 a 5 días hábiles",
         "separador": "·",
         "animada": true,
-        "duracion": 22,
+        "duracion": 24,
         "tamano": 14,
-        "padding": 10,
-        "fondo": "#1C1C1C",
+        "padding": 9,
+        "fondo": "#8C5A3C",
         "texto": "#FFFFFF"
       }
     },
     "p02_oferta": {
-      "type": "bm-oferta",
+      "type": "bm-primera-v2__k9286c355",
       "blocks": {
-        "b01_foto": {
-          "type": "foto",
+        "galeria": {
+          "type": "bm-b-galeria__k2c8e473a",
           "settings": {
-            "imagen": "shopify://shop_images/sueco-045_talco_oficina_v4.webp",
-            "color": "TALCO",
-            "alt": "Suecos mocasín talco puestos con pantalón blanco, en la oficina"
-          }
+            "portada": "historias",
+            "proporcion": "3 / 4",
+            "tira": "nada",
+            "contador": false
+          },
+          "blocks": {
+            "b01_foto": {
+              "type": "bm-b-foto",
+              "settings": {
+                "imagen": "shopify://shop_images/bm-sueco-045-v4-01-talco.jpg",
+                "color": "",
+                "alt": "Mujer con el body de encaje negro sostiene el perfume Bésame junto a su caja dorada"
+              }
+            },
+            "b02_foto": {
+              "type": "bm-b-foto",
+              "settings": {
+                "imagen": "shopify://shop_images/bm-sueco-045-v4-02-animal-print.jpg",
+                "color": "",
+                "alt": "Perfume Bésame y body de encaje negro juntos"
+              }
+            },
+            "b03_foto": {
+              "type": "bm-b-foto",
+              "settings": {
+                "imagen": "shopify://shop_images/bm-sueco-045-v4-03-miel.jpg",
+                "color": "",
+                "alt": "Body de encaje negro de frente"
+              }
+            },
+            "b04_foto": {
+              "type": "bm-b-foto",
+              "settings": {
+                "imagen": "shopify://shop_images/bm-sueco-045-v4-04-negro.jpg",
+                "color": "",
+                "alt": "Perfume Bésame Sensual Gold en su caja dorada"
+              }
+            },
+            "b05_foto": {
+              "type": "bm-b-foto",
+              "settings": {
+                "imagen": "shopify://shop_images/bm-sueco-045-v4-1-30min.jpg",
+                "color": "",
+                "alt": "Escena de noche con el kit"
+              }
+            }
+          },
+          "block_order": [
+            "b01_foto",
+            "b02_foto",
+            "b03_foto",
+            "b04_foto",
+            "b05_foto"
+          ]
         },
-        "b02_foto": {
-          "type": "foto",
+        "titulo": {
+          "type": "bm-b-titulo__k1c12cd5e",
           "settings": {
-            "imagen": "shopify://shop_images/sueco-045_talco_butaco_v2.webp",
-            "color": "TALCO",
-            "alt": "Suecos mocasín talco puestos con jean, sentada en un butaco"
-          }
-        },
-        "b03_foto": {
-          "type": "foto",
-          "settings": {
-            "imagen": "shopify://shop_images/sueco-045_talco_pie_v2.webp",
-            "color": "TALCO",
-            "alt": "Suecos mocasín talco puestos, de pie sobre baldosa"
-          }
-        },
-        "b04_foto": {
-          "type": "foto",
-          "settings": {
-            "imagen": "shopify://shop_images/sueco-045_talco_manos_v2.webp",
-            "color": "TALCO",
-            "alt": "Suecos mocasín talco de frente: lazo con cuentas doradas"
-          }
-        },
-        "b05_foto": {
-          "type": "foto",
-          "settings": {
-            "imagen": "shopify://shop_images/sueco-045_miel_jean_v2.webp",
-            "color": "MIEL",
-            "alt": "Suecos mocasín miel puestos con jean, sentada en un butaco"
-          }
-        },
-        "b06_foto": {
-          "type": "foto",
-          "settings": {
-            "imagen": "shopify://shop_images/sueco-045_miel_butaco_v2.webp",
-            "color": "MIEL",
-            "alt": "Suecos mocasín miel puestos con jean, de frente"
-          }
-        },
-        "b07_foto": {
-          "type": "foto",
-          "settings": {
-            "imagen": "shopify://shop_images/sueco-045_miel_perfil_v2.webp",
-            "color": "MIEL",
-            "alt": "Sueco mocasín miel de perfil: se ve la plataforma tostada"
-          }
-        },
-        "b08_foto": {
-          "type": "foto",
-          "settings": {
-            "imagen": "shopify://shop_images/sueco-045_miel_mimbre_v2.webp",
-            "color": "MIEL",
-            "alt": "Suecos mocasín miel puestos, pies sobre un banco de mimbre"
-          }
-        },
-        "b09_foto": {
-          "type": "foto",
-          "settings": {
-            "imagen": "shopify://shop_images/sueco-045_animal-print_finde_v2.webp",
-            "color": "ANIMAL PRINT",
-            "alt": "Suecos mocasín animal print puestos con pantalón café, sentada en el piso"
-          }
-        },
-        "b10_foto": {
-          "type": "foto",
-          "settings": {
-            "imagen": "shopify://shop_images/sueco-045_animal-print_butaco_v2.webp",
-            "color": "ANIMAL PRINT",
-            "alt": "Suecos mocasín animal print puestos con jean, sentada en un butaco"
-          }
-        },
-        "b11_foto": {
-          "type": "foto",
-          "settings": {
-            "imagen": "shopify://shop_images/sueco-045_animal-print_outfit_v2.webp",
-            "color": "ANIMAL PRINT",
-            "alt": "Outfit completo con suecos mocasín animal print"
-          }
-        },
-        "b12_foto": {
-          "type": "foto",
-          "settings": {
-            "imagen": "shopify://shop_images/sueco-045_animal-print_cruzado_v2.webp",
-            "color": "ANIMAL PRINT",
-            "alt": "Suecos mocasín animal print puestos, pies cruzados"
-          }
-        },
-        "b13_foto": {
-          "type": "foto",
-          "settings": {
-            "imagen": "shopify://shop_images/sueco-045_negro_salida_v2.webp",
-            "color": "NEGRO",
-            "alt": "Suecos mocasín negros puestos con falda blanca, en una escalera"
-          }
-        },
-        "b14_foto": {
-          "type": "foto",
-          "settings": {
-            "imagen": "shopify://shop_images/sueco-045_negro_butaco_v2.webp",
-            "color": "NEGRO",
-            "alt": "Suecos mocasín negros puestos con jean, sentada en un butaco"
-          }
-        },
-        "b15_foto": {
-          "type": "foto",
-          "settings": {
-            "imagen": "shopify://shop_images/sueco-045_negro_escalera_v2.webp",
-            "color": "NEGRO",
-            "alt": "Suecos mocasín negros puestos, sentada en una escalera"
-          }
-        },
-        "b16_foto": {
-          "type": "foto",
-          "settings": {
-            "imagen": "shopify://shop_images/sueco-045_negro_calle_v2.webp",
-            "color": "NEGRO",
-            "alt": "Suecos mocasín negros puestos con jean, caminando por la calle"
-          }
-        },
-        "b17_encabezado": {
-          "type": "encabezado",
-          "settings": {
-            "antetitulo": "",
-            "titulo": "Nuevos Suecos Mocasín",
+            "estilo": "producto",
+            "antetitulo": "El clog de esta temporada",
+            "texto": "Mismo jean, otro look",
+            "remate": "Se calza deslizando el pie.",
             "nivel": "h1",
             "tamano": 26,
-            "subtitulo": "Plataforma tostada, lazo con cuentas doradas y talón abierto"
+            "subtitulo": "Mocasín-mula con plataforma, cordón de cuentas doradas y costura náutica en la puntera."
           }
         },
-        "b18_precio": {
-          "type": "precio",
+        "pasos": {
+          "type": "bm-b-pasos__ka8f30660",
+          "settings": {},
+          "blocks": {
+            "b07_caracteristica": {
+              "type": "bm-b-texto__k96b0ad3c",
+              "settings": {
+                "estilo": "paso",
+                "icono": "shopify://shop_images/bm-sueco-045-v4-2-2h.jpg",
+                "simbolo": "1",
+                "titulo": "Plataforma de goma",
+                "texto": "<p>Plataforma gruesa que le sube el nivel al outfit sin ponerte tacón.</p>"
+              }
+            },
+            "b08_caracteristica": {
+              "type": "bm-b-texto__k96b0ad3c",
+              "settings": {
+                "estilo": "paso",
+                "icono": "shopify://shop_images/bm-sueco-045-v4-3-20h.jpg",
+                "simbolo": "2",
+                "titulo": "Cordón con cuentas doradas",
+                "texto": "<p>Cordón plano decorativo, sobre una costura tipo bota náutica en la puntera.</p>"
+              }
+            }
+          },
+          "block_order": [
+            "b07_caracteristica",
+            "b08_caracteristica"
+          ]
+        },
+        "b09_precio": {
+          "type": "bm-b-precio__k9ca4cd28",
           "settings": {
+            "estilo": "tarjeta",
+            "prefijo": "",
             "precio_texto": "",
-            "mostrar_ahorro": true,
+            "ahorro": "pildora",
             "ahorro_texto": "Ahorras",
             "descuento_texto": "OFF",
-            "promo_texto": "",
             "nota": ""
           }
         },
-        "b19_color": {
-          "type": "color",
+        "promo": {
+          "type": "bm-b-promo",
           "settings": {
-            "imagen": "shopify://shop_images/sueco-045_muestra_talco.webp",
-            "nombre": "Talco"
+            "texto": "",
+            "estilo": "pildora"
           }
         },
-        "b20_color": {
-          "type": "color",
+        "selector": {
+          "type": "bm-b-selector__k319b3b0f",
           "settings": {
-            "imagen": "shopify://shop_images/sueco-045_muestra_miel.webp",
-            "nombre": "Miel"
+            "opcion": "Color",
+            "etiqueta": "",
+            "estilo": "foto",
+            "mostrar_agotados": true,
+            "nota": ""
           }
         },
-        "b21_color": {
-          "type": "color",
+        "existencias": {
+          "type": "bm-b-existencias",
           "settings": {
-            "imagen": "shopify://shop_images/sueco-045_muestra_animal-print.webp",
-            "nombre": "Animal print"
+            "umbral": 10,
+            "texto": "¡Quedan [n] unidades!",
+            "texto_una": "¡Queda la última unidad!"
           }
         },
-        "b22_color": {
-          "type": "color",
+        "contador": {
+          "type": "bm-b-contador__k5c3dd6c5",
           "settings": {
-            "imagen": "shopify://shop_images/sueco-045_muestra_negro.webp",
-            "nombre": "Negro"
+            "modo": "visita",
+            "minutos": 10,
+            "fin_texto": "Oferta terminada",
+            "texto": "La oferta termina en"
           }
         },
-        "b23_liquid": {
-          "type": "liquid",
-          "settings": {
-            "codigo": "{{ 'ah-home.css' | asset_url | stylesheet_tag }}{% render 'ah-talla-ayuda', id: section.id, numero: '573128860515', compacto: true %}"
-          }
-        },
-        "b24_boton": {
-          "type": "boton",
+        "b10_boton": {
+          "type": "bm-b-cta__k89f79752",
           "settings": {
             "texto": "Pedir ahora",
-            "subtexto": "Pagas al recibir · envío gratis",
+            "subtexto": "Elige tu color y tu talla",
+            "fondo": "#2B1D1A",
+            "color": "#FFFFFF",
+            "ancho": "completo",
+            "alineacion": "center",
             "pad_y": 4,
             "pulso": false
           }
         },
-        "b25_liquid": {
-          "type": "liquid",
+        "franja": {
+          "type": "bm-b-franja",
           "settings": {
-            "codigo": "{{ 'ah-home.css' | asset_url | stylesheet_tag }}{% render 'ah-confianza', items: 'envio|Envío gratis|a toda Colombia;contraentrega|Pagas al recibir|contraentrega;segura|Compra segura|datos protegidos' %}"
+            "estilo": "lista",
+            "i1_titulo": "Pago contra entrega",
+            "i1_texto": "",
+            "i2_titulo": "Envío gratis a todo Colombia",
+            "i2_texto": "",
+            "i3_titulo": "Llega en 3 a 5 días hábiles",
+            "i3_texto": "",
+            "i4_titulo": "",
+            "i4_texto": "",
+            "whatsapp": false
           }
         }
       },
       "block_order": [
-        "b01_foto",
-        "b02_foto",
-        "b03_foto",
-        "b04_foto",
-        "b05_foto",
-        "b06_foto",
-        "b07_foto",
-        "b08_foto",
-        "b09_foto",
-        "b10_foto",
-        "b11_foto",
-        "b12_foto",
-        "b13_foto",
-        "b14_foto",
-        "b15_foto",
-        "b16_foto",
-        "b17_encabezado",
-        "b18_precio",
-        "b19_color",
-        "b20_color",
-        "b21_color",
-        "b22_color",
-        "b23_liquid",
-        "b24_boton",
-        "b25_liquid"
+        "galeria",
+        "titulo",
+        "pasos",
+        "b09_precio",
+        "promo",
+        "selector",
+        "existencias",
+        "contador",
+        "b10_boton",
+        "franja"
       ],
       "settings": {
         "alineacion": "center",
-        "fondo": "#FAF7F4",
-        "texto": "#1C1C1C",
-        "tarjeta_fondo": "#FFFFFF",
-        "tarjeta_texto": "#1C1C1C",
-        "pildora_fondo": "#A07040",
+        "fondo": "#FBF6F1",
+        "texto": "#2B1D1A",
+        "tarjeta_fondo": "#F1E6DC",
+        "tarjeta_texto": "#2B1D1A",
+        "pildora_fondo": "#8C5A3C",
         "pildora_texto": "#FFFFFF",
         "separacion": 14,
         "padding_top": 0,
         "padding_bottom": 20,
         "padding_lateral": 16,
-        "colores_nota": "",
-        "colores_portada": false,
-        "galeria_proporcion": "4 / 5",
-        "color_inicial": "TALCO"
+        "color_inicial": ""
       }
     },
     "main": {
@@ -324,34 +283,41 @@
       }
     },
     "p03_ocasiones": {
-      "type": "bm-galeria",
+      "type": "bm-galeria-v2__k3c369172",
       "blocks": {
         "b01_escena": {
-          "type": "escena",
+          "type": "bm-b-escena",
           "settings": {
-            "imagen": "shopify://shop_images/sueco-045_miel_jean_v2.webp",
-            "etiqueta": "Día a día"
+            "imagen": "shopify://shop_images/bm-sueco-045-v4-01-color-talco.jpg",
+            "etiqueta": "El mocasín-mula"
           }
         },
         "b02_escena": {
-          "type": "escena",
+          "type": "bm-b-escena",
           "settings": {
-            "imagen": "shopify://shop_images/sueco-045_talco_oficina_v2.webp",
-            "etiqueta": "Para la oficina"
+            "imagen": "shopify://shop_images/bm-sueco-045-v4-02-color-animal-print.jpg",
+            "etiqueta": "Con tu jean de siempre"
           }
         },
         "b03_escena": {
-          "type": "escena",
+          "type": "bm-b-escena",
           "settings": {
-            "imagen": "shopify://shop_images/sueco-045_negro_salida_v2.webp",
-            "etiqueta": "Salida de tarde"
+            "imagen": "shopify://shop_images/bm-sueco-045-v4-03-color-miel.jpg",
+            "etiqueta": "La plataforma de goma"
           }
         },
         "b04_escena": {
-          "type": "escena",
+          "type": "bm-b-escena",
           "settings": {
-            "imagen": "shopify://shop_images/sueco-045_animal-print_finde_v2.webp",
-            "etiqueta": "Fin de semana"
+            "imagen": "shopify://shop_images/bm-sueco-045-v4-04-color-negro.jpg",
+            "etiqueta": "El cordón con cuentas"
+          }
+        },
+        "b05_escena": {
+          "type": "bm-b-escena",
+          "settings": {
+            "imagen": "shopify://shop_images/bm-sueco-045-v4-05-puesto-talco.jpg",
+            "etiqueta": "Los cuatro colores"
           }
         }
       },
@@ -359,267 +325,405 @@
         "b01_escena",
         "b02_escena",
         "b03_escena",
-        "b04_escena"
+        "b04_escena",
+        "b05_escena"
       ],
       "settings": {
-        "antetitulo": "",
-        "titulo": "Para todo lo que haces en el día",
+        "antetitulo": "De cerca",
+        "titulo": "Mira el mocasín-mula.",
+        "remate": "Detalle por detalle.",
         "subtitulo": "",
         "disposicion": "carrusel",
         "ancho_tarjeta": 75,
         "radio": 12,
         "diferir": true,
-        "alineacion": "left",
-        "fondo": "#FAF7F4",
-        "texto": "#1C1C1C",
-        "padding_top": 24,
-        "padding_bottom": 24,
-        "padding_lateral": 16,
-        "cta_mostrar": true,
-        "cta_texto": "Pedir ahora",
-        "cta_subtexto": "Pagas al recibir · envío gratis"
-      }
-    },
-    "p04_beneficios": {
-      "type": "bm-galeria",
-      "blocks": {
-        "b01_escena": {
-          "type": "escena",
-          "settings": {
-            "imagen": "shopify://shop_images/sueco-045_detalle_costura.webp",
-            "etiqueta": "Costura en U, tipo mocasín"
-          }
-        },
-        "b02_escena": {
-          "type": "escena",
-          "settings": {
-            "imagen": "shopify://shop_images/sueco-045_detalle_lazo.webp",
-            "etiqueta": "Lazo con cuentas doradas"
-          }
-        },
-        "b03_escena": {
-          "type": "escena",
-          "settings": {
-            "imagen": "shopify://shop_images/sueco-045_detalle_plataforma.webp",
-            "etiqueta": "Plataforma tostada en una pieza"
-          }
-        },
-        "b04_escena": {
-          "type": "escena",
-          "settings": {
-            "imagen": "shopify://shop_images/sueco-045_detalle_talon.webp",
-            "etiqueta": "Talón abierto: se calza en un segundo"
-          }
-        }
-      },
-      "block_order": [
-        "b01_escena",
-        "b02_escena",
-        "b03_escena",
-        "b04_escena"
-      ],
-      "settings": {
-        "antetitulo": "",
-        "titulo": "Detalles que se notan",
-        "subtitulo": "",
-        "disposicion": "cuadricula",
-        "ancho_tarjeta": 75,
-        "radio": 12,
-        "diferir": true,
-        "alineacion": "left",
-        "fondo": "#FAF7F4",
-        "texto": "#1C1C1C",
-        "padding_top": 24,
-        "padding_bottom": 24,
+        "alineacion": "center",
+        "fondo": "#F1E6DC",
+        "texto": "#2B1D1A",
+        "cabeza_acento": "#8C5A3C",
+        "padding_top": 40,
+        "padding_bottom": 40,
         "padding_lateral": 16,
         "cta_mostrar": false,
         "cta_texto": "Pedir ahora",
-        "cta_subtexto": "Pagas al recibir · envío gratis"
+        "cta_subtexto": "Elige tu color y tu talla"
       }
     },
-    "p05_especificaciones": {
-      "type": "bm-tabla",
-      "blocks": {
-        "b01_fila": {
-          "type": "fila",
-          "settings": {
-            "c1": "Acabado",
-            "c2": "Liso en Talco · pelo corto con estampado leopardo en Animal print · tipo gamuza en Miel y Negro",
-            "c3": ""
-          }
-        },
-        "b02_fila": {
-          "type": "fila",
-          "settings": {
-            "c1": "Plataforma",
-            "c2": "Caucho tostado en una sola pieza, igual en los 4 colores",
-            "c3": ""
-          }
-        },
-        "b03_fila": {
-          "type": "fila",
-          "settings": {
-            "c1": "Cordón",
-            "c2": "Plano trenzado con dos cuentas doradas por lado; va fijo, es decorativo",
-            "c3": ""
-          }
-        },
-        "b04_fila": {
-          "type": "fila",
-          "settings": {
-            "c1": "Talón",
-            "c2": "Abierto, tipo mula: se desliza el pie",
-            "c3": ""
-          }
-        },
-        "b05_fila": {
-          "type": "fila",
-          "settings": {
-            "c1": "Tallas",
-            "c2": "35 a 40",
-            "c3": ""
-          }
-        }
-      },
-      "block_order": [
-        "b01_fila",
-        "b02_fila",
-        "b03_fila",
-        "b04_fila",
-        "b05_fila"
-      ],
+    "p04_comparador": {
+      "type": "bm-comparador-v2__kf73cc275",
       "settings": {
-        "modo": "lista",
-        "antetitulo": "",
-        "titulo": "Ficha",
-        "encabezado_1": "",
-        "encabezado_2": "",
-        "encabezado_3": "",
+        "antetitulo": "Desliza",
+        "titulo": "Sin tacón.",
+        "remate": "Con plataforma.",
+        "subtitulo": "Mueve la línea y mira el par de cerca antes de pedirlo.",
+        "imagen_a": "shopify://shop_images/bm-sueco-045-v4-06-tallas.jpg",
+        "etiqueta_a": "De lado",
+        "alt_a": "Mocasín-mula con plataforma de goma visto de lado",
+        "imagen_b": "shopify://shop_images/bm-sueco-045-v4-01-talco.jpg",
+        "etiqueta_b": "Por detrás",
+        "alt_b": "Mocasín-mula con plataforma visto por detrás, sin talón cerrado",
+        "proporcion": "3/4",
+        "inicio": 50,
+        "radio": 20,
         "nota": "",
-        "alineacion": "left",
-        "fondo": "#FAF7F4",
-        "texto": "#1C1C1C",
-        "destacado_fondo": "#A07040",
-        "destacado_texto": "#FFFFFF",
-        "padding_top": 24,
-        "padding_bottom": 24,
+        "fondo": "#1C1210",
+        "texto": "#FBF6F1",
+        "cabeza_acento": "#D2AE6A",
+        "acento": "#D2AE6A",
+        "acento_texto": "#111827",
+        "padding_top": 40,
+        "padding_bottom": 40,
         "padding_lateral": 16,
         "cta_mostrar": true,
         "cta_texto": "Pedir ahora",
-        "cta_subtexto": "Pagas al recibir · envío gratis"
+        "cta_subtexto": "Elige tu color y tu talla",
+        "boton_fondo": "#D2AE6A",
+        "boton_color": "#111827"
       }
     },
-    "p06_prueba_social": {
-      "type": "bm-resenas",
+    "p05_beneficios": {
+      "type": "bm-escena-v2__ka2075a11",
       "blocks": {
-        "b01_resena": {
-          "type": "resena",
+        "b01_titulo": {
+          "type": "bm-b-titulo__k1c12cd5e",
           "settings": {
-            "origen": "real_propia",
-            "foto": "shopify://shop_images/ailee-resena-whatsapp-01.webp",
-            "foto_alt": "Foto que envió la clienta por WhatsApp",
-            "texto": "Ay Dios mio quedaron divinos!! ya los estrené hoy y toda la gente preguntando donde los compré jsjs",
-            "nombre": "",
-            "detalle": "Compró: mocasín de la tienda",
-            "estrellas": 0,
-            "fuente": "https://cdn.shopify.com/s/files/1/0659/7214/2165/files/ailee-resena-whatsapp-01.webp",
-            "etiqueta": "Recreación con IA · no es la reseña de un comprador"
+            "estilo": "seccion",
+            "antetitulo": "Cómo es",
+            "texto": "Deslizas el pie.",
+            "remate": "Y el outfit cambia.",
+            "nivel": "h2",
+            "tamano": 26,
+            "subtitulo": ""
           }
         },
-        "b02_resena": {
-          "type": "resena",
+        "b02_lista": {
+          "type": "bm-b-lista",
           "settings": {
-            "origen": "real_propia",
-            "foto": "shopify://shop_images/ailee-resena-whatsapp-02.webp",
-            "foto_alt": "Foto que envió la clienta por WhatsApp",
-            "texto": "Hola buenas! ya me llegaron las sandalias, quedaron divinas, super comodas desde que me las puse",
-            "nombre": "",
-            "detalle": "Compró: mocasín de la tienda",
-            "estrellas": 0,
-            "fuente": "https://cdn.shopify.com/s/files/1/0659/7214/2165/files/ailee-resena-whatsapp-02.webp",
-            "etiqueta": "Recreación con IA · no es la reseña de un comprador"
-          }
-        },
-        "b03_resena": {
-          "type": "resena",
-          "settings": {
-            "origen": "real_propia",
-            "foto": "shopify://shop_images/ailee-resena-whatsapp-03.webp",
-            "foto_alt": "Foto que envió la clienta por WhatsApp",
-            "texto": "Buenas tardes, ya recibí mi sandalia sueca, la calidad me sorprendió, mil gracias",
-            "nombre": "",
-            "detalle": "Compró: sandalia sueca",
-            "estrellas": 0,
-            "fuente": "https://cdn.shopify.com/s/files/1/0659/7214/2165/files/ailee-resena-whatsapp-03.webp",
-            "etiqueta": "Recreación con IA · no es la reseña de un comprador"
+            "items": "Costura náutica: En la puntera, como en una bota náutica.\nCordón con cuentas doradas: Plano y decorativo.\nPlataforma de goma: Gruesa, para subirle el nivel al look.",
+            "icono": "✓"
           }
         }
       },
       "block_order": [
-        "b01_resena",
-        "b02_resena",
-        "b03_resena"
+        "b01_titulo",
+        "b02_lista"
       ],
       "settings": {
-        "titulo": "Lo que dicen nuestras clientas",
+        "imagen": "shopify://shop_images/bm-sueco-045-v4-02-animal-print.jpg",
+        "texto_alt": "Mocasín-mula con plataforma y cordón de cuentas doradas junto a un jean ancho",
+        "titulo_oculto": "",
+        "nivel_oculto": "h2",
+        "prioridad": false,
+        "diferir": true,
+        "disposicion": "imagen_arriba",
+        "posicion_texto": "end",
+        "sobre_degradado": true,
+        "alineacion": "center",
+        "ancho": "contenido",
+        "fondo": "#F1E6DC",
+        "panel_fondo": "#FBF6F1",
+        "texto": "#2B1D1A",
+        "acento": "#8C5A3C",
+        "acento_texto": "#FFFFFF",
+        "cabeza_acento": "#8C5A3C",
+        "panel_padding": 20,
+        "separacion": 10,
+        "padding_top": 0,
+        "padding_bottom": 20
+      }
+    },
+    "p06_solucion": {
+      "type": "bm-escena-v2__ka2075a11",
+      "blocks": {
+        "b01_titulo": {
+          "type": "bm-b-titulo__k1c12cd5e",
+          "settings": {
+            "estilo": "seccion",
+            "antetitulo": "Para cuándo es",
+            "texto": "Mismo jean. Mismo suéter.",
+            "remate": "Otro look.",
+            "nivel": "h2",
+            "tamano": 26,
+            "subtitulo": ""
+          }
+        },
+        "b02_lista": {
+          "type": "bm-b-lista",
+          "settings": {
+            "items": "A la u: El jean y el suéter de siempre, con zapato nuevo.\nA la oficina: Pantalón de tela y un toque de plataforma.\nPlan de fin de semana: Te lo pones deslizando el pie y sales.",
+            "icono": "✓"
+          }
+        },
+        "b03_cta": {
+          "type": "bm-b-cta__k89f79752",
+          "settings": {
+            "texto": "Pedir ahora",
+            "subtexto": "Elige tu color y tu talla",
+            "fondo": "#2B1D1A",
+            "color": "#FFFFFF",
+            "ancho": "completo",
+            "alineacion": "center",
+            "pad_y": 8,
+            "pulso": false
+          }
+        }
+      },
+      "block_order": [
+        "b01_titulo",
+        "b02_lista",
+        "b03_cta"
+      ],
+      "settings": {
+        "imagen": "shopify://shop_images/bm-sueco-045-v4-03-miel.jpg",
+        "texto_alt": "Mocasín-mula junto a un jean ancho y un suéter doblados sobre una silla",
+        "titulo_oculto": "",
+        "nivel_oculto": "h2",
+        "prioridad": false,
+        "diferir": true,
+        "disposicion": "imagen_arriba",
+        "posicion_texto": "end",
+        "sobre_degradado": true,
+        "alineacion": "center",
+        "ancho": "contenido",
+        "fondo": "#FBF6F1",
+        "panel_fondo": "#F1E6DC",
+        "texto": "#2B1D1A",
+        "acento": "#8C5A3C",
+        "acento_texto": "#FFFFFF",
+        "cabeza_acento": "#8C5A3C",
+        "panel_padding": 20,
+        "separacion": 10,
+        "padding_top": 0,
+        "padding_bottom": 20
+      }
+    },
+    "p07_cuenta": {
+      "type": "bm-cuenta-v2__kcce7c080",
+      "blocks": {
+        "b01_renglon": {
+          "type": "bm-b-renglon",
+          "settings": {
+            "concepto": "Mocasín-mula plataforma",
+            "origen": "antes",
+            "valor": "",
+            "precio_texto": "",
+            "estilo": "tachado"
+          }
+        },
+        "b02_renglon": {
+          "type": "bm-b-renglon",
+          "settings": {
+            "concepto": "Color a elegir",
+            "origen": "precio",
+            "valor": "",
+            "precio_texto": "169900",
+            "estilo": "destacado"
+          }
+        },
+        "b03_renglon": {
+          "type": "bm-b-renglon",
+          "settings": {
+            "concepto": "Talla a elegir",
+            "origen": "texto",
+            "valor": "Gratis",
+            "precio_texto": "",
+            "estilo": "normal"
+          }
+        },
+        "b04_renglon": {
+          "type": "bm-b-renglon",
+          "settings": {
+            "concepto": "Precio del par",
+            "origen": "texto",
+            "valor": "$0",
+            "precio_texto": "",
+            "estilo": "normal"
+          }
+        },
+        "b05_renglon": {
+          "type": "bm-b-renglon",
+          "settings": {
+            "concepto": "Total del pedido",
+            "origen": "precio",
+            "valor": "",
+            "precio_texto": "169900",
+            "estilo": "total"
+          }
+        }
+      },
+      "block_order": [
+        "b01_renglon",
+        "b02_renglon",
+        "b03_renglon",
+        "b04_renglon",
+        "b05_renglon"
+      ],
+      "settings": {
+        "antetitulo": "Tu pedido",
+        "titulo": "Lo que pides.",
+        "remate": "Antes de confirmar.",
+        "subtitulo": "",
+        "encabezado": "Resumen",
+        "nota": "",
+        "fondo": "#F1E6DC",
+        "texto": "#2B1D1A",
+        "cabeza_acento": "#8C5A3C",
+        "recibo_fondo": "#ffffff",
+        "recibo_texto": "#111827",
+        "acento": "#8C5A3C",
+        "padding_top": 40,
+        "padding_bottom": 40,
+        "padding_lateral": 16,
+        "cta_mostrar": false,
+        "cta_texto": "Pedir ahora",
+        "cta_subtexto": "Elige tu color y tu talla"
+      }
+    },
+    "p08_prueba_social": {
+      "type": "bm-resenas-v2__k34c51018",
+      "disabled": true,
+      "settings": {
+        "antetitulo": "El clog de esta temporada",
+        "titulo": "Mismo jean, otro look",
+        "remate": "en cuatro colores.",
+        "subtitulo": "",
         "disposicion": "carrusel",
         "alineacion": "center",
-        "aviso_ia": "Las tarjetas marcadas son recreaciones generadas con IA basadas en objeciones y usos documentados; no son reseñas de compradores.",
-        "fondo": "#FAF7F4",
-        "texto": "#1C1C1C",
-        "tarjeta_fondo": "#FFFFFF",
-        "tarjeta_texto": "#1C1C1C",
-        "padding_top": 16,
-        "padding_bottom": 16,
+        "aviso_ia": "",
+        "fondo": "#FBF6F1",
+        "texto": "#2B1D1A",
+        "cabeza_acento": "#8C5A3C",
+        "tarjeta_fondo": "#F1E6DC",
+        "tarjeta_texto": "#2B1D1A",
+        "padding_top": 40,
+        "padding_bottom": 40,
         "padding_lateral": 16,
         "cta_mostrar": true,
         "cta_texto": "Pedir ahora",
-        "cta_subtexto": "Pagas al recibir · envío gratis"
+        "cta_subtexto": "Elige tu color y tu talla"
       }
     },
-    "p07_faq": {
-      "type": "bm-faq",
+    "p09_conversaciones": {
+      "type": "bm-resenas-v2__k34c51018",
+      "disabled": true,
+      "settings": {
+        "antetitulo": "Talco, Animal Print, Miel o Negro",
+        "titulo": "Elige tu color",
+        "remate": "y estrena tu par.",
+        "subtitulo": "",
+        "disposicion": "chat",
+        "alineacion": "center",
+        "aviso_ia": "",
+        "fondo": "#F1E6DC",
+        "texto": "#2B1D1A",
+        "cabeza_acento": "#8C5A3C",
+        "tarjeta_fondo": "#FBF6F1",
+        "tarjeta_texto": "#2B1D1A",
+        "padding_top": 40,
+        "padding_bottom": 40,
+        "padding_lateral": 16,
+        "cta_mostrar": false,
+        "cta_texto": "Pedir ahora",
+        "cta_subtexto": "Elige tu color y tu talla"
+      }
+    },
+    "p10_confianza_envio": {
+      "type": "bm-beneficios-v2__k1b4b15a2",
+      "blocks": {
+        "b01_item": {
+          "type": "bm-b-item__k5b4b49f3",
+          "settings": {
+            "simbolo": "",
+            "titulo": "Cuatro colores",
+            "texto": "Talco, Animal Print, Miel y Negro."
+          }
+        },
+        "b02_item": {
+          "type": "bm-b-item__k5b4b49f3",
+          "settings": {
+            "simbolo": "",
+            "titulo": "Se calza deslizando",
+            "texto": "Es una mula: no tiene talón cerrado ni hay que amarrar nada."
+          }
+        },
+        "b03_item": {
+          "type": "bm-b-item__k5b4b49f3",
+          "settings": {
+            "simbolo": "",
+            "titulo": "Para un plan casual",
+            "texto": "Para caminar rápido o muchas horas, mejor un tenis."
+          }
+        }
+      },
+      "block_order": [
+        "b01_item",
+        "b02_item",
+        "b03_item"
+      ],
+      "settings": {
+        "antetitulo": "Antes de pedir",
+        "titulo": "Elige tu par.",
+        "remate": "Color y talla a tu gusto.",
+        "subtitulo": "",
+        "estilo": "fila",
+        "cols_movil": "1",
+        "cols_escritorio": "3",
+        "numerar": false,
+        "alineacion": "center",
+        "fondo": "#1C1210",
+        "texto": "#FBF6F1",
+        "cabeza_acento": "#D2AE6A",
+        "acento": "#D2AE6A",
+        "acento_texto": "#111827",
+        "padding_top": 40,
+        "padding_bottom": 40,
+        "padding_lateral": 16,
+        "item_padding": 20,
+        "radio": 12,
+        "icono_tam": 44,
+        "cta_mostrar": true,
+        "cta_texto": "Pedir ahora",
+        "cta_subtexto": "Elige tu color y tu talla",
+        "boton_fondo": "#D2AE6A",
+        "boton_color": "#111827"
+      }
+    },
+    "p11_faq": {
+      "type": "bm-preguntas-v2__k1a971156",
       "blocks": {
         "b01_pregunta": {
-          "type": "pregunta",
+          "type": "bm-b-pregunta",
           "settings": {
-            "pregunta": "¿Cuánto cuestan?",
-            "respuesta": "<p>Hoy $129.900 con envío gratis (antes $179.900: ahorras $50.000). Pagas al recibir.</p>"
+            "pregunta": "¿Qué colores hay?",
+            "respuesta": "<p>Son cuatro: Talco en cuero liso blanco, Animal Print en pelo sintético leopardo, Miel en gamuza camel y Negro en gamuza negra.</p>"
           }
         },
         "b02_pregunta": {
-          "type": "pregunta",
+          "type": "bm-b-pregunta",
           "settings": {
-            "pregunta": "¿Qué talla pido?",
-            "respuesta": "<p>Pide tu talla habitual, de la 35 a la 40. Si estás entre dos, pide la mayor. Arriba, en «Ver guía de tallas», está la tabla en centímetros.</p>"
+            "pregunta": "¿Cómo se calza?",
+            "respuesta": "<p>Deslizando el pie, como una pantufla de salir. Es una mula sin talón cerrado, y el cordón con cuentas es decorativo, no ajusta.</p>"
           }
         },
         "b03_pregunta": {
-          "type": "pregunta",
+          "type": "bm-b-pregunta",
           "settings": {
-            "pregunta": "¿Se me sale del pie?",
-            "respuesta": "<p>El frente cerrado sujeta el pie como un mocasín y el talón va abierto, como una mula. Es para salir, la u, la oficina y planes cortos; si vas a estar muchas horas de pie, mejor un tenis.</p>"
+            "pregunta": "¿Para qué plan sirve?",
+            "respuesta": "<p>Para un plan casual: la u, la oficina o el fin de semana. Para caminar rápido o muchas horas seguidas, mejor un tenis.</p>"
           }
         },
         "b04_pregunta": {
-          "type": "pregunta",
+          "type": "bm-b-pregunta",
           "settings": {
-            "pregunta": "¿El cordón se desamarra?",
-            "respuesta": "<p>No. El lazo va fijo y es decorativo: no lo tienes que amarrar ni ajustar.</p>"
+            "pregunta": "¿Cómo es la plataforma?",
+            "respuesta": "<p>Es una plataforma gruesa de goma, con costura tipo bota náutica en la puntera y cordón plano con cuentas doradas.</p>"
           }
         },
         "b05_pregunta": {
-          "type": "pregunta",
+          "type": "bm-b-pregunta",
           "settings": {
-            "pregunta": "¿Cómo pago?",
-            "respuesta": "<p>Pagas al recibir, en la puerta de tu casa. El envío es gratis.</p>"
-          }
-        },
-        "b06_pregunta": {
-          "type": "pregunta",
-          "settings": {
-            "pregunta": "¿Cuánto tarda?",
-            "respuesta": "<p>De 3 a 5 días hábiles.</p>"
+            "pregunta": "¿De qué es cada color?",
+            "respuesta": "<p>Talco es cuero liso blanco, Animal Print es pelo sintético leopardo, Miel es gamuza camel y Negro es gamuza negra.</p>"
           }
         }
       },
@@ -628,55 +732,79 @@
         "b02_pregunta",
         "b03_pregunta",
         "b04_pregunta",
-        "b05_pregunta",
-        "b06_pregunta"
+        "b05_pregunta"
       ],
       "settings": {
-        "titulo": "Preguntas frecuentes",
-        "alineacion": "left",
-        "abrir_primera": false,
-        "fondo": "#FAF7F4",
-        "texto": "#1C1C1C",
-        "padding_top": 16,
-        "padding_bottom": 16,
+        "antetitulo": "Antes de pedir",
+        "titulo": "Preguntas",
+        "remate": "que nos hacen.",
+        "alineacion": "center",
+        "fondo": "#F1E6DC",
+        "texto": "#2B1D1A",
+        "cabeza_acento": "#8C5A3C",
+        "padding_top": 40,
+        "padding_bottom": 40,
         "padding_lateral": 16,
         "cta_mostrar": false,
         "cta_texto": "Pedir ahora",
-        "cta_subtexto": "Pagas al recibir · envío gratis"
+        "cta_subtexto": "Elige tu color y tu talla"
       }
     },
-    "p08_oferta_cta": {
-      "type": "bm-escena",
+    "p12_oferta_cta": {
+      "type": "bm-cierre-v2__k769df1cf",
       "blocks": {
         "b01_titulo": {
-          "type": "titulo",
+          "type": "bm-b-titulo__k1c12cd5e",
           "settings": {
-            "texto": "Llévalos hoy, pagas al recibir",
+            "estilo": "seccion",
+            "antetitulo": "El clog de esta temporada",
+            "texto": "Mismo jean.",
+            "remate": "Otro look.",
             "nivel": "h2",
-            "tamano": 26
+            "tamano": 26,
+            "subtitulo": ""
           }
         },
         "b02_texto": {
-          "type": "texto",
+          "type": "bm-b-texto__k96b0ad3c",
           "settings": {
-            "texto": "<p>Eliges color y talla al pedir. Envío gratis a toda Colombia.</p>"
+            "estilo": "texto",
+            "texto": "<p>Elige tu color, confirma tu talla y pide tu mocasín-mula con plataforma.</p>"
           }
         },
         "b03_precio": {
-          "type": "precio",
+          "type": "bm-b-precio__k9ca4cd28",
           "settings": {
+            "estilo": "linea",
             "prefijo": "Hoy",
             "precio_texto": "",
-            "mostrar_ahorro": true,
-            "promo_texto": "",
+            "ahorro": "porcentaje",
+            "ahorro_texto": "Ahorras",
+            "descuento_texto": "OFF",
             "nota": ""
           }
         },
-        "b04_cta": {
-          "type": "cta",
+        "b03_precio_promo": {
+          "type": "bm-b-promo",
+          "settings": {
+            "texto": "",
+            "estilo": "pildora"
+          }
+        },
+        "b04_lista": {
+          "type": "bm-b-lista",
+          "settings": {
+            "items": "Talco: cuero liso blanco\nAnimal Print: pelo sintético leopardo\nMiel: gamuza camel\nNegro: gamuza negra",
+            "icono": "✓"
+          }
+        },
+        "b05_cta": {
+          "type": "bm-b-cta__k89f79752",
           "settings": {
             "texto": "Pedir ahora",
-            "subtexto": "Pagas al recibir · envío gratis",
+            "subtexto": "Elige tu color y tu talla",
+            "fondo": "#D2AE6A",
+            "color": "#111827",
             "ancho": "completo",
             "alineacion": "center",
             "pad_y": 8,
@@ -688,28 +816,30 @@
         "b01_titulo",
         "b02_texto",
         "b03_precio",
-        "b04_cta"
+        "b03_precio_promo",
+        "b04_lista",
+        "b05_cta"
       ],
       "settings": {
-        "imagen": "shopify://shop_images/sueco-045_cierre.webp",
-        "texto_alt": "(sin texto integrado: titular y precio en HTML)",
+        "texto_alt": "",
         "titulo_oculto": "",
         "nivel_oculto": "h2",
         "prioridad": false,
         "diferir": true,
-        "disposicion": "imagen_arriba",
+        "disposicion": "solo_texto",
         "posicion_texto": "end",
         "sobre_degradado": true,
-        "alineacion": "left",
+        "alineacion": "center",
         "ancho": "contenido",
-        "fondo": "#FAF7F4",
-        "texto": "#1C1C1C",
-        "acento": "#A07040",
-        "acento_texto": "#FFFFFF",
+        "fondo": "#1C1210",
+        "texto": "#FBF6F1",
+        "acento": "#D2AE6A",
+        "acento_texto": "#111827",
+        "cabeza_acento": "#D2AE6A",
         "panel_padding": 20,
         "separacion": 10,
-        "padding_top": 0,
-        "padding_bottom": 0
+        "padding_top": 20,
+        "padding_bottom": 20
       }
     }
   },
@@ -719,10 +849,14 @@
     "p02_oferta",
     "main",
     "p03_ocasiones",
-    "p04_beneficios",
-    "p05_especificaciones",
-    "p06_prueba_social",
-    "p07_faq",
-    "p08_oferta_cta"
+    "p04_comparador",
+    "p05_beneficios",
+    "p06_solucion",
+    "p07_cuenta",
+    "p08_prueba_social",
+    "p09_conversaciones",
+    "p10_confianza_envio",
+    "p11_faq",
+    "p12_oferta_cta"
   ]
 }
