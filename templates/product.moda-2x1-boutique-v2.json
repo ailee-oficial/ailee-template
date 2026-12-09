@@ -1,0 +1,862 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "ajustes": {
+      "type": "bm-ajustes-v2__kf683be45",
+      "settings": {
+        "aplicar_fondo": true,
+        "fondo_pagina": "#FBF6F1",
+        "texto_pagina": "#2B1D1A",
+        "ancho_max": 780,
+        "movimiento_pagina": true,
+        "ficha_modo": "oculta",
+        "ficha_margen_lateral": 16,
+        "ocultar_galeria": true,
+        "ocultar_descripcion": true,
+        "ficha_fondo": "#FBF6F1",
+        "ficha_texto": "#2B1D1A",
+        "ficha_padding": 12,
+        "pie_fondo": "#2B1D1A",
+        "pie_texto": "#FBF6F1",
+        "pie_acento": "#8C5A3C",
+        "cta_fondo": "#2B1D1A",
+        "cta_texto": "#FFFFFF",
+        "cta_radio": 12,
+        "cta_alto": 54,
+        "cta_letra": 17,
+        "rsi_aplicar": true,
+        "cta_sombra": true,
+        "cta_fuente": "tema",
+        "cta_mayusculas": false,
+        "cta_animacion": "salto"
+      }
+    },
+    "p01_cinta": {
+      "type": "bm-cinta-v2__k305ae034",
+      "settings": {
+        "frases": "pago|Pago contra entrega\ncamion|Envío gratis\nreloj|Llega en 3 a 5 días hábiles",
+        "separador": "·",
+        "animada": true,
+        "duracion": 24,
+        "tamano": 14,
+        "padding": 9,
+        "fondo": "#8C5A3C",
+        "texto": "#FFFFFF"
+      }
+    },
+    "p02_oferta": {
+      "type": "bm-primera-v2__k9286c355",
+      "blocks": {
+        "galeria": {
+          "type": "bm-b-galeria__k2c8e473a",
+          "settings": {
+            "portada": "historias",
+            "proporcion": "3 / 4",
+            "tira": "nada",
+            "contador": false
+          },
+          "blocks": {
+            "b01_foto": {
+              "type": "bm-b-foto",
+              "settings": {
+                "imagen": "shopify://shop_images/bm-moda-2x1-boutique-01-azul.jpg",
+                "color": "",
+                "alt": "Mujer con el body de encaje negro sostiene el perfume Bésame junto a su caja dorada"
+              }
+            },
+            "b02_foto": {
+              "type": "bm-b-foto",
+              "settings": {
+                "imagen": "shopify://shop_images/bm-moda-2x1-boutique-02-negro.jpg",
+                "color": "",
+                "alt": "Perfume Bésame y body de encaje negro juntos"
+              }
+            },
+            "b03_foto": {
+              "type": "bm-b-foto",
+              "settings": {
+                "imagen": "shopify://shop_images/bm-moda-2x1-boutique-03-rosado.jpg",
+                "color": "",
+                "alt": "Body de encaje negro de frente"
+              }
+            },
+            "b04_foto": {
+              "type": "bm-b-foto",
+              "settings": {
+                "imagen": "shopify://shop_images/bm-moda-2x1-boutique-1-30min.jpg",
+                "color": "",
+                "alt": "Perfume Bésame Sensual Gold en su caja dorada"
+              }
+            },
+            "b05_foto": {
+              "type": "bm-b-foto",
+              "settings": {
+                "imagen": "shopify://shop_images/bm-moda-2x1-boutique-2-2h.jpg",
+                "color": "",
+                "alt": "Escena de noche con el kit"
+              }
+            }
+          },
+          "block_order": [
+            "b01_foto",
+            "b02_foto",
+            "b03_foto",
+            "b04_foto",
+            "b05_foto"
+          ]
+        },
+        "titulo": {
+          "type": "bm-b-titulo__k1c12cd5e",
+          "settings": {
+            "estilo": "producto",
+            "antetitulo": "Lleva 2 pares",
+            "texto": "Tenis sin cordones: deslizas el pie y sales",
+            "remate": "2 pares, domicilio gratis.",
+            "nivel": "h1",
+            "tamano": 26,
+            "subtitulo": "Lleva 2 pares, elige tus 2 colores y recíbelos con domicilio gratis."
+          }
+        },
+        "pasos": {
+          "type": "bm-b-pasos__ka8f30660",
+          "settings": {},
+          "blocks": {
+            "b07_caracteristica": {
+              "type": "bm-b-texto__k96b0ad3c",
+              "settings": {
+                "estilo": "paso",
+                "icono": "shopify://shop_images/bm-moda-2x1-boutique-3-20h.jpg",
+                "simbolo": "1",
+                "titulo": "Calce directo, sin cordones",
+                "texto": "<p>Cuello elástico y tejido tipo malla: metes el pie y listo, sin agacharte a amarrar.</p>"
+              }
+            },
+            "b08_caracteristica": {
+              "type": "bm-b-texto__k96b0ad3c",
+              "settings": {
+                "estilo": "paso",
+                "icono": "shopify://shop_images/bm-moda-2x1-boutique-01-color-azul.jpg",
+                "simbolo": "2",
+                "titulo": "Elige tus 2 colores",
+                "texto": "<p>Azul marino, negro o rosado empolvado. Escoges el color de cada par.</p>"
+              }
+            }
+          },
+          "block_order": [
+            "b07_caracteristica",
+            "b08_caracteristica"
+          ]
+        },
+        "b09_precio": {
+          "type": "bm-b-precio__k9ca4cd28",
+          "settings": {
+            "estilo": "tarjeta",
+            "prefijo": "",
+            "precio_texto": "",
+            "ahorro": "pildora",
+            "ahorro_texto": "Ahorras",
+            "descuento_texto": "OFF",
+            "nota": ""
+          }
+        },
+        "promo": {
+          "type": "bm-b-promo",
+          "settings": {
+            "texto": "",
+            "estilo": "pildora"
+          }
+        },
+        "selector": {
+          "type": "bm-b-selector__k319b3b0f",
+          "settings": {
+            "opcion": "Color",
+            "etiqueta": "",
+            "estilo": "foto",
+            "mostrar_agotados": true,
+            "nota": ""
+          }
+        },
+        "existencias": {
+          "type": "bm-b-existencias",
+          "settings": {
+            "umbral": 10,
+            "texto": "¡Quedan [n] unidades!",
+            "texto_una": "¡Queda la última unidad!"
+          }
+        },
+        "contador": {
+          "type": "bm-b-contador__k5c3dd6c5",
+          "settings": {
+            "modo": "visita",
+            "minutos": 10,
+            "fin_texto": "Oferta terminada",
+            "texto": "La oferta termina en"
+          }
+        },
+        "b10_boton": {
+          "type": "bm-b-cta__k89f79752",
+          "settings": {
+            "texto": "Pedir ahora · pago contra entrega",
+            "subtexto": "Pagas al recibir",
+            "fondo": "#2B1D1A",
+            "color": "#FFFFFF",
+            "ancho": "completo",
+            "alineacion": "center",
+            "pad_y": 4,
+            "pulso": false
+          }
+        },
+        "franja": {
+          "type": "bm-b-franja",
+          "settings": {
+            "estilo": "lista",
+            "i1_titulo": "Pago contra entrega",
+            "i1_texto": "",
+            "i2_titulo": "Envío gratis a todo Colombia",
+            "i2_texto": "",
+            "i3_titulo": "Llega en 3 a 5 días hábiles",
+            "i3_texto": "",
+            "i4_titulo": "",
+            "i4_texto": "",
+            "whatsapp": false
+          }
+        }
+      },
+      "block_order": [
+        "galeria",
+        "titulo",
+        "pasos",
+        "b09_precio",
+        "promo",
+        "selector",
+        "existencias",
+        "contador",
+        "b10_boton",
+        "franja"
+      ],
+      "settings": {
+        "alineacion": "center",
+        "fondo": "#FBF6F1",
+        "texto": "#2B1D1A",
+        "tarjeta_fondo": "#F1E6DC",
+        "tarjeta_texto": "#2B1D1A",
+        "pildora_fondo": "#8C5A3C",
+        "pildora_texto": "#FFFFFF",
+        "separacion": 14,
+        "padding_top": 0,
+        "padding_bottom": 20,
+        "padding_lateral": 16,
+        "color_inicial": ""
+      }
+    },
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "comprar": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": false,
+            "show_gift_card_recipient": false
+          }
+        },
+        "descripcion": {
+          "type": "description",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "comprar",
+        "descripcion"
+      ],
+      "settings": {
+        "bm_omitir_galeria": true,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "p03_ocasiones": {
+      "type": "bm-galeria-v2__k3c369172",
+      "blocks": {
+        "b01_escena": {
+          "type": "bm-b-escena",
+          "settings": {
+            "imagen": "shopify://shop_images/bm-moda-2x1-boutique-02-color-negro.jpg",
+            "etiqueta": "Los tenis slip-on"
+          }
+        },
+        "b02_escena": {
+          "type": "bm-b-escena",
+          "settings": {
+            "imagen": "shopify://shop_images/bm-moda-2x1-boutique-03-color-rosado.jpg",
+            "etiqueta": "Para tu día en movimiento"
+          }
+        },
+        "b03_escena": {
+          "type": "bm-b-escena",
+          "settings": {
+            "imagen": "shopify://shop_images/bm-moda-2x1-boutique-04-detalle-arriba.jpg",
+            "etiqueta": "El tejido tipo malla"
+          }
+        },
+        "b04_escena": {
+          "type": "bm-b-escena",
+          "settings": {
+            "imagen": "shopify://shop_images/bm-moda-2x1-boutique-05-tallas.jpg",
+            "etiqueta": "El cuello elástico"
+          }
+        },
+        "b05_escena": {
+          "type": "bm-b-escena",
+          "settings": {
+            "imagen": "shopify://shop_images/bm-moda-2x1-boutique-01-azul.jpg",
+            "etiqueta": "La suela flexible"
+          }
+        }
+      },
+      "block_order": [
+        "b01_escena",
+        "b02_escena",
+        "b03_escena",
+        "b04_escena",
+        "b05_escena"
+      ],
+      "settings": {
+        "antetitulo": "De cerca",
+        "titulo": "Mira los tenis.",
+        "remate": "Detalle por detalle.",
+        "subtitulo": "",
+        "disposicion": "carrusel",
+        "ancho_tarjeta": 75,
+        "radio": 12,
+        "diferir": true,
+        "alineacion": "center",
+        "fondo": "#F1E6DC",
+        "texto": "#2B1D1A",
+        "cabeza_acento": "#8C5A3C",
+        "padding_top": 40,
+        "padding_bottom": 40,
+        "padding_lateral": 16,
+        "cta_mostrar": false,
+        "cta_texto": "Pedir ahora · pago contra entrega",
+        "cta_subtexto": "Pagas al recibir"
+      }
+    },
+    "p04_comparador": {
+      "type": "bm-comparador-v2__kf73cc275",
+      "settings": {
+        "antetitulo": "Desliza",
+        "titulo": "Antes de ponerlos.",
+        "remate": "Y ya puestos.",
+        "subtitulo": "Mueve la línea y mira cómo son los tenis antes de pedirlos.",
+        "imagen_a": "shopify://shop_images/bm-moda-2x1-boutique-02-negro.jpg",
+        "etiqueta_a": "Sin poner",
+        "alt_a": "Tenis slip-on de malla sin cordones, vistos antes de ponerlos",
+        "imagen_b": "shopify://shop_images/bm-moda-2x1-boutique-03-rosado.jpg",
+        "etiqueta_b": "Puestos",
+        "alt_b": "Tenis slip-on de malla sin cordones, vistos ya puestos",
+        "proporcion": "3/4",
+        "inicio": 50,
+        "radio": 20,
+        "nota": "",
+        "fondo": "#1C1210",
+        "texto": "#FBF6F1",
+        "cabeza_acento": "#D2AE6A",
+        "acento": "#D2AE6A",
+        "acento_texto": "#111827",
+        "padding_top": 40,
+        "padding_bottom": 40,
+        "padding_lateral": 16,
+        "cta_mostrar": true,
+        "cta_texto": "Pedir ahora · pago contra entrega",
+        "cta_subtexto": "Pagas al recibir",
+        "boton_fondo": "#D2AE6A",
+        "boton_color": "#111827"
+      }
+    },
+    "p05_beneficios": {
+      "type": "bm-escena-v2__ka2075a11",
+      "blocks": {
+        "b01_titulo": {
+          "type": "bm-b-titulo__k1c12cd5e",
+          "settings": {
+            "estilo": "seccion",
+            "antetitulo": "Qué incluye",
+            "texto": "Recibes 2 pares.",
+            "remate": "Y esto es lo que tienen.",
+            "nivel": "h2",
+            "tamano": 26,
+            "subtitulo": ""
+          }
+        },
+        "b02_lista": {
+          "type": "bm-b-lista",
+          "settings": {
+            "items": "Sin cordones: Cuello elástico para meter el pie directo.\nTejido tipo malla: Livianos para el día a día.\nSuela flexible: Entresuela ligera y suela de una pieza.\nTres colores: Azul marino, negro y rosado empolvado.",
+            "icono": "✓"
+          }
+        }
+      },
+      "block_order": [
+        "b01_titulo",
+        "b02_lista"
+      ],
+      "settings": {
+        "imagen": "shopify://shop_images/bm-moda-2x1-boutique-1-30min.jpg",
+        "texto_alt": "Tenis slip-on de malla sin cordones, en varios colores",
+        "titulo_oculto": "",
+        "nivel_oculto": "h2",
+        "prioridad": false,
+        "diferir": true,
+        "disposicion": "imagen_arriba",
+        "posicion_texto": "end",
+        "sobre_degradado": true,
+        "alineacion": "center",
+        "ancho": "contenido",
+        "fondo": "#F1E6DC",
+        "panel_fondo": "#FBF6F1",
+        "texto": "#2B1D1A",
+        "acento": "#8C5A3C",
+        "acento_texto": "#FFFFFF",
+        "cabeza_acento": "#8C5A3C",
+        "panel_padding": 20,
+        "separacion": 10,
+        "padding_top": 0,
+        "padding_bottom": 20
+      }
+    },
+    "p06_solucion": {
+      "type": "bm-escena-v2__ka2075a11",
+      "blocks": {
+        "b01_titulo": {
+          "type": "bm-b-titulo__k1c12cd5e",
+          "settings": {
+            "estilo": "seccion",
+            "antetitulo": "Para cuándo es",
+            "texto": "Tu día tiene",
+            "remate": "muchas salidas de afán.",
+            "nivel": "h2",
+            "tamano": 26,
+            "subtitulo": ""
+          }
+        },
+        "b02_lista": {
+          "type": "bm-b-lista",
+          "settings": {
+            "items": "El trabajo: Livianos para pasar el día de pie.\nLos mandados: Te los pones sin amarrar y sales.\nEl bus y la calle: Combinan con jean o leggings.\nDos colores: Un par para cada plan.",
+            "icono": "✓"
+          }
+        },
+        "b03_cta": {
+          "type": "bm-b-cta__k89f79752",
+          "settings": {
+            "texto": "Pedir ahora · pago contra entrega",
+            "subtexto": "Pagas al recibir",
+            "fondo": "#2B1D1A",
+            "color": "#FFFFFF",
+            "ancho": "completo",
+            "alineacion": "center",
+            "pad_y": 8,
+            "pulso": false
+          }
+        }
+      },
+      "block_order": [
+        "b01_titulo",
+        "b02_lista",
+        "b03_cta"
+      ],
+      "settings": {
+        "imagen": "shopify://shop_images/bm-moda-2x1-boutique-2-2h.jpg",
+        "texto_alt": "Mujer caminando con tenis slip-on de malla y jean",
+        "titulo_oculto": "",
+        "nivel_oculto": "h2",
+        "prioridad": false,
+        "diferir": true,
+        "disposicion": "imagen_arriba",
+        "posicion_texto": "end",
+        "sobre_degradado": true,
+        "alineacion": "center",
+        "ancho": "contenido",
+        "fondo": "#FBF6F1",
+        "panel_fondo": "#F1E6DC",
+        "texto": "#2B1D1A",
+        "acento": "#8C5A3C",
+        "acento_texto": "#FFFFFF",
+        "cabeza_acento": "#8C5A3C",
+        "panel_padding": 20,
+        "separacion": 10,
+        "padding_top": 0,
+        "padding_bottom": 20
+      }
+    },
+    "p07_cuenta": {
+      "type": "bm-cuenta-v2__kcce7c080",
+      "blocks": {
+        "b01_renglon": {
+          "type": "bm-b-renglon",
+          "settings": {
+            "concepto": "2 pares de tenis sin cordones",
+            "origen": "antes",
+            "valor": "",
+            "precio_texto": "",
+            "estilo": "tachado"
+          }
+        },
+        "b02_renglon": {
+          "type": "bm-b-renglon",
+          "settings": {
+            "concepto": "Oferta: lleva 2 pares",
+            "origen": "precio",
+            "valor": "",
+            "precio_texto": "169900",
+            "estilo": "destacado"
+          }
+        },
+        "b03_renglon": {
+          "type": "bm-b-renglon",
+          "settings": {
+            "concepto": "Domicilio gratis",
+            "origen": "texto",
+            "valor": "Gratis",
+            "precio_texto": "",
+            "estilo": "normal"
+          }
+        },
+        "b04_renglon": {
+          "type": "bm-b-renglon",
+          "settings": {
+            "concepto": "Pagas hoy",
+            "origen": "texto",
+            "valor": "$0",
+            "precio_texto": "",
+            "estilo": "normal"
+          }
+        },
+        "b05_renglon": {
+          "type": "bm-b-renglon",
+          "settings": {
+            "concepto": "Al recibirlos",
+            "origen": "precio",
+            "valor": "",
+            "precio_texto": "169900",
+            "estilo": "total"
+          }
+        }
+      },
+      "block_order": [
+        "b01_renglon",
+        "b02_renglon",
+        "b03_renglon",
+        "b04_renglon",
+        "b05_renglon"
+      ],
+      "settings": {
+        "antetitulo": "La cuenta",
+        "titulo": "Lo que pagas.",
+        "remate": "Y cuándo lo pagas.",
+        "subtitulo": "",
+        "encabezado": "Tu pedido",
+        "nota": "",
+        "fondo": "#F1E6DC",
+        "texto": "#2B1D1A",
+        "cabeza_acento": "#8C5A3C",
+        "recibo_fondo": "#ffffff",
+        "recibo_texto": "#111827",
+        "acento": "#8C5A3C",
+        "padding_top": 40,
+        "padding_bottom": 40,
+        "padding_lateral": 16,
+        "cta_mostrar": false,
+        "cta_texto": "Pedir ahora · pago contra entrega",
+        "cta_subtexto": "Pagas al recibir"
+      }
+    },
+    "p08_prueba_social": {
+      "type": "bm-resenas-v2__k34c51018",
+      "disabled": true,
+      "settings": {
+        "antetitulo": "Sus opiniones",
+        "titulo": "Lo que dicen",
+        "remate": "de sus tenis.",
+        "subtitulo": "",
+        "disposicion": "carrusel",
+        "alineacion": "center",
+        "aviso_ia": "",
+        "fondo": "#FBF6F1",
+        "texto": "#2B1D1A",
+        "cabeza_acento": "#8C5A3C",
+        "tarjeta_fondo": "#F1E6DC",
+        "tarjeta_texto": "#2B1D1A",
+        "padding_top": 40,
+        "padding_bottom": 40,
+        "padding_lateral": 16,
+        "cta_mostrar": true,
+        "cta_texto": "Pedir ahora · pago contra entrega",
+        "cta_subtexto": "Pagas al recibir"
+      }
+    },
+    "p09_conversaciones": {
+      "type": "bm-resenas-v2__k34c51018",
+      "disabled": true,
+      "settings": {
+        "antetitulo": "Por WhatsApp",
+        "titulo": "Lo que escriben",
+        "remate": "sobre sus tenis.",
+        "subtitulo": "",
+        "disposicion": "chat",
+        "alineacion": "center",
+        "aviso_ia": "",
+        "fondo": "#F1E6DC",
+        "texto": "#2B1D1A",
+        "cabeza_acento": "#8C5A3C",
+        "tarjeta_fondo": "#FBF6F1",
+        "tarjeta_texto": "#2B1D1A",
+        "padding_top": 40,
+        "padding_bottom": 40,
+        "padding_lateral": 16,
+        "cta_mostrar": false,
+        "cta_texto": "Pedir ahora · pago contra entrega",
+        "cta_subtexto": "Pagas al recibir"
+      }
+    },
+    "p10_confianza_envio": {
+      "type": "bm-beneficios-v2__k1b4b15a2",
+      "blocks": {
+        "b01_item": {
+          "type": "bm-b-item__k5b4b49f3",
+          "settings": {
+            "simbolo": "",
+            "titulo": "Pago contra entrega",
+            "texto": "Pagas al recibir tus tenis."
+          }
+        },
+        "b02_item": {
+          "type": "bm-b-item__k5b4b49f3",
+          "settings": {
+            "simbolo": "",
+            "titulo": "Domicilio gratis",
+            "texto": "En tu pedido de 2 pares."
+          }
+        },
+        "b03_item": {
+          "type": "bm-b-item__k5b4b49f3",
+          "settings": {
+            "simbolo": "",
+            "titulo": "Elige tus 2 colores",
+            "texto": "Azul marino, negro o rosado empolvado."
+          }
+        }
+      },
+      "block_order": [
+        "b01_item",
+        "b02_item",
+        "b03_item"
+      ],
+      "settings": {
+        "antetitulo": "Sin pagar antes",
+        "titulo": "Pides hoy.",
+        "remate": "Pagas cuando lo recibes.",
+        "subtitulo": "",
+        "estilo": "fila",
+        "cols_movil": "1",
+        "cols_escritorio": "3",
+        "numerar": false,
+        "alineacion": "center",
+        "fondo": "#1C1210",
+        "texto": "#FBF6F1",
+        "cabeza_acento": "#D2AE6A",
+        "acento": "#D2AE6A",
+        "acento_texto": "#111827",
+        "padding_top": 40,
+        "padding_bottom": 40,
+        "padding_lateral": 16,
+        "item_padding": 20,
+        "radio": 12,
+        "icono_tam": 44,
+        "cta_mostrar": true,
+        "cta_texto": "Pedir ahora · pago contra entrega",
+        "cta_subtexto": "Pagas al recibir",
+        "boton_fondo": "#D2AE6A",
+        "boton_color": "#111827"
+      }
+    },
+    "p11_faq": {
+      "type": "bm-preguntas-v2__k1a971156",
+      "blocks": {
+        "b01_pregunta": {
+          "type": "bm-b-pregunta",
+          "settings": {
+            "pregunta": "¿Qué trae el pedido?",
+            "respuesta": "<p>2 pares de tenis slip-on, sin cordones, de tejido tipo malla con cuello elástico.</p>"
+          }
+        },
+        "b02_pregunta": {
+          "type": "bm-b-pregunta",
+          "settings": {
+            "pregunta": "¿Cómo pago?",
+            "respuesta": "<p>Pagas al recibir tu pedido.</p>"
+          }
+        },
+        "b03_pregunta": {
+          "type": "bm-b-pregunta",
+          "settings": {
+            "pregunta": "¿Cuánto cuesta el envío?",
+            "respuesta": "<p>Nada. El domicilio es gratis.</p>"
+          }
+        },
+        "b04_pregunta": {
+          "type": "bm-b-pregunta",
+          "settings": {
+            "pregunta": "¿Cómo elijo mis 2 colores?",
+            "respuesta": "<p>Hay azul marino, negro y rosado empolvado. El color del segundo par lo eliges en el formulario del pedido.</p>"
+          }
+        },
+        "b05_pregunta": {
+          "type": "bm-b-pregunta",
+          "settings": {
+            "pregunta": "¿Sirven para correr?",
+            "respuesta": "<p>No, no son tenis para correr. Son livianos, con entresuela ligera y suela flexible, hechos para el día a día.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b01_pregunta",
+        "b02_pregunta",
+        "b03_pregunta",
+        "b04_pregunta",
+        "b05_pregunta"
+      ],
+      "settings": {
+        "antetitulo": "Antes de pedir",
+        "titulo": "Preguntas",
+        "remate": "que nos hacen.",
+        "alineacion": "center",
+        "fondo": "#F1E6DC",
+        "texto": "#2B1D1A",
+        "cabeza_acento": "#8C5A3C",
+        "padding_top": 40,
+        "padding_bottom": 40,
+        "padding_lateral": 16,
+        "cta_mostrar": false,
+        "cta_texto": "Pedir ahora · pago contra entrega",
+        "cta_subtexto": "Pagas al recibir"
+      }
+    },
+    "p12_oferta_cta": {
+      "type": "bm-cierre-v2__k769df1cf",
+      "blocks": {
+        "b01_titulo": {
+          "type": "bm-b-titulo__k1c12cd5e",
+          "settings": {
+            "estilo": "seccion",
+            "antetitulo": "Lleva 2 pares",
+            "texto": "Deslizas el pie",
+            "remate": "y sales.",
+            "nivel": "h2",
+            "tamano": 26,
+            "subtitulo": ""
+          }
+        },
+        "b02_texto": {
+          "type": "bm-b-texto__k96b0ad3c",
+          "settings": {
+            "estilo": "texto",
+            "texto": "<p>Lleva 2 pares con domicilio gratis. Eliges tus 2 colores y pagas al recibir.</p>"
+          }
+        },
+        "b03_precio": {
+          "type": "bm-b-precio__k9ca4cd28",
+          "settings": {
+            "estilo": "linea",
+            "prefijo": "Hoy",
+            "precio_texto": "",
+            "ahorro": "porcentaje",
+            "ahorro_texto": "Ahorras",
+            "descuento_texto": "OFF",
+            "nota": ""
+          }
+        },
+        "b03_precio_promo": {
+          "type": "bm-b-promo",
+          "settings": {
+            "texto": "",
+            "estilo": "pildora"
+          }
+        },
+        "b04_lista": {
+          "type": "bm-b-lista",
+          "settings": {
+            "items": "2 pares, domicilio gratis\nElige tus 2 colores\nPagas al recibir",
+            "icono": "✓"
+          }
+        },
+        "b05_cta": {
+          "type": "bm-b-cta__k89f79752",
+          "settings": {
+            "texto": "Pedir ahora · pago contra entrega",
+            "subtexto": "Pagas al recibir",
+            "fondo": "#D2AE6A",
+            "color": "#111827",
+            "ancho": "completo",
+            "alineacion": "center",
+            "pad_y": 8,
+            "pulso": false
+          }
+        }
+      },
+      "block_order": [
+        "b01_titulo",
+        "b02_texto",
+        "b03_precio",
+        "b03_precio_promo",
+        "b04_lista",
+        "b05_cta"
+      ],
+      "settings": {
+        "texto_alt": "",
+        "titulo_oculto": "",
+        "nivel_oculto": "h2",
+        "prioridad": false,
+        "diferir": true,
+        "disposicion": "solo_texto",
+        "posicion_texto": "end",
+        "sobre_degradado": true,
+        "alineacion": "center",
+        "ancho": "contenido",
+        "fondo": "#1C1210",
+        "texto": "#FBF6F1",
+        "acento": "#D2AE6A",
+        "acento_texto": "#111827",
+        "cabeza_acento": "#D2AE6A",
+        "panel_padding": 20,
+        "separacion": 10,
+        "padding_top": 20,
+        "padding_bottom": 20
+      }
+    }
+  },
+  "order": [
+    "ajustes",
+    "p01_cinta",
+    "p02_oferta",
+    "main",
+    "p03_ocasiones",
+    "p04_comparador",
+    "p05_beneficios",
+    "p06_solucion",
+    "p07_cuenta",
+    "p08_prueba_social",
+    "p09_conversaciones",
+    "p10_confianza_envio",
+    "p11_faq",
+    "p12_oferta_cta"
+  ]
+}
