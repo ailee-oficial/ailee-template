@@ -159,8 +159,8 @@
           "type": "bm-b-precio__k9ca4cd28",
           "settings": {
             "estilo": "tarjeta",
-            "prefijo": "",
-            "precio_texto": "",
+            "prefijo": "2 por",
+            "precio_texto": "$199.700",
             "ahorro": "pildora",
             "ahorro_texto": "Ahorras",
             "descuento_texto": "OFF",
@@ -170,7 +170,7 @@
         "promo": {
           "type": "bm-b-promo",
           "settings": {
-            "texto": "",
+            "texto": "Promo 2x1 · Pagas 1, te llevas 2",
             "estilo": "pildora"
           }
         },
@@ -776,8 +776,8 @@
           "type": "bm-b-precio__k9ca4cd28",
           "settings": {
             "estilo": "linea",
-            "prefijo": "Hoy",
-            "precio_texto": "",
+            "prefijo": "2 por",
+            "precio_texto": "$199.700",
             "ahorro": "porcentaje",
             "ahorro_texto": "Ahorras",
             "descuento_texto": "OFF",
@@ -787,7 +787,7 @@
         "b03_precio_promo": {
           "type": "bm-b-promo",
           "settings": {
-            "texto": "",
+            "texto": "Promo 2x1 · Pagas 1, te llevas 2",
             "estilo": "pildora"
           }
         },
