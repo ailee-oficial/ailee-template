@@ -10,372 +10,251 @@
 {
   "sections": {
     "ajustes": {
-      "type": "bm-ajustes",
+      "type": "bm-ajustes-v2__kf683be45",
       "settings": {
         "aplicar_fondo": true,
-        "fondo_pagina": "#F7F3EE",
-        "texto_pagina": "#1C1C1C",
+        "fondo_pagina": "#FBF6F1",
+        "texto_pagina": "#2B1D1A",
         "ancho_max": 780,
+        "movimiento_pagina": true,
         "ficha_modo": "oculta",
         "ficha_margen_lateral": 16,
         "ocultar_galeria": true,
         "ocultar_descripcion": true,
-        "ficha_fondo": "#F7F3EE",
-        "ficha_texto": "#1C1C1C",
+        "ficha_fondo": "#FBF6F1",
+        "ficha_texto": "#2B1D1A",
         "ficha_padding": 12,
-        "pie_fondo": "#1C1C1C",
-        "pie_texto": "#F7F3EE",
-        "pie_acento": "#A07040",
-        "cta_fondo": "#1C1C1C",
+        "pie_fondo": "#2B1D1A",
+        "pie_texto": "#FBF6F1",
+        "pie_acento": "#8C5A3C",
+        "cta_fondo": "#2B1D1A",
         "cta_texto": "#FFFFFF",
-        "cta_radio": 30,
+        "cta_radio": 12,
         "cta_alto": 54,
         "cta_letra": 17,
         "rsi_aplicar": true,
         "cta_sombra": true,
-        "cta_fuente": "titulos",
-        "cta_mayusculas": true,
+        "cta_fuente": "tema",
+        "cta_mayusculas": false,
         "cta_animacion": "salto"
       }
     },
     "p01_cinta": {
-      "type": "bm-cinta",
+      "type": "bm-cinta-v2__k305ae034",
       "settings": {
-        "frases": "pago|Pago contra entrega\ncamion|Envío gratis a toda Colombia\ncheck|Promo 2x1: pagas 1, te llevas 2\nreloj|Llega en 3 a 5 días hábiles",
+        "frases": "pago|Pago contra entrega\ncamion|Envío gratis\nreloj|Llega en 3 a 5 días hábiles",
         "separador": "·",
         "animada": true,
-        "duracion": 22,
+        "duracion": 24,
         "tamano": 14,
-        "padding": 10,
-        "fondo": "#1C1C1C",
+        "padding": 9,
+        "fondo": "#8C5A3C",
         "texto": "#FFFFFF"
       }
     },
     "p02_oferta": {
-      "type": "bm-oferta",
+      "type": "bm-primera-v2__k9286c355",
       "blocks": {
-        "b01_foto": {
-          "type": "foto",
+        "galeria": {
+          "type": "bm-b-galeria__k2c8e473a",
           "settings": {
-            "imagen": "shopify://shop_images/samba-y58_negro_calle.webp",
-            "color": "NEGRO",
-            "alt": "Suecos Samba negros puestos, caminando por una calle de Cartagena"
-          }
+            "portada": "historias",
+            "proporcion": "3 / 4",
+            "tira": "nada",
+            "contador": false
+          },
+          "blocks": {
+            "b01_foto": {
+              "type": "bm-b-foto",
+              "settings": {
+                "imagen": "shopify://shop_images/bm-samba-sueco-y58-v3-01-blanco.jpg",
+                "color": "",
+                "alt": "Mujer con el body de encaje negro sostiene el perfume Bésame junto a su caja dorada"
+              }
+            },
+            "b02_foto": {
+              "type": "bm-b-foto",
+              "settings": {
+                "imagen": "shopify://shop_images/bm-samba-sueco-y58-v3-02-negro.jpg",
+                "color": "",
+                "alt": "Perfume Bésame y body de encaje negro juntos"
+              }
+            },
+            "b03_foto": {
+              "type": "bm-b-foto",
+              "settings": {
+                "imagen": "shopify://shop_images/bm-samba-sueco-y58-v3-03-negro-malla.jpg",
+                "color": "",
+                "alt": "Body de encaje negro de frente"
+              }
+            },
+            "b04_foto": {
+              "type": "bm-b-foto",
+              "settings": {
+                "imagen": "shopify://shop_images/bm-samba-sueco-y58-v3-04-talco.jpg",
+                "color": "",
+                "alt": "Perfume Bésame Sensual Gold en su caja dorada"
+              }
+            },
+            "b05_foto": {
+              "type": "bm-b-foto",
+              "settings": {
+                "imagen": "shopify://shop_images/bm-samba-sueco-y58-v3-05-talco-vino.jpg",
+                "color": "",
+                "alt": "Escena de noche con el kit"
+              }
+            }
+          },
+          "block_order": [
+            "b01_foto",
+            "b02_foto",
+            "b03_foto",
+            "b04_foto",
+            "b05_foto"
+          ]
         },
-        "b02_foto": {
-          "type": "foto",
+        "titulo": {
+          "type": "bm-b-titulo__k1c12cd5e",
           "settings": {
-            "imagen": "shopify://shop_images/samba-sueco-y58_color_negro.webp",
-            "color": "NEGRO",
-            "alt": "Suecos Samba negros puestos con jean, sentada en un butaco"
-          }
-        },
-        "b03_foto": {
-          "type": "foto",
-          "settings": {
-            "imagen": "shopify://shop_images/samba-y58_negro_pack1.webp",
-            "color": "NEGRO",
-            "alt": "Par de suecos Samba negros con franjas blancas y suela de caucho miel"
-          }
-        },
-        "b04_foto": {
-          "type": "foto",
-          "settings": {
-            "imagen": "shopify://shop_images/samba-y58_negro_pack2.webp",
-            "color": "NEGRO",
-            "alt": "Sueco Samba negro de lado: puntera tipo gamuza y letras SAMBA doradas"
-          }
-        },
-        "b05_foto": {
-          "type": "foto",
-          "settings": {
-            "imagen": "shopify://shop_images/samba-y58_negro_pack3.webp",
-            "color": "NEGRO",
-            "alt": "Par de suecos Samba negros vistos desde arriba"
-          }
-        },
-        "b06_foto": {
-          "type": "foto",
-          "settings": {
-            "imagen": "shopify://shop_images/samba-sueco-y58_pdp_6_v2.webp",
-            "color": "NEGRO",
-            "alt": "Suecos Samba negros puestos, vistos por detrás: talón abierto"
-          }
-        },
-        "b07_foto": {
-          "type": "foto",
-          "settings": {
-            "imagen": "shopify://shop_images/samba-sueco-y58_pdp_5.webp",
-            "color": "BLANCO",
-            "alt": "Suecos Samba blancos puestos con falda, en un mercado"
-          }
-        },
-        "b08_foto": {
-          "type": "foto",
-          "settings": {
-            "imagen": "shopify://shop_images/samba-sueco-y58_color_blanco.webp",
-            "color": "BLANCO",
-            "alt": "Suecos Samba blancos puestos con jean, sentada en un butaco"
-          }
-        },
-        "b09_foto": {
-          "type": "foto",
-          "settings": {
-            "imagen": "shopify://shop_images/samba-y58_blanco_pack1.webp",
-            "color": "BLANCO",
-            "alt": "Par de suecos Samba blancos con franjas negras y suela café oscuro"
-          }
-        },
-        "b10_foto": {
-          "type": "foto",
-          "settings": {
-            "imagen": "shopify://shop_images/samba-y58_blanco_pack2.webp",
-            "color": "BLANCO",
-            "alt": "Par de suecos Samba blancos vistos desde arriba"
-          }
-        },
-        "b11_foto": {
-          "type": "foto",
-          "settings": {
-            "imagen": "shopify://shop_images/samba-sueco-y58_pdp_4_v2.webp",
-            "color": "NEGRO MALLA",
-            "alt": "Suecos Samba negro malla puestos, saliendo de casa"
-          }
-        },
-        "b12_foto": {
-          "type": "foto",
-          "settings": {
-            "imagen": "shopify://shop_images/samba-sueco-y58_color_negro-malla.webp",
-            "color": "NEGRO MALLA",
-            "alt": "Suecos Samba negro malla puestos con jean, sentada en un butaco"
-          }
-        },
-        "b13_foto": {
-          "type": "foto",
-          "settings": {
-            "imagen": "shopify://shop_images/samba-y58_negro-malla_pack1.webp",
-            "color": "NEGRO MALLA",
-            "alt": "Par de suecos Samba negro malla con suela de caucho miel"
-          }
-        },
-        "b14_foto": {
-          "type": "foto",
-          "settings": {
-            "imagen": "shopify://shop_images/samba-y58_negro-malla_pack2.webp",
-            "color": "NEGRO MALLA",
-            "alt": "Sueco Samba negro malla de lado: malla perforada y letras doradas"
-          }
-        },
-        "b15_foto": {
-          "type": "foto",
-          "settings": {
-            "imagen": "shopify://shop_images/samba-y58_negro-malla_pack3.webp",
-            "color": "NEGRO MALLA",
-            "alt": "Par de suecos Samba negro malla de frente"
-          }
-        },
-        "b16_foto": {
-          "type": "foto",
-          "settings": {
-            "imagen": "shopify://shop_images/samba-sueco-y58_pdp_2.webp",
-            "color": "TALCO",
-            "alt": "Suecos Samba talco puestos, caminando por una calle colonial"
-          }
-        },
-        "b17_foto": {
-          "type": "foto",
-          "settings": {
-            "imagen": "shopify://shop_images/samba-sueco-y58_color_talco.webp",
-            "color": "TALCO",
-            "alt": "Suecos Samba talco puestos con jean, sentada en un butaco"
-          }
-        },
-        "b18_foto": {
-          "type": "foto",
-          "settings": {
-            "imagen": "shopify://shop_images/samba-y58_talco_pack1.webp",
-            "color": "TALCO",
-            "alt": "Par de suecos Samba talco con suela de caucho miel"
-          }
-        },
-        "b19_foto": {
-          "type": "foto",
-          "settings": {
-            "imagen": "shopify://shop_images/samba-y58_talco_pack2.webp",
-            "color": "TALCO",
-            "alt": "Sueco Samba talco de lado: malla perforada tono sobre tono"
-          }
-        },
-        "b20_foto": {
-          "type": "foto",
-          "settings": {
-            "imagen": "shopify://shop_images/samba-y58_talco_pack3.webp",
-            "color": "TALCO",
-            "alt": "Par de suecos Samba talco vistos desde arriba"
-          }
-        },
-        "b21_foto": {
-          "type": "foto",
-          "settings": {
-            "imagen": "shopify://shop_images/samba-sueco-y58_pdp_3.webp",
-            "color": "TALCO VINO",
-            "alt": "Suecos Samba talco vino puestos en un café"
-          }
-        },
-        "b22_foto": {
-          "type": "foto",
-          "settings": {
-            "imagen": "shopify://shop_images/samba-sueco-y58_color_talco-vino.webp",
-            "color": "TALCO VINO",
-            "alt": "Suecos Samba talco vino puestos con jean, sentada en un butaco"
-          }
-        },
-        "b23_foto": {
-          "type": "foto",
-          "settings": {
-            "imagen": "shopify://shop_images/samba-y58_talco-vino_pack1.webp",
-            "color": "TALCO VINO",
-            "alt": "Par de suecos Samba talco con franjas vino"
-          }
-        },
-        "b24_foto": {
-          "type": "foto",
-          "settings": {
-            "imagen": "shopify://shop_images/samba-y58_talco-vino_pack2.webp",
-            "color": "TALCO VINO",
-            "alt": "Sueco Samba talco vino de lado: franjas y letras vino"
-          }
-        },
-        "b25_encabezado": {
-          "type": "encabezado",
-          "settings": {
-            "antetitulo": "",
-            "titulo": "Nuevos Suecos Samba",
+            "estilo": "producto",
+            "antetitulo": "Lleva 2 pares, paga 1",
+            "texto": "Te van a preguntar dónde los compraste",
+            "remate": "Lleva 2 pares, paga 1.",
             "nivel": "h1",
             "tamano": 26,
-            "subtitulo": "Tres franjas, puntera tipo gamuza y suela de caucho"
+            "subtitulo": "El Samba sin talón, para calzarte y salir. Lleva 2 pares y paga 1, con envío gratis."
           }
         },
-        "b26_precio": {
-          "type": "precio",
+        "pasos": {
+          "type": "bm-b-pasos__ka8f30660",
+          "settings": {},
+          "blocks": {
+            "b07_caracteristica": {
+              "type": "bm-b-texto__k96b0ad3c",
+              "settings": {
+                "estilo": "paso",
+                "icono": "shopify://shop_images/bm-samba-sueco-y58-v3-1-30min.jpg",
+                "simbolo": "1",
+                "titulo": "Samba sin talón",
+                "texto": "<p>Zapatilla con franjas y el talón abierto: te la calzas y sales.</p>"
+              }
+            },
+            "b08_caracteristica": {
+              "type": "bm-b-texto__k96b0ad3c",
+              "settings": {
+                "estilo": "paso",
+                "icono": "shopify://shop_images/bm-samba-sueco-y58-v3-2-2h.jpg",
+                "simbolo": "2",
+                "titulo": "Cinco colores",
+                "texto": "<p>Blanco, Negro, Negro Malla, Talco y Talco Vino.</p>"
+              }
+            }
+          },
+          "block_order": [
+            "b07_caracteristica",
+            "b08_caracteristica"
+          ]
+        },
+        "b09_precio": {
+          "type": "bm-b-precio__k9ca4cd28",
           "settings": {
+            "estilo": "tarjeta",
+            "prefijo": "",
             "precio_texto": "",
-            "mostrar_ahorro": true,
+            "ahorro": "pildora",
             "ahorro_texto": "Ahorras",
             "descuento_texto": "OFF",
-            "promo_texto": "Promo 2x1 · Pagas 1, te llevas 2",
             "nota": ""
           }
         },
-        "b27_color": {
-          "type": "color",
+        "promo": {
+          "type": "bm-b-promo",
           "settings": {
-            "imagen": "shopify://shop_images/samba-y58_muestra_negro.webp",
-            "nombre": "Negro"
+            "texto": "",
+            "estilo": "pildora"
           }
         },
-        "b28_color": {
-          "type": "color",
+        "selector": {
+          "type": "bm-b-selector__k319b3b0f",
           "settings": {
-            "imagen": "shopify://shop_images/samba-y58_muestra_blanco.webp",
-            "nombre": "Blanco"
+            "opcion": "Color",
+            "etiqueta": "",
+            "estilo": "foto",
+            "mostrar_agotados": true,
+            "nota": ""
           }
         },
-        "b29_color": {
-          "type": "color",
+        "existencias": {
+          "type": "bm-b-existencias",
           "settings": {
-            "imagen": "shopify://shop_images/samba-y58_muestra_negro-malla.webp",
-            "nombre": "Negro malla"
+            "umbral": 10,
+            "texto": "¡Quedan [n] unidades!",
+            "texto_una": "¡Queda la última unidad!"
           }
         },
-        "b30_color": {
-          "type": "color",
+        "contador": {
+          "type": "bm-b-contador__k5c3dd6c5",
           "settings": {
-            "imagen": "shopify://shop_images/samba-y58_muestra_talco.webp",
-            "nombre": "Talco"
+            "modo": "visita",
+            "minutos": 10,
+            "fin_texto": "Oferta terminada",
+            "texto": "La oferta termina en"
           }
         },
-        "b31_color": {
-          "type": "color",
+        "b10_boton": {
+          "type": "bm-b-cta__k89f79752",
           "settings": {
-            "imagen": "shopify://shop_images/samba-y58_muestra_talco-vino.webp",
-            "nombre": "Talco vino"
-          }
-        },
-        "b32_liquid": {
-          "type": "liquid",
-          "settings": {
-            "codigo": "{{ 'ah-home.css' | asset_url | stylesheet_tag }}{% render 'ah-talla-ayuda', id: section.id, numero: '573128860515', compacto: true %}"
-          }
-        },
-        "b33_boton": {
-          "type": "boton",
-          "settings": {
-            "texto": "Pedir ahora",
-            "subtexto": "Pagas al recibir · envío gratis",
+            "texto": "Pedir ahora · pago contra entrega",
+            "subtexto": "Pagas al recibir",
+            "fondo": "#2B1D1A",
+            "color": "#FFFFFF",
+            "ancho": "completo",
+            "alineacion": "center",
             "pad_y": 4,
             "pulso": false
           }
         },
-        "b34_liquid": {
-          "type": "liquid",
+        "franja": {
+          "type": "bm-b-franja",
           "settings": {
-            "codigo": "{{ 'ah-home.css' | asset_url | stylesheet_tag }}{% render 'ah-confianza', items: 'envio|Envío gratis|a toda Colombia;contraentrega|Pagas al recibir|contraentrega;segura|Compra segura|datos protegidos' %}"
+            "estilo": "lista",
+            "i1_titulo": "Pago contra entrega",
+            "i1_texto": "",
+            "i2_titulo": "Envío gratis a todo Colombia",
+            "i2_texto": "",
+            "i3_titulo": "Llega en 3 a 5 días hábiles",
+            "i3_texto": "",
+            "i4_titulo": "",
+            "i4_texto": "",
+            "whatsapp": false
           }
         }
       },
       "block_order": [
-        "b01_foto",
-        "b02_foto",
-        "b03_foto",
-        "b04_foto",
-        "b05_foto",
-        "b06_foto",
-        "b07_foto",
-        "b08_foto",
-        "b09_foto",
-        "b10_foto",
-        "b11_foto",
-        "b12_foto",
-        "b13_foto",
-        "b14_foto",
-        "b15_foto",
-        "b16_foto",
-        "b17_foto",
-        "b18_foto",
-        "b19_foto",
-        "b20_foto",
-        "b21_foto",
-        "b22_foto",
-        "b23_foto",
-        "b24_foto",
-        "b25_encabezado",
-        "b26_precio",
-        "b27_color",
-        "b28_color",
-        "b29_color",
-        "b30_color",
-        "b31_color",
-        "b33_boton",
-        "b32_liquid",
-        "b34_liquid"
+        "galeria",
+        "titulo",
+        "pasos",
+        "b09_precio",
+        "promo",
+        "selector",
+        "existencias",
+        "contador",
+        "b10_boton",
+        "franja"
       ],
       "settings": {
         "alineacion": "center",
-        "fondo": "#F7F3EE",
-        "texto": "#1C1C1C",
-        "tarjeta_fondo": "#FFFFFF",
-        "tarjeta_texto": "#1C1C1C",
-        "pildora_fondo": "#A07040",
+        "fondo": "#FBF6F1",
+        "texto": "#2B1D1A",
+        "tarjeta_fondo": "#F1E6DC",
+        "tarjeta_texto": "#2B1D1A",
+        "pildora_fondo": "#8C5A3C",
         "pildora_texto": "#FFFFFF",
         "separacion": 14,
         "padding_top": 0,
         "padding_bottom": 20,
         "padding_lateral": 16,
-        "colores_nota": "",
-        "colores_portada": false,
-        "galeria_proporcion": "3 / 4",
-        "color_inicial": "NEGRO"
+        "color_inicial": ""
       }
     },
     "main": {
@@ -404,34 +283,41 @@
       }
     },
     "p03_ocasiones": {
-      "type": "bm-galeria",
+      "type": "bm-galeria-v2__k3c369172",
       "blocks": {
         "b01_escena": {
-          "type": "escena",
+          "type": "bm-b-escena",
           "settings": {
-            "imagen": "shopify://shop_images/samba-sueco-y58_pdp_2.webp",
-            "etiqueta": "Para la u"
+            "imagen": "shopify://shop_images/bm-samba-sueco-y58-v3-3-20h.jpg",
+            "etiqueta": "El par completo"
           }
         },
         "b02_escena": {
-          "type": "escena",
+          "type": "bm-b-escena",
           "settings": {
-            "imagen": "shopify://shop_images/samba-sueco-y58_pdp_3.webp",
-            "etiqueta": "Café con amigas"
+            "imagen": "shopify://shop_images/bm-samba-sueco-y58-v3-01-color-blanco.jpg",
+            "etiqueta": "Para salir rápido"
           }
         },
         "b03_escena": {
-          "type": "escena",
+          "type": "bm-b-escena",
           "settings": {
-            "imagen": "shopify://shop_images/samba-sueco-y58_pdp_4_v2.webp",
-            "etiqueta": "Vueltas de afán"
+            "imagen": "shopify://shop_images/bm-samba-sueco-y58-v3-02-puesto-blanco.jpg",
+            "etiqueta": "El frente y las franjas"
           }
         },
         "b04_escena": {
-          "type": "escena",
+          "type": "bm-b-escena",
           "settings": {
-            "imagen": "shopify://shop_images/samba-sueco-y58_pdp_5.webp",
-            "etiqueta": "Fin de semana"
+            "imagen": "shopify://shop_images/bm-samba-sueco-y58-v3-03-color-negro.jpg",
+            "etiqueta": "Visto por detrás"
+          }
+        },
+        "b05_escena": {
+          "type": "bm-b-escena",
+          "settings": {
+            "imagen": "shopify://shop_images/bm-samba-sueco-y58-v3-04-puesto-negro.jpg",
+            "etiqueta": "El talón abierto"
           }
         }
       },
@@ -439,261 +325,405 @@
         "b01_escena",
         "b02_escena",
         "b03_escena",
-        "b04_escena"
+        "b04_escena",
+        "b05_escena"
       ],
       "settings": {
-        "antetitulo": "",
-        "titulo": "Para todo lo que haces en el día",
+        "antetitulo": "De cerca",
+        "titulo": "Mira el sueco.",
+        "remate": "Detalle por detalle.",
         "subtitulo": "",
         "disposicion": "carrusel",
         "ancho_tarjeta": 75,
         "radio": 12,
         "diferir": true,
-        "alineacion": "left",
-        "fondo": "#F7F3EE",
-        "texto": "#1C1C1C",
-        "padding_top": 24,
-        "padding_bottom": 24,
-        "padding_lateral": 16,
-        "cta_mostrar": true,
-        "cta_texto": "Pedir ahora",
-        "cta_subtexto": "Pagas al recibir · envío gratis"
-      }
-    },
-    "p04_beneficios": {
-      "type": "bm-galeria",
-      "blocks": {
-        "b01_escena": {
-          "type": "escena",
-          "settings": {
-            "imagen": "shopify://shop_images/samba-y58_detalle_puntera.webp",
-            "etiqueta": "Puntera tipo gamuza"
-          }
-        },
-        "b02_escena": {
-          "type": "escena",
-          "settings": {
-            "imagen": "shopify://shop_images/samba-y58_detalle_franjas.webp",
-            "etiqueta": "Tres franjas y SAMBA dorado"
-          }
-        },
-        "b03_escena": {
-          "type": "escena",
-          "settings": {
-            "imagen": "shopify://shop_images/samba-y58_detalle_cordones.webp",
-            "etiqueta": "Cordones planos"
-          }
-        },
-        "b04_escena": {
-          "type": "escena",
-          "settings": {
-            "imagen": "shopify://shop_images/samba-y58_detalle_malla.webp",
-            "etiqueta": "Malla perforada"
-          }
-        }
-      },
-      "block_order": [
-        "b01_escena",
-        "b02_escena",
-        "b03_escena",
-        "b04_escena"
-      ],
-      "settings": {
-        "antetitulo": "",
-        "titulo": "Detalles que se notan",
-        "subtitulo": "",
-        "disposicion": "cuadricula",
-        "ancho_tarjeta": 75,
-        "radio": 12,
-        "diferir": true,
-        "alineacion": "left",
-        "fondo": "#F7F3EE",
-        "texto": "#1C1C1C",
-        "padding_top": 24,
-        "padding_bottom": 24,
+        "alineacion": "center",
+        "fondo": "#F1E6DC",
+        "texto": "#2B1D1A",
+        "cabeza_acento": "#8C5A3C",
+        "padding_top": 40,
+        "padding_bottom": 40,
         "padding_lateral": 16,
         "cta_mostrar": false,
-        "cta_texto": "Pedir ahora",
-        "cta_subtexto": "Pagas al recibir · envío gratis"
+        "cta_texto": "Pedir ahora · pago contra entrega",
+        "cta_subtexto": "Pagas al recibir"
       }
     },
-    "p05_especificaciones": {
-      "type": "bm-tabla",
-      "blocks": {
-        "b01_fila": {
-          "type": "fila",
-          "settings": {
-            "c1": "Acabado",
-            "c2": "Liso en Blanco y Negro · malla perforada en Negro malla, Talco y Talco vino",
-            "c3": ""
-          }
-        },
-        "b02_fila": {
-          "type": "fila",
-          "settings": {
-            "c1": "Suela",
-            "c2": "Caucho en una sola pieza: miel en Negro, Negro malla, Talco y Talco vino; café oscuro en Blanco",
-            "c3": ""
-          }
-        },
-        "b03_fila": {
-          "type": "fila",
-          "settings": {
-            "c1": "Cordones",
-            "c2": "Planos, ya vienen amarrados",
-            "c3": ""
-          }
-        },
-        "b04_fila": {
-          "type": "fila",
-          "settings": {
-            "c1": "Talón",
-            "c2": "Abierto, tipo sueco",
-            "c3": ""
-          }
-        },
-        "b05_fila": {
-          "type": "fila",
-          "settings": {
-            "c1": "Tallas",
-            "c2": "35 a 40 (horma angosta: entre dos tallas, la mayor)",
-            "c3": ""
-          }
-        }
-      },
-      "block_order": [
-        "b01_fila",
-        "b02_fila",
-        "b03_fila",
-        "b04_fila",
-        "b05_fila"
-      ],
+    "p04_comparador": {
+      "type": "bm-comparador-v2__kf73cc275",
       "settings": {
-        "modo": "lista",
-        "antetitulo": "",
-        "titulo": "Ficha",
-        "encabezado_1": "",
-        "encabezado_2": "",
-        "encabezado_3": "",
+        "antetitulo": "Desliza",
+        "titulo": "De frente.",
+        "remate": "Y por detrás.",
+        "subtitulo": "Mueve la línea y mira el talón abierto antes de pedirlo.",
+        "imagen_a": "shopify://shop_images/bm-samba-sueco-y58-v3-05-color-negro-malla.jpg",
+        "etiqueta_a": "De frente",
+        "alt_a": "Zapatilla Samba sin talón vista de frente",
+        "imagen_b": "shopify://shop_images/bm-samba-sueco-y58-v3-06-puesto-negro-malla.jpg",
+        "etiqueta_b": "Por detrás",
+        "alt_b": "Zapatilla Samba sin talón vista por detrás, con el talón abierto",
+        "proporcion": "3/4",
+        "inicio": 50,
+        "radio": 20,
         "nota": "",
-        "alineacion": "left",
-        "fondo": "#F7F3EE",
-        "texto": "#1C1C1C",
-        "destacado_fondo": "#A07040",
-        "destacado_texto": "#FFFFFF",
-        "padding_top": 24,
-        "padding_bottom": 24,
+        "fondo": "#1C1210",
+        "texto": "#FBF6F1",
+        "cabeza_acento": "#D2AE6A",
+        "acento": "#D2AE6A",
+        "acento_texto": "#111827",
+        "padding_top": 40,
+        "padding_bottom": 40,
         "padding_lateral": 16,
         "cta_mostrar": true,
-        "cta_texto": "Pedir ahora",
-        "cta_subtexto": "Pagas al recibir · envío gratis"
+        "cta_texto": "Pedir ahora · pago contra entrega",
+        "cta_subtexto": "Pagas al recibir",
+        "boton_fondo": "#D2AE6A",
+        "boton_color": "#111827"
       }
     },
-    "p06_prueba_social": {
-      "type": "bm-resenas",
+    "p05_beneficios": {
+      "type": "bm-escena-v2__ka2075a11",
       "blocks": {
-        "b01_resena": {
-          "type": "resena",
+        "b01_titulo": {
+          "type": "bm-b-titulo__k1c12cd5e",
           "settings": {
-            "origen": "real_propia",
-            "foto": "shopify://shop_images/ailee-resena-whatsapp-01.webp",
-            "foto_alt": "Foto que envió la clienta por WhatsApp",
-            "texto": "Ay Dios mio quedaron divinos!! ya los estrené hoy y toda la gente preguntando donde los compré jsjs",
-            "nombre": "",
-            "detalle": "Compró: mocasín de la tienda",
-            "estrellas": 0,
-            "fuente": "https://cdn.shopify.com/s/files/1/0659/7214/2165/files/ailee-resena-whatsapp-01.webp",
-            "etiqueta": "Recreación con IA · no es la reseña de un comprador"
+            "estilo": "seccion",
+            "antetitulo": "Qué recibes",
+            "texto": "Abres el pedido.",
+            "remate": "Y son dos pares.",
+            "nivel": "h2",
+            "tamano": 26,
+            "subtitulo": ""
           }
         },
-        "b02_resena": {
-          "type": "resena",
+        "b02_lista": {
+          "type": "bm-b-lista",
           "settings": {
-            "origen": "real_propia",
-            "foto": "shopify://shop_images/ailee-resena-whatsapp-03.webp",
-            "foto_alt": "Foto que envió la clienta por WhatsApp",
-            "texto": "Buenas tardes, ya recibí mi sandalia sueca, la calidad me sorprendió, mil gracias",
-            "nombre": "",
-            "detalle": "Compró: sandalia sueca",
-            "estrellas": 0,
-            "fuente": "https://cdn.shopify.com/s/files/1/0659/7214/2165/files/ailee-resena-whatsapp-03.webp",
-            "etiqueta": "Recreación con IA · no es la reseña de un comprador"
-          }
-        },
-        "b03_resena": {
-          "type": "resena",
-          "settings": {
-            "origen": "real_propia",
-            "foto": "shopify://shop_images/ailee-resena-whatsapp-04.webp",
-            "foto_alt": "Foto que envió la clienta por WhatsApp",
-            "texto": "Buenas noches, ya tengo puesta la sandalia sueca, quedó perfecta de talla y súper fresquita para el pie",
-            "nombre": "",
-            "detalle": "Compró: sandalia sueca",
-            "estrellas": 0,
-            "fuente": "https://cdn.shopify.com/s/files/1/0659/7214/2165/files/ailee-resena-whatsapp-04.webp",
-            "etiqueta": "Recreación con IA · no es la reseña de un comprador"
+            "items": "Dos pares sin talón: Llevas 2 y pagas 1.\nCinco colores: Blanco, Negro, Negro Malla, Talco y Talco Vino.",
+            "icono": "✓"
           }
         }
       },
       "block_order": [
-        "b01_resena",
-        "b02_resena",
-        "b03_resena"
+        "b01_titulo",
+        "b02_lista"
       ],
       "settings": {
-        "titulo": "Lo que dicen nuestras clientas",
+        "imagen": "shopify://shop_images/bm-samba-sueco-y58-v3-07-color-talco.jpg",
+        "texto_alt": "Zapatilla Samba sin talón sobre fondo claro, junto a un jean ancho",
+        "titulo_oculto": "",
+        "nivel_oculto": "h2",
+        "prioridad": false,
+        "diferir": true,
+        "disposicion": "imagen_arriba",
+        "posicion_texto": "end",
+        "sobre_degradado": true,
+        "alineacion": "center",
+        "ancho": "contenido",
+        "fondo": "#F1E6DC",
+        "panel_fondo": "#FBF6F1",
+        "texto": "#2B1D1A",
+        "acento": "#8C5A3C",
+        "acento_texto": "#FFFFFF",
+        "cabeza_acento": "#8C5A3C",
+        "panel_padding": 20,
+        "separacion": 10,
+        "padding_top": 0,
+        "padding_bottom": 20
+      }
+    },
+    "p06_solucion": {
+      "type": "bm-escena-v2__ka2075a11",
+      "blocks": {
+        "b01_titulo": {
+          "type": "bm-b-titulo__k1c12cd5e",
+          "settings": {
+            "estilo": "seccion",
+            "antetitulo": "Para cuándo es",
+            "texto": "Para salir rápido",
+            "remate": "sin amarrar nada.",
+            "nivel": "h2",
+            "tamano": 26,
+            "subtitulo": ""
+          }
+        },
+        "b02_lista": {
+          "type": "bm-b-lista",
+          "settings": {
+            "items": "Salir de afán: Te lo calzas sin doblar el talón.\nCon jean ancho: Un tenis de franjas para tu outfit de todos los días.\nPlanes cortos: Para caminar todo el día, mejor un tenis cerrado.",
+            "icono": "✓"
+          }
+        },
+        "b03_cta": {
+          "type": "bm-b-cta__k89f79752",
+          "settings": {
+            "texto": "Pedir ahora · pago contra entrega",
+            "subtexto": "Pagas al recibir",
+            "fondo": "#2B1D1A",
+            "color": "#FFFFFF",
+            "ancho": "completo",
+            "alineacion": "center",
+            "pad_y": 8,
+            "pulso": false
+          }
+        }
+      },
+      "block_order": [
+        "b01_titulo",
+        "b02_lista",
+        "b03_cta"
+      ],
+      "settings": {
+        "imagen": "shopify://shop_images/bm-samba-sueco-y58-v3-08-puesto-talco.jpg",
+        "texto_alt": "Zapatilla Samba sin talón junto a un jean ancho en la entrada de una casa",
+        "titulo_oculto": "",
+        "nivel_oculto": "h2",
+        "prioridad": false,
+        "diferir": true,
+        "disposicion": "imagen_arriba",
+        "posicion_texto": "end",
+        "sobre_degradado": true,
+        "alineacion": "center",
+        "ancho": "contenido",
+        "fondo": "#FBF6F1",
+        "panel_fondo": "#F1E6DC",
+        "texto": "#2B1D1A",
+        "acento": "#8C5A3C",
+        "acento_texto": "#FFFFFF",
+        "cabeza_acento": "#8C5A3C",
+        "panel_padding": 20,
+        "separacion": 10,
+        "padding_top": 0,
+        "padding_bottom": 20
+      }
+    },
+    "p07_cuenta": {
+      "type": "bm-cuenta-v2__kcce7c080",
+      "blocks": {
+        "b01_renglon": {
+          "type": "bm-b-renglon",
+          "settings": {
+            "concepto": "2 pares Samba sin talón",
+            "origen": "antes",
+            "valor": "",
+            "precio_texto": "",
+            "estilo": "tachado"
+          }
+        },
+        "b02_renglon": {
+          "type": "bm-b-renglon",
+          "settings": {
+            "concepto": "Lleva 2, paga 1",
+            "origen": "precio",
+            "valor": "",
+            "precio_texto": "169900",
+            "estilo": "destacado"
+          }
+        },
+        "b03_renglon": {
+          "type": "bm-b-renglon",
+          "settings": {
+            "concepto": "Envío gratis",
+            "origen": "texto",
+            "valor": "Gratis",
+            "precio_texto": "",
+            "estilo": "normal"
+          }
+        },
+        "b04_renglon": {
+          "type": "bm-b-renglon",
+          "settings": {
+            "concepto": "Pagas hoy",
+            "origen": "texto",
+            "valor": "$0",
+            "precio_texto": "",
+            "estilo": "normal"
+          }
+        },
+        "b05_renglon": {
+          "type": "bm-b-renglon",
+          "settings": {
+            "concepto": "Al recibirlo",
+            "origen": "precio",
+            "valor": "",
+            "precio_texto": "169900",
+            "estilo": "total"
+          }
+        }
+      },
+      "block_order": [
+        "b01_renglon",
+        "b02_renglon",
+        "b03_renglon",
+        "b04_renglon",
+        "b05_renglon"
+      ],
+      "settings": {
+        "antetitulo": "La cuenta",
+        "titulo": "Lo que pagas.",
+        "remate": "Y cuándo lo pagas.",
+        "subtitulo": "",
+        "encabezado": "Tu pedido",
+        "nota": "",
+        "fondo": "#F1E6DC",
+        "texto": "#2B1D1A",
+        "cabeza_acento": "#8C5A3C",
+        "recibo_fondo": "#ffffff",
+        "recibo_texto": "#111827",
+        "acento": "#8C5A3C",
+        "padding_top": 40,
+        "padding_bottom": 40,
+        "padding_lateral": 16,
+        "cta_mostrar": false,
+        "cta_texto": "Pedir ahora · pago contra entrega",
+        "cta_subtexto": "Pagas al recibir"
+      }
+    },
+    "p08_prueba_social": {
+      "type": "bm-resenas-v2__k34c51018",
+      "disabled": true,
+      "settings": {
+        "antetitulo": "Ya los estrenaron",
+        "titulo": "Lo que dicen",
+        "remate": "cuando se los ponen.",
+        "subtitulo": "",
         "disposicion": "carrusel",
         "alineacion": "center",
-        "aviso_ia": "Las tarjetas marcadas son recreaciones generadas con IA basadas en objeciones y usos documentados; no son reseñas de compradores.",
-        "fondo": "#F7F3EE",
-        "texto": "#1C1C1C",
-        "tarjeta_fondo": "#FFFFFF",
-        "tarjeta_texto": "#1C1C1C",
-        "padding_top": 16,
-        "padding_bottom": 16,
+        "aviso_ia": "",
+        "fondo": "#FBF6F1",
+        "texto": "#2B1D1A",
+        "cabeza_acento": "#8C5A3C",
+        "tarjeta_fondo": "#F1E6DC",
+        "tarjeta_texto": "#2B1D1A",
+        "padding_top": 40,
+        "padding_bottom": 40,
         "padding_lateral": 16,
         "cta_mostrar": true,
-        "cta_texto": "Pedir ahora",
-        "cta_subtexto": "Pagas al recibir · envío gratis",
-        "subtitulo": "Mensajes reales de clientas, de otros productos de la tienda"
+        "cta_texto": "Pedir ahora · pago contra entrega",
+        "cta_subtexto": "Pagas al recibir"
       }
     },
-    "p07_faq": {
-      "type": "bm-faq",
+    "p09_conversaciones": {
+      "type": "bm-resenas-v2__k34c51018",
+      "disabled": true,
+      "settings": {
+        "antetitulo": "Por WhatsApp",
+        "titulo": "Lo que escriben",
+        "remate": "después de estrenarlos.",
+        "subtitulo": "",
+        "disposicion": "chat",
+        "alineacion": "center",
+        "aviso_ia": "",
+        "fondo": "#F1E6DC",
+        "texto": "#2B1D1A",
+        "cabeza_acento": "#8C5A3C",
+        "tarjeta_fondo": "#FBF6F1",
+        "tarjeta_texto": "#2B1D1A",
+        "padding_top": 40,
+        "padding_bottom": 40,
+        "padding_lateral": 16,
+        "cta_mostrar": false,
+        "cta_texto": "Pedir ahora · pago contra entrega",
+        "cta_subtexto": "Pagas al recibir"
+      }
+    },
+    "p10_confianza_envio": {
+      "type": "bm-beneficios-v2__k1b4b15a2",
+      "blocks": {
+        "b01_item": {
+          "type": "bm-b-item__k5b4b49f3",
+          "settings": {
+            "simbolo": "",
+            "titulo": "Pago contra entrega",
+            "texto": "Pagas al recibir en tu casa."
+          }
+        },
+        "b02_item": {
+          "type": "bm-b-item__k5b4b49f3",
+          "settings": {
+            "simbolo": "",
+            "titulo": "Envío gratis",
+            "texto": "Con los 2 pares, sin costo de envío."
+          }
+        },
+        "b03_item": {
+          "type": "bm-b-item__k5b4b49f3",
+          "settings": {
+            "simbolo": "",
+            "titulo": "Cinco colores para escoger",
+            "texto": "Blanco, Negro, Negro Malla, Talco y Talco Vino."
+          }
+        }
+      },
+      "block_order": [
+        "b01_item",
+        "b02_item",
+        "b03_item"
+      ],
+      "settings": {
+        "antetitulo": "Sin pagar antes",
+        "titulo": "Pides hoy.",
+        "remate": "Pagas cuando lo recibes.",
+        "subtitulo": "",
+        "estilo": "fila",
+        "cols_movil": "1",
+        "cols_escritorio": "3",
+        "numerar": false,
+        "alineacion": "center",
+        "fondo": "#1C1210",
+        "texto": "#FBF6F1",
+        "cabeza_acento": "#D2AE6A",
+        "acento": "#D2AE6A",
+        "acento_texto": "#111827",
+        "padding_top": 40,
+        "padding_bottom": 40,
+        "padding_lateral": 16,
+        "item_padding": 20,
+        "radio": 12,
+        "icono_tam": 44,
+        "cta_mostrar": true,
+        "cta_texto": "Pedir ahora · pago contra entrega",
+        "cta_subtexto": "Pagas al recibir",
+        "boton_fondo": "#D2AE6A",
+        "boton_color": "#111827"
+      }
+    },
+    "p11_faq": {
+      "type": "bm-preguntas-v2__k1a971156",
       "blocks": {
         "b01_pregunta": {
-          "type": "pregunta",
+          "type": "bm-b-pregunta",
           "settings": {
-            "pregunta": "¿Cuánto cuestan?",
-            "respuesta": "<p>Hoy van en promo 2x1: pagas $199.700 y te llevas 2 pares, con envío gratis. Al pedir, el formulario te muestra también las otras opciones y eliges el color y la talla de cada par.</p>"
+            "pregunta": "¿Qué trae el pedido?",
+            "respuesta": "<p>Dos pares de zapatilla Samba sin talón: llevas 2 y pagas 1. Hay en Blanco, Negro, Negro Malla, Talco y Talco Vino.</p>"
           }
         },
         "b02_pregunta": {
-          "type": "pregunta",
+          "type": "bm-b-pregunta",
           "settings": {
-            "pregunta": "¿Qué talla pido?",
-            "respuesta": "<p>La horma es angosta: si estás entre dos tallas, pide la mayor. Revisa la tabla de tallas en centímetros.</p>"
+            "pregunta": "¿Cómo pago?",
+            "respuesta": "<p>Pagas al recibir en tu casa.</p>"
           }
         },
         "b03_pregunta": {
-          "type": "pregunta",
+          "type": "bm-b-pregunta",
           "settings": {
-            "pregunta": "¿Se me sale del pie?",
-            "respuesta": "<p>El frente sujeta con el cordón y las franjas. Como no tiene talón, el pie se levanta un poco al caminar: es para salir y planes cortos, no para caminar todo el día.</p>"
+            "pregunta": "¿Cuánto cuesta el envío?",
+            "respuesta": "<p>Es gratis.</p>"
           }
         },
         "b04_pregunta": {
-          "type": "pregunta",
+          "type": "bm-b-pregunta",
           "settings": {
-            "pregunta": "¿Cómo pago?",
-            "respuesta": "<p>Pagas al recibir, en la puerta de tu casa. El envío es gratis.</p>"
+            "pregunta": "¿Qué colores hay?",
+            "respuesta": "<p>Blanco, Negro, Negro Malla, Talco y Talco Vino.</p>"
           }
         },
         "b05_pregunta": {
-          "type": "pregunta",
+          "type": "bm-b-pregunta",
           "settings": {
-            "pregunta": "¿Cuánto tarda?",
-            "respuesta": "<p>De 3 a 5 días hábiles.</p>"
+            "pregunta": "¿Sirve para caminar todo el día?",
+            "respuesta": "<p>Sin talón es para salir y planes cortos. Para caminar todo el día, un tenis cerrado es mejor.</p>"
           }
         }
       },
@@ -705,51 +735,76 @@
         "b05_pregunta"
       ],
       "settings": {
-        "titulo": "Preguntas frecuentes",
-        "alineacion": "left",
-        "abrir_primera": false,
-        "fondo": "#F7F3EE",
-        "texto": "#1C1C1C",
-        "padding_top": 16,
-        "padding_bottom": 16,
+        "antetitulo": "Antes de pedir",
+        "titulo": "Preguntas",
+        "remate": "que nos hacen.",
+        "alineacion": "center",
+        "fondo": "#F1E6DC",
+        "texto": "#2B1D1A",
+        "cabeza_acento": "#8C5A3C",
+        "padding_top": 40,
+        "padding_bottom": 40,
         "padding_lateral": 16,
         "cta_mostrar": false,
-        "cta_texto": "Pedir ahora",
-        "cta_subtexto": "Pagas al recibir · envío gratis"
+        "cta_texto": "Pedir ahora · pago contra entrega",
+        "cta_subtexto": "Pagas al recibir"
       }
     },
-    "p08_oferta_cta": {
-      "type": "bm-escena",
+    "p12_oferta_cta": {
+      "type": "bm-cierre-v2__k769df1cf",
       "blocks": {
         "b01_titulo": {
-          "type": "titulo",
+          "type": "bm-b-titulo__k1c12cd5e",
           "settings": {
-            "texto": "Lleva 2 pares, paga 1",
+            "estilo": "seccion",
+            "antetitulo": "Lleva 2 pares, paga 1",
+            "texto": "Te van a preguntar",
+            "remate": "dónde los compraste.",
             "nivel": "h2",
-            "tamano": 26
+            "tamano": 26,
+            "subtitulo": ""
           }
         },
         "b02_texto": {
-          "type": "texto",
+          "type": "bm-b-texto__k96b0ad3c",
           "settings": {
-            "texto": "<p>Eliges color y talla de cada par al pedir.</p>"
+            "estilo": "texto",
+            "texto": "<p>Lleva 2 pares y paga 1, con envío gratis. Pagas al recibir.</p>"
           }
         },
         "b03_precio": {
-          "type": "precio",
+          "type": "bm-b-precio__k9ca4cd28",
           "settings": {
+            "estilo": "linea",
             "prefijo": "Hoy",
             "precio_texto": "",
-            "mostrar_ahorro": true,
-            "promo_texto": "Promo 2x1 · Pagas 1, te llevas 2",
+            "ahorro": "porcentaje",
+            "ahorro_texto": "Ahorras",
+            "descuento_texto": "OFF",
             "nota": ""
           }
         },
-        "b04_cta": {
-          "type": "cta",
+        "b03_precio_promo": {
+          "type": "bm-b-promo",
           "settings": {
-            "texto": "Pedir ahora",
-            "subtexto": "Pagas al recibir · envío gratis",
+            "texto": "",
+            "estilo": "pildora"
+          }
+        },
+        "b04_lista": {
+          "type": "bm-b-lista",
+          "settings": {
+            "items": "2 pares, pagas 1\nEnvío gratis",
+            "icono": "✓"
+          }
+        },
+        "b05_cta": {
+          "type": "bm-b-cta__k89f79752",
+          "settings": {
+            "texto": "Pedir ahora · pago contra entrega",
+            "subtexto": "Pagas al recibir",
+            "fondo": "#D2AE6A",
+            "color": "#111827",
             "ancho": "completo",
             "alineacion": "center",
             "pad_y": 8,
@@ -761,28 +816,30 @@
         "b01_titulo",
         "b02_texto",
         "b03_precio",
-        "b04_cta"
+        "b03_precio_promo",
+        "b04_lista",
+        "b05_cta"
       ],
       "settings": {
-        "imagen": "shopify://shop_images/samba-sueco-y58_pdp_7.webp",
-        "texto_alt": "Dos pares de Nuevos Suecos Samba",
+        "texto_alt": "",
         "titulo_oculto": "",
         "nivel_oculto": "h2",
         "prioridad": false,
         "diferir": true,
-        "disposicion": "imagen_arriba",
+        "disposicion": "solo_texto",
         "posicion_texto": "end",
         "sobre_degradado": true,
-        "alineacion": "left",
+        "alineacion": "center",
         "ancho": "contenido",
-        "fondo": "#F7F3EE",
-        "texto": "#1C1C1C",
-        "acento": "#A07040",
-        "acento_texto": "#FFFFFF",
+        "fondo": "#1C1210",
+        "texto": "#FBF6F1",
+        "acento": "#D2AE6A",
+        "acento_texto": "#111827",
+        "cabeza_acento": "#D2AE6A",
         "panel_padding": 20,
         "separacion": 10,
-        "padding_top": 0,
-        "padding_bottom": 0
+        "padding_top": 20,
+        "padding_bottom": 20
       }
     }
   },
@@ -792,10 +849,14 @@
     "p02_oferta",
     "main",
     "p03_ocasiones",
-    "p04_beneficios",
-    "p05_especificaciones",
-    "p06_prueba_social",
-    "p07_faq",
-    "p08_oferta_cta"
+    "p04_comparador",
+    "p05_beneficios",
+    "p06_solucion",
+    "p07_cuenta",
+    "p08_prueba_social",
+    "p09_conversaciones",
+    "p10_confianza_envio",
+    "p11_faq",
+    "p12_oferta_cta"
   ]
 }
