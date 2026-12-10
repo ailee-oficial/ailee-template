@@ -861,8 +861,8 @@
         "b05_pregunta": {
           "type": "bm-b-pregunta",
           "settings": {
-            "pregunta": "¿Sirve para caminar todo el día?",
-            "respuesta": "<p>Sin talón es para salir y planes cortos. Para caminar todo el día, un tenis cerrado es mejor.</p>"
+            "pregunta": "¿Para qué planes van?",
+            "respuesta": "<p>Para el día a día: la u, la oficina, un café o un plan con amigos. Te los calzas en un segundo, sin doblar el talón, y van con jean, falda o sudadera.</p>"
           }
         }
       },
