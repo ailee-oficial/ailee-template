@@ -70,8 +70,8 @@
           "settings": {
             "estilo": "producto",
             "antetitulo": "El clog de esta temporada",
-            "texto": "Mocasín-mula con plataforma",
-            "remate": "Se calza deslizando el pie.",
+            "texto": "Nuevo Mocasín Glam",
+            "remate": "Plataforma, cuentas doradas y cero cordones.",
             "nivel": "h1",
             "tamano": 26,
             "subtitulo": ""
@@ -294,9 +294,9 @@
         "b05_escena"
       ],
       "settings": {
-        "antetitulo": "De cerca",
-        "titulo": "Mira el mocasín-mula.",
-        "remate": "Detalle por detalle.",
+        "antetitulo": "Míralo puesto",
+        "titulo": "El detalle que todos notan.",
+        "remate": "Cuentas doradas y plataforma.",
         "subtitulo": "",
         "disposicion": "carrusel",
         "ancho_tarjeta": 75,
@@ -493,8 +493,8 @@
       ],
       "settings": {
         "antetitulo": "Tu pedido",
-        "titulo": "Lo que pides.",
-        "remate": "Antes de confirmar.",
+        "titulo": "Sin sorpresas.",
+        "remate": "Pagas al recibir.",
         "subtitulo": "",
         "encabezado": "Resumen",
         "nota": "",
@@ -514,7 +514,6 @@
     },
     "p08_prueba_social": {
       "type": "bm-resenas-v2__k34c51018",
-      "disabled": true,
       "settings": {
         "antetitulo": "El clog de esta temporada",
         "titulo": "Mismo jean, otro look",
@@ -534,11 +533,110 @@
         "cta_mostrar": true,
         "cta_texto": "Pedir ahora",
         "cta_subtexto": "Elige tu color y tu talla"
-      }
+      },
+      "blocks": {
+        "ia_1": {
+          "type": "bm-b-resena__kc71d5ff4",
+          "settings": {
+            "origen": "ia_recreada",
+            "foto": "shopify://shop_images/bm-sueco-045-v4-05-puesto-talco.jpg",
+            "foto_alt": "Mocasín-mula Talco puesto, visto de cerca",
+            "avatar": "shopify://shop_images/bm-retrato-m01.webp",
+            "prompt": "Reseña ilustrativa de clienta colombiana, 5 estrellas, sobre el mocasín-mula Talco que llegó igual a la foto; sin cifras ni garantías.",
+            "foto_origen": "reutilizada",
+            "foto_prompt": "",
+            "avatar_prompt": "Banco de retratos M01 (mujer de 27 años, piel trigueña, cabello castaño ondulado suelto): Casual smartphone selfie profile photo of a 27-year-old Colombian woman with tan skin and wavy brown shoulder-length hair, light makeup, wearing a plain coral t-shirt, warm genuine smile, soft natural daylight from a window, blurred living room background, head and shoulders centered, looking at camera, realistic skin texture, square framing, no text, no logo, no watermark",
+            "titulo": "Igualito a la foto",
+            "apertura_tienda": "",
+            "segundo_mensaje": "",
+            "texto": "Llegó igual a la foto. El Talco combina con mi jean ancho y con todo lo que tengo.",
+            "respuesta_tienda": "",
+            "nombre": "Laura",
+            "detalle": "Bogotá",
+            "estrellas": 5,
+            "fuente": "",
+            "etiqueta": ""
+          }
+        },
+        "ia_2": {
+          "type": "bm-b-resena__kc71d5ff4",
+          "settings": {
+            "origen": "ia_recreada",
+            "foto": "shopify://shop_images/bm-sueco-045-v4-03-miel.jpg",
+            "foto_alt": "Mocasín-mula color Miel en gamuza camel",
+            "avatar": "shopify://shop_images/bm-retrato-m02.webp",
+            "prompt": "Reseña ilustrativa de clienta, 5 estrellas, sobre la facilidad de calzar la mula sin talón y su uso para ir a la universidad.",
+            "foto_origen": "reutilizada",
+            "foto_prompt": "",
+            "avatar_prompt": "Banco de retratos M02 (mujer de 38 años, piel morena, cabello negro rizado recogido): Casual smartphone selfie profile photo of a 38-year-old Afro-Colombian woman with dark skin and black curly hair tied up, small gold earrings, wearing a white blouse, relaxed confident smile, natural outdoor daylight, blurred green plants and house wall background, head and shoulders centered, looking at camera, realistic skin texture, square framing, no text, no logo, no watermark",
+            "titulo": "Me lo pongo y salgo",
+            "apertura_tienda": "",
+            "segundo_mensaje": "",
+            "texto": "Me lo pongo deslizando el pie y salgo. Para la u me sirve porque no tengo que amarrar nada.",
+            "respuesta_tienda": "",
+            "nombre": "Valentina",
+            "detalle": "Medellín",
+            "estrellas": 5,
+            "fuente": "",
+            "etiqueta": ""
+          }
+        },
+        "ia_3": {
+          "type": "bm-b-resena__kc71d5ff4",
+          "settings": {
+            "origen": "ia_recreada",
+            "foto": "shopify://shop_images/bm-sueco-045-v4-02-animal-print.jpg",
+            "foto_alt": "Mocasín-mula Animal Print con cordón de cuentas doradas",
+            "avatar": "shopify://shop_images/bm-retrato-m03.webp",
+            "prompt": "Reseña ilustrativa de clienta, 4 estrellas, destaca el cordón con cuentas y la plataforma; aclara que es para plan casual; sin prometer comodidad de jornadas largas.",
+            "foto_origen": "reutilizada",
+            "foto_prompt": "",
+            "avatar_prompt": "Banco de retratos M03 (mujer de 52 años, piel clara, cabello corto castaño con canas): Casual smartphone photo of a 52-year-old Colombian woman with light skin and short brown hair with some gray strands, reading glasses pushed up on her head, wearing a soft blue cardigan, kind smile, soft natural light in a kitchen, blurred background, head and shoulders centered, looking at camera, realistic skin texture with fine lines, square framing, no text, no logo, no watermark",
+            "titulo": "El detalle de las cuentas",
+            "apertura_tienda": "",
+            "segundo_mensaje": "",
+            "texto": "Lo que más me gustó es el cordón con cuentas doradas y la plataforma. Es para un plan casual, justo lo que buscaba.",
+            "respuesta_tienda": "",
+            "nombre": "Natalia",
+            "detalle": "Cali",
+            "estrellas": 4,
+            "fuente": "",
+            "etiqueta": ""
+          }
+        },
+        "ia_4": {
+          "type": "bm-b-resena__kc71d5ff4",
+          "settings": {
+            "origen": "ia_recreada",
+            "foto": "shopify://shop_images/bm-sueco-045-v4-04-color-negro.jpg",
+            "foto_alt": "Mocasín-mula Negro en gamuza",
+            "avatar": "shopify://shop_images/bm-retrato-h01.webp",
+            "prompt": "Reseña ilustrativa de cliente hombre que compró el mocasín-mula Negro como regalo; 5 estrellas; sin cifras ni garantías.",
+            "foto_origen": "reutilizada",
+            "foto_prompt": "",
+            "avatar_prompt": "Banco de retratos H01 (hombre de 29 años, piel trigueña, barba corta, cabello negro corto): Casual smartphone selfie profile photo of a 29-year-old Colombian man with tan skin, short black hair and a short trimmed beard, wearing a gray t-shirt, friendly smile, natural daylight, blurred apartment background, head and shoulders centered, looking at camera, realistic skin texture, square framing, no text, no logo, no watermark",
+            "titulo": "Regalo que gustó",
+            "apertura_tienda": "",
+            "segundo_mensaje": "",
+            "texto": "Lo pedí de regalo en Negro y le encantó. Se ve bien con jean y con pantalón de tela.",
+            "respuesta_tienda": "",
+            "nombre": "Andrés",
+            "detalle": "Barranquilla",
+            "estrellas": 5,
+            "fuente": "",
+            "etiqueta": ""
+          }
+        }
+      },
+      "block_order": [
+        "ia_1",
+        "ia_2",
+        "ia_3",
+        "ia_4"
+      ]
     },
     "p09_conversaciones": {
       "type": "bm-resenas-v2__k34c51018",
-      "disabled": true,
       "settings": {
         "antetitulo": "Talco, Animal Print, Miel o Negro",
         "titulo": "Elige tu color",
@@ -558,7 +656,83 @@
         "cta_mostrar": false,
         "cta_texto": "Pedir ahora",
         "cta_subtexto": "Elige tu color y tu talla"
-      }
+      },
+      "blocks": {
+        "ia_1": {
+          "type": "bm-b-resena__kc71d5ff4",
+          "settings": {
+            "origen": "ia_recreada",
+            "foto": "shopify://shop_images/bm-sueco-045-v4-01-color-talco.jpg",
+            "foto_alt": "Mocasín-mula Talco en cuero liso blanco",
+            "avatar": "shopify://shop_images/bm-retrato-m04.webp",
+            "prompt": "Chat ilustrativo de WhatsApp: clienta pregunta por colores; la tienda responde con los cuatro colores cargados y el pago contra entrega que ya muestra la página.",
+            "foto_origen": "reutilizada",
+            "foto_prompt": "",
+            "avatar_prompt": "Banco de retratos M04 (mujer de 23 años, piel trigueña clara, cabello negro liso largo): Casual smartphone selfie profile photo of a 23-year-old Colombian woman with light tan skin and long straight black hair, natural look, wearing a beige hoodie, cheerful smile, daylight on a city street, blurred buildings background, head and shoulders centered, looking at camera, realistic skin texture, square framing, no text, no logo, no watermark",
+            "titulo": "",
+            "apertura_tienda": "Hola, gracias por escribirnos. ¿En qué te ayudamos con los suecos mocasín?",
+            "segundo_mensaje": "Me encanta el Talco, lo pido ya.",
+            "texto": "Hola, ¿cuáles colores tienen? No sé cuál elegir.",
+            "respuesta_tienda": "Tenemos Talco (cuero liso blanco), Animal Print, Miel y Negro. Elige el tuyo en el formulario y pagas al recibir.",
+            "nombre": "Daniela",
+            "detalle": "Bogotá",
+            "estrellas": 5,
+            "fuente": "",
+            "etiqueta": ""
+          }
+        },
+        "ia_2": {
+          "type": "bm-b-resena__kc71d5ff4",
+          "settings": {
+            "origen": "ia_recreada",
+            "foto": "shopify://shop_images/bm-sueco-045-v4-03-color-miel.jpg",
+            "foto_alt": "Mocasín-mula Miel en gamuza camel",
+            "avatar": "shopify://shop_images/bm-retrato-h02.webp",
+            "prompt": "Chat ilustrativo: cliente pregunta si sirve para caminar; la tienda responde para qué planes va perfecta.",
+            "foto_origen": "reutilizada",
+            "foto_prompt": "",
+            "avatar_prompt": "Banco de retratos H02 (hombre de 41 años, piel morena, cabeza rapada): Casual smartphone selfie profile photo of a 41-year-old Afro-Colombian man with dark skin and a shaved head, light stubble, wearing a navy polo shirt, calm confident smile, outdoor natural daylight, blurred street background with trees, head and shoulders centered, looking at camera, realistic skin texture, square framing, no text, no logo, no watermark",
+            "titulo": "",
+            "apertura_tienda": "Hola, bienvenido. Cuéntanos qué color te llamó la atención.",
+            "segundo_mensaje": "Listo, le pido el Miel.",
+            "texto": "Buenas, ¿sirve para caminar mucho? Es para mi novia.",
+            "respuesta_tienda": "Es una mula con plataforma: te la calzas en un segundo y va perfecta para la u, la oficina o un plan.",
+            "nombre": "Felipe",
+            "detalle": "Cali",
+            "estrellas": 5,
+            "fuente": "",
+            "etiqueta": ""
+          }
+        },
+        "ia_3": {
+          "type": "bm-b-resena__kc71d5ff4",
+          "settings": {
+            "origen": "ia_recreada",
+            "foto": "shopify://shop_images/bm-sueco-045-v4-02-color-animal-print.jpg",
+            "foto_alt": "Mocasín-mula Animal Print en pelo sintético leopardo",
+            "avatar": "shopify://shop_images/bm-retrato-m05.webp",
+            "prompt": "Chat ilustrativo: clienta pregunta por el cordón; la tienda responde que es decorativo y que se calza deslizando el pie.",
+            "foto_origen": "reutilizada",
+            "foto_prompt": "",
+            "avatar_prompt": "Banco de retratos M05 (mujer de 44 años, piel mestiza, cabello castaño oscuro con mechas): Casual smartphone selfie profile photo of a 44-year-old mestiza Colombian woman with medium brown skin and dark brown hair with caramel highlights, wearing a green blouse, warm smile, late afternoon natural light on a balcony, blurred background, head and shoulders centered, looking at camera, realistic skin texture, square framing, no text, no logo, no watermark",
+            "titulo": "",
+            "apertura_tienda": "Hola, ¿cómo te podemos ayudar con tu par?",
+            "segundo_mensaje": "Perfecto. Ya vi el Animal Print, ¡qué bonito! Lo pido.",
+            "texto": "¿El cordón se amarra? No quiero estar ajustando nada.",
+            "respuesta_tienda": "El cordón con cuentas es decorativo, no se amarra. Se calza deslizando el pie, como una pantufla de salir.",
+            "nombre": "Juliana",
+            "detalle": "Medellín",
+            "estrellas": 5,
+            "fuente": "",
+            "etiqueta": ""
+          }
+        }
+      },
+      "block_order": [
+        "ia_1",
+        "ia_2",
+        "ia_3"
+      ]
     },
     "p10_confianza_envio": {
       "type": "bm-beneficios-v2__k1b4b15a2",
@@ -583,8 +757,8 @@
           "type": "bm-b-item__k5b4b49f3",
           "settings": {
             "simbolo": "",
-            "titulo": "Para un plan casual",
-            "texto": "Para caminar rápido o muchas horas, mejor un tenis."
+            "titulo": "De la u al plan",
+            "texto": "Va con jean, falda o pantalón de tela."
           }
         }
       },
@@ -669,8 +843,8 @@
       ],
       "settings": {
         "antetitulo": "Antes de pedir",
-        "titulo": "Preguntas",
-        "remate": "que nos hacen.",
+        "titulo": "¿Tienes dudas?",
+        "remate": "Aquí te respondemos.",
         "alineacion": "center",
         "fondo": "#F1E6DC",
         "texto": "#2B1D1A",
