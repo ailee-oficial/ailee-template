@@ -70,8 +70,8 @@
           "settings": {
             "estilo": "producto",
             "antetitulo": "Lleva 2 pares",
-            "texto": "Tenis sin cordones",
-            "remate": "2 pares, domicilio gratis.",
+            "texto": "Nuevos Easy Walk",
+            "remate": "Mételos y sal: sin cordones, sin agacharte.",
             "nivel": "h1",
             "tamano": 26,
             "subtitulo": ""
@@ -294,9 +294,9 @@
         "b05_escena"
       ],
       "settings": {
-        "antetitulo": "De cerca",
-        "titulo": "Mira los tenis.",
-        "remate": "Detalle por detalle.",
+        "antetitulo": "Míralos de cerca",
+        "titulo": "Livianos y sin cordones.",
+        "remate": "Así son de cerca.",
         "subtitulo": "",
         "disposicion": "carrusel",
         "ancho_tarjeta": 75,
@@ -318,9 +318,9 @@
       "type": "bm-comparador-v2__kf73cc275",
       "settings": {
         "antetitulo": "Desliza",
-        "titulo": "Antes de ponerlos.",
-        "remate": "Y ya puestos.",
-        "subtitulo": "Mueve la línea y mira cómo son los tenis antes de pedirlos.",
+        "titulo": "Dos colores.",
+        "remate": "Un par para cada plan.",
+        "subtitulo": "Desliza y compara.",
         "imagen_a": "shopify://shop_images/bm-moda-2x1-boutique-02-negro.jpg",
         "etiqueta_a": "Negro",
         "alt_a": "Tenis slip-on de malla sin cordones, vistos antes de ponerlos",
@@ -354,8 +354,8 @@
           "settings": {
             "estilo": "seccion",
             "antetitulo": "Qué incluye",
-            "texto": "Recibes 2 pares.",
-            "remate": "Y esto es lo que tienen.",
+            "texto": "Dos pares en tu puerta.",
+            "remate": "Y pagas uno.",
             "nivel": "h2",
             "tamano": 26,
             "subtitulo": ""
@@ -525,8 +525,8 @@
       ],
       "settings": {
         "antetitulo": "La cuenta",
-        "titulo": "Lo que pagas.",
-        "remate": "Y cuándo lo pagas.",
+        "titulo": "Pagas uno.",
+        "remate": "Te llevas dos.",
         "subtitulo": "",
         "encabezado": "Tu pedido",
         "nota": "",
@@ -546,7 +546,6 @@
     },
     "p08_prueba_social": {
       "type": "bm-resenas-v2__k34c51018",
-      "disabled": true,
       "settings": {
         "antetitulo": "Sus opiniones",
         "titulo": "Lo que dicen",
@@ -566,11 +565,110 @@
         "cta_mostrar": true,
         "cta_texto": "Pedir ahora · pago contra entrega",
         "cta_subtexto": "Pagas al recibir"
-      }
+      },
+      "blocks": {
+        "ia_1": {
+          "type": "bm-b-resena__kc71d5ff4",
+          "settings": {
+            "origen": "ia_recreada",
+            "foto": "shopify://shop_images/bm-moda-2x1-boutique-02-negro.jpg",
+            "foto_alt": "Tenis slip-on de malla negros",
+            "avatar": "shopify://shop_images/bm-retrato-m01.webp",
+            "prompt": "Reseña ia_recreada de mujer que trabaja de pie; livianos y sin cordones; sin promesas de salud.",
+            "foto_origen": "reutilizada",
+            "foto_prompt": "",
+            "avatar_prompt": "Banco de retratos M01 (mujer de 27 años, piel trigueña, cabello castaño ondulado suelto): Casual smartphone selfie profile photo of a 27-year-old Colombian woman with tan skin and wavy brown shoulder-length hair, light makeup, wearing a plain coral t-shirt, warm genuine smile, soft natural daylight from a window, blurred living room background, head and shoulders centered, looking at camera, realistic skin texture, square framing, no text, no logo, no watermark",
+            "titulo": "Livianos para el trabajo",
+            "apertura_tienda": "",
+            "segundo_mensaje": "",
+            "texto": "Paso el día de pie y estos tenis son livianos. Los meto y salgo, sin agacharme a amarrar. Para el día a día son lo máximo.",
+            "respuesta_tienda": "",
+            "nombre": "Laura",
+            "detalle": "Bogotá",
+            "estrellas": 5,
+            "fuente": "",
+            "etiqueta": ""
+          }
+        },
+        "ia_2": {
+          "type": "bm-b-resena__kc71d5ff4",
+          "settings": {
+            "origen": "ia_recreada",
+            "foto": "shopify://shop_images/bm-moda-2x1-boutique-03-rosado.jpg",
+            "foto_alt": "Tenis slip-on de malla rosado empolvado",
+            "avatar": "shopify://shop_images/bm-retrato-m02.webp",
+            "prompt": "Reseña ia_recreada de mujer sobre la oferta de 2 pares: elección de colores, domicilio gratis, pago al recibir; sin cifras ni tiempos.",
+            "foto_origen": "reutilizada",
+            "foto_prompt": "",
+            "avatar_prompt": "Banco de retratos M02 (mujer de 38 años, piel morena, cabello negro rizado recogido): Casual smartphone selfie profile photo of a 38-year-old Afro-Colombian woman with dark skin and black curly hair tied up, small gold earrings, wearing a white blouse, relaxed confident smile, natural outdoor daylight, blurred green plants and house wall background, head and shoulders centered, looking at camera, realistic skin texture, square framing, no text, no logo, no watermark",
+            "titulo": "Dos pares, dos colores",
+            "apertura_tienda": "",
+            "segundo_mensaje": "",
+            "texto": "Pedí los dos pares y elegí azul marino y rosado. El domicilio fue gratis y pagué al recibirlos. Combinan con jean y con leggings.",
+            "respuesta_tienda": "",
+            "nombre": "Valentina",
+            "detalle": "Medellín",
+            "estrellas": 5,
+            "fuente": "",
+            "etiqueta": ""
+          }
+        },
+        "ia_3": {
+          "type": "bm-b-resena__kc71d5ff4",
+          "settings": {
+            "origen": "ia_recreada",
+            "foto": "shopify://shop_images/bm-moda-2x1-boutique-02-color-negro.jpg",
+            "foto_alt": "Tenis slip-on negros en escena de uso",
+            "avatar": "shopify://shop_images/bm-retrato-h01.webp",
+            "prompt": "Reseña ia_recreada de hombre sobre el uso en mandados y calce directo; sin claims de salud ni durabilidad.",
+            "foto_origen": "reutilizada",
+            "foto_prompt": "",
+            "avatar_prompt": "Banco de retratos H01 (hombre de 29 años, piel trigueña, barba corta, cabello negro corto): Casual smartphone selfie profile photo of a 29-year-old Colombian man with tan skin, short black hair and a short trimmed beard, wearing a gray t-shirt, friendly smile, natural daylight, blurred apartment background, head and shoulders centered, looking at camera, realistic skin texture, square framing, no text, no logo, no watermark",
+            "titulo": "Para los mandados",
+            "apertura_tienda": "",
+            "segundo_mensaje": "",
+            "texto": "Los uso para salir de afán: deslizo el pie y listo. Son cómodos para caminar por la ciudad y el negro va con todo.",
+            "respuesta_tienda": "",
+            "nombre": "Andrés",
+            "detalle": "Cali",
+            "estrellas": 4,
+            "fuente": "",
+            "etiqueta": ""
+          }
+        },
+        "ia_4": {
+          "type": "bm-b-resena__kc71d5ff4",
+          "settings": {
+            "origen": "ia_recreada",
+            "foto": "shopify://shop_images/bm-moda-2x1-boutique-01-azul.jpg",
+            "foto_alt": "Tenis slip-on de malla azul marino",
+            "avatar": "shopify://shop_images/bm-retrato-h02.webp",
+            "prompt": "Reseña ia_recreada de hombre sobre la objeción de talla resuelta con la guía de tallas; foto del par azul marino; sin garantías ni cifras.",
+            "foto_origen": "reutilizada",
+            "foto_prompt": "",
+            "avatar_prompt": "Banco de retratos H02 (hombre de 41 años, piel morena, cabeza rapada): Casual smartphone selfie profile photo of a 41-year-old Afro-Colombian man with dark skin and a shaved head, light stubble, wearing a navy polo shirt, calm confident smile, outdoor natural daylight, blurred street background with trees, head and shoulders centered, looking at camera, realistic skin texture, square framing, no text, no logo, no watermark",
+            "titulo": "Revisé la guía de tallas",
+            "apertura_tienda": "",
+            "segundo_mensaje": "",
+            "texto": "Dudaba de la talla por no tener cordones, así que miré la guía antes de pedir. El azul marino me gustó mucho y los uso a diario.",
+            "respuesta_tienda": "",
+            "nombre": "Carlos",
+            "detalle": "Barranquilla",
+            "estrellas": 4,
+            "fuente": "",
+            "etiqueta": ""
+          }
+        }
+      },
+      "block_order": [
+        "ia_1",
+        "ia_2",
+        "ia_3",
+        "ia_4"
+      ]
     },
     "p09_conversaciones": {
       "type": "bm-resenas-v2__k34c51018",
-      "disabled": true,
       "settings": {
         "antetitulo": "Por WhatsApp",
         "titulo": "Lo que escriben",
@@ -590,7 +688,83 @@
         "cta_mostrar": false,
         "cta_texto": "Pedir ahora · pago contra entrega",
         "cta_subtexto": "Pagas al recibir"
-      }
+      },
+      "blocks": {
+        "ia_1": {
+          "type": "bm-b-resena__kc71d5ff4",
+          "settings": {
+            "origen": "ia_recreada",
+            "foto": "shopify://shop_images/bm-moda-2x1-boutique-01-azul.jpg",
+            "foto_alt": "Tenis slip-on de malla azul marino",
+            "avatar": "shopify://shop_images/bm-retrato-m03.webp",
+            "prompt": "Chat ia_recreado: clienta pregunta si sirven para caminar todo el día; la tienda responde con datos del producto.",
+            "foto_origen": "reutilizada",
+            "foto_prompt": "",
+            "avatar_prompt": "Banco de retratos M03 (mujer de 52 años, piel clara, cabello corto castaño con canas): Casual smartphone photo of a 52-year-old Colombian woman with light skin and short brown hair with some gray strands, reading glasses pushed up on her head, wearing a soft blue cardigan, kind smile, soft natural light in a kitchen, blurred background, head and shoulders centered, looking at camera, realistic skin texture with fine lines, square framing, no text, no logo, no watermark",
+            "titulo": "",
+            "apertura_tienda": "Hola, ¿en qué te ayudamos con los tenis?",
+            "segundo_mensaje": "Ah, bueno. Voy a pedir el negro y el azul.",
+            "texto": "Hola, ¿sirven para caminar todo el día? Trabajo de pie.",
+            "respuesta_tienda": "Sí. Son livianos y con suela flexible, para el día a día. Eliges el color de cada par en el formulario y pagas al recibir.",
+            "nombre": "Paola",
+            "detalle": "Bucaramanga",
+            "estrellas": 5,
+            "fuente": "",
+            "etiqueta": ""
+          }
+        },
+        "ia_2": {
+          "type": "bm-b-resena__kc71d5ff4",
+          "settings": {
+            "origen": "ia_recreada",
+            "foto": "shopify://shop_images/bm-moda-2x1-boutique-02-negro.jpg",
+            "foto_alt": "Tenis slip-on de malla negros",
+            "avatar": "shopify://shop_images/bm-retrato-h03.webp",
+            "prompt": "Chat ia_recreado: cliente duda de la talla sin cordones; la tienda lo manda a la guía de tallas sin inventar medidas; foto del producto.",
+            "foto_origen": "reutilizada",
+            "foto_prompt": "",
+            "avatar_prompt": "Banco de retratos H03 (hombre de 57 años, piel clara, cabello canoso, bigote): Casual smartphone photo of a 57-year-old Colombian man with light skin, gray hair and a gray mustache, wearing a light plaid button-up shirt, gentle smile, soft natural light at home, blurred background, head and shoulders centered, looking at camera, realistic skin texture with wrinkles, square framing, no text, no logo, no watermark",
+            "titulo": "",
+            "apertura_tienda": "Hola, cuéntanos qué necesitas saber.",
+            "segundo_mensaje": "Gracias, la miro y hago el pedido.",
+            "texto": "Buenas, ¿qué talla pido? Como no tienen cordones no sé si ajustan.",
+            "respuesta_tienda": "En la página hay una guía de tallas. Revísala con tu medida y escoge la que corresponda. El pedido se paga al recibir.",
+            "nombre": "Juan",
+            "detalle": "Pereira",
+            "estrellas": 5,
+            "fuente": "",
+            "etiqueta": ""
+          }
+        },
+        "ia_3": {
+          "type": "bm-b-resena__kc71d5ff4",
+          "settings": {
+            "origen": "ia_recreada",
+            "foto": "shopify://shop_images/bm-moda-2x1-boutique-03-color-rosado.jpg",
+            "foto_alt": "Tenis slip-on rosados en escena de uso",
+            "avatar": "shopify://shop_images/bm-retrato-m04.webp",
+            "prompt": "Chat ia_recreado: clienta pregunta por envío y colores; la tienda responde con la oferta real de 2 pares y domicilio gratis.",
+            "foto_origen": "reutilizada",
+            "foto_prompt": "",
+            "avatar_prompt": "Banco de retratos M04 (mujer de 23 años, piel trigueña clara, cabello negro liso largo): Casual smartphone selfie profile photo of a 23-year-old Colombian woman with light tan skin and long straight black hair, natural look, wearing a beige hoodie, cheerful smile, daylight on a city street, blurred buildings background, head and shoulders centered, looking at camera, realistic skin texture, square framing, no text, no logo, no watermark",
+            "titulo": "",
+            "apertura_tienda": "Hola, ¿te ayudamos con tu pedido?",
+            "segundo_mensaje": "Perfecto, entonces pido uno rosado y uno negro.",
+            "texto": "Hola, ¿cuánto cuesta el envío? ¿Y puedo escoger dos colores distintos?",
+            "respuesta_tienda": "El domicilio es gratis en tu pedido de 2 pares. Hay azul marino, negro y rosado empolvado, y eliges el color de cada par.",
+            "nombre": "Natalia",
+            "detalle": "Cartagena",
+            "estrellas": 5,
+            "fuente": "",
+            "etiqueta": ""
+          }
+        }
+      },
+      "block_order": [
+        "ia_1",
+        "ia_2",
+        "ia_3"
+      ]
     },
     "p10_confianza_envio": {
       "type": "bm-beneficios-v2__k1b4b15a2",
@@ -701,8 +875,8 @@
       ],
       "settings": {
         "antetitulo": "Antes de pedir",
-        "titulo": "Preguntas",
-        "remate": "que nos hacen.",
+        "titulo": "¿Tienes dudas?",
+        "remate": "Aquí te respondemos.",
         "alineacion": "center",
         "fondo": "#F1E6DC",
         "texto": "#2B1D1A",
