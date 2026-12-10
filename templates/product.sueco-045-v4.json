@@ -63,70 +63,23 @@
             "tira": "nada",
             "contador": false
           },
-          "blocks": {
-            "b01_foto": {
-              "type": "bm-b-foto",
-              "settings": {
-                "imagen": "shopify://shop_images/bm-sueco-045-v4-01-talco.jpg",
-                "color": "",
-                "alt": "Mujer con el body de encaje negro sostiene el perfume Bésame junto a su caja dorada"
-              }
-            },
-            "b02_foto": {
-              "type": "bm-b-foto",
-              "settings": {
-                "imagen": "shopify://shop_images/bm-sueco-045-v4-02-animal-print.jpg",
-                "color": "",
-                "alt": "Perfume Bésame y body de encaje negro juntos"
-              }
-            },
-            "b03_foto": {
-              "type": "bm-b-foto",
-              "settings": {
-                "imagen": "shopify://shop_images/bm-sueco-045-v4-03-miel.jpg",
-                "color": "",
-                "alt": "Body de encaje negro de frente"
-              }
-            },
-            "b04_foto": {
-              "type": "bm-b-foto",
-              "settings": {
-                "imagen": "shopify://shop_images/bm-sueco-045-v4-04-negro.jpg",
-                "color": "",
-                "alt": "Perfume Bésame Sensual Gold en su caja dorada"
-              }
-            },
-            "b05_foto": {
-              "type": "bm-b-foto",
-              "settings": {
-                "imagen": "shopify://shop_images/bm-sueco-045-v4-1-30min.jpg",
-                "color": "",
-                "alt": "Escena de noche con el kit"
-              }
-            }
-          },
-          "block_order": [
-            "b01_foto",
-            "b02_foto",
-            "b03_foto",
-            "b04_foto",
-            "b05_foto"
-          ]
+          "blocks": {}
         },
         "titulo": {
           "type": "bm-b-titulo__k1c12cd5e",
           "settings": {
             "estilo": "producto",
             "antetitulo": "El clog de esta temporada",
-            "texto": "Mismo jean, otro look",
+            "texto": "Mocasín-mula con plataforma",
             "remate": "Se calza deslizando el pie.",
             "nivel": "h1",
             "tamano": 26,
-            "subtitulo": "Mocasín-mula con plataforma, cordón de cuentas doradas y costura náutica en la puntera."
+            "subtitulo": ""
           }
         },
         "pasos": {
           "type": "bm-b-pasos__ka8f30660",
+          "disabled": true,
           "settings": {},
           "blocks": {
             "b07_caracteristica": {
@@ -228,15 +181,27 @@
             "i4_texto": "",
             "whatsapp": false
           }
+        },
+        "tallas": {
+          "type": "bm-b-tallas",
+          "settings": {
+            "titulo": "¿Qué talla pido?",
+            "texto": "Consulta la guía de tallas o escríbenos y te ayudamos a encontrar tu talla.",
+            "boton_guia": "Ver guía de tallas",
+            "whatsapp": true,
+            "boton_wa": "Te ayudamos por WhatsApp",
+            "mensaje": "Hola, quiero ayuda con mi talla de"
+          }
         }
       },
       "block_order": [
         "galeria",
         "titulo",
-        "pasos",
+        "selector",
         "b09_precio",
         "promo",
-        "selector",
+        "tallas",
+        "pasos",
         "existencias",
         "contador",
         "b10_boton",
@@ -347,38 +312,6 @@
         "cta_mostrar": false,
         "cta_texto": "Pedir ahora",
         "cta_subtexto": "Elige tu color y tu talla"
-      }
-    },
-    "p04_comparador": {
-      "type": "bm-comparador-v2__kf73cc275",
-      "settings": {
-        "antetitulo": "Desliza",
-        "titulo": "Sin tacón.",
-        "remate": "Con plataforma.",
-        "subtitulo": "Mueve la línea y mira el par de cerca antes de pedirlo.",
-        "imagen_a": "shopify://shop_images/bm-sueco-045-v4-06-tallas.jpg",
-        "etiqueta_a": "De lado",
-        "alt_a": "Mocasín-mula con plataforma de goma visto de lado",
-        "imagen_b": "shopify://shop_images/bm-sueco-045-v4-01-talco.jpg",
-        "etiqueta_b": "Por detrás",
-        "alt_b": "Mocasín-mula con plataforma visto por detrás, sin talón cerrado",
-        "proporcion": "3/4",
-        "inicio": 50,
-        "radio": 20,
-        "nota": "",
-        "fondo": "#1C1210",
-        "texto": "#FBF6F1",
-        "cabeza_acento": "#D2AE6A",
-        "acento": "#D2AE6A",
-        "acento_texto": "#111827",
-        "padding_top": 40,
-        "padding_bottom": 40,
-        "padding_lateral": 16,
-        "cta_mostrar": true,
-        "cta_texto": "Pedir ahora",
-        "cta_subtexto": "Elige tu color y tu talla",
-        "boton_fondo": "#D2AE6A",
-        "boton_color": "#111827"
       }
     },
     "p05_beneficios": {
@@ -513,17 +446,17 @@
         "b02_renglon": {
           "type": "bm-b-renglon",
           "settings": {
-            "concepto": "Color a elegir",
+            "concepto": "Precio de hoy",
             "origen": "precio",
             "valor": "",
-            "precio_texto": "169900",
+            "precio_texto": "",
             "estilo": "destacado"
           }
         },
         "b03_renglon": {
           "type": "bm-b-renglon",
           "settings": {
-            "concepto": "Talla a elegir",
+            "concepto": "Envío gratis",
             "origen": "texto",
             "valor": "Gratis",
             "precio_texto": "",
@@ -533,7 +466,7 @@
         "b04_renglon": {
           "type": "bm-b-renglon",
           "settings": {
-            "concepto": "Precio del par",
+            "concepto": "Pagas hoy",
             "origen": "texto",
             "valor": "$0",
             "precio_texto": "",
@@ -546,7 +479,7 @@
             "concepto": "Total del pedido",
             "origen": "precio",
             "valor": "",
-            "precio_texto": "169900",
+            "precio_texto": "",
             "estilo": "total"
           }
         }
@@ -849,7 +782,6 @@
     "p02_oferta",
     "main",
     "p03_ocasiones",
-    "p04_comparador",
     "p05_beneficios",
     "p06_solucion",
     "p07_cuenta",
