@@ -63,70 +63,23 @@
             "tira": "nada",
             "contador": false
           },
-          "blocks": {
-            "b01_foto": {
-              "type": "bm-b-foto",
-              "settings": {
-                "imagen": "shopify://shop_images/bm-samba-sueco-y58-v3-01-blanco.jpg",
-                "color": "",
-                "alt": "Mujer con el body de encaje negro sostiene el perfume Bésame junto a su caja dorada"
-              }
-            },
-            "b02_foto": {
-              "type": "bm-b-foto",
-              "settings": {
-                "imagen": "shopify://shop_images/bm-samba-sueco-y58-v3-02-negro.jpg",
-                "color": "",
-                "alt": "Perfume Bésame y body de encaje negro juntos"
-              }
-            },
-            "b03_foto": {
-              "type": "bm-b-foto",
-              "settings": {
-                "imagen": "shopify://shop_images/bm-samba-sueco-y58-v3-03-negro-malla.jpg",
-                "color": "",
-                "alt": "Body de encaje negro de frente"
-              }
-            },
-            "b04_foto": {
-              "type": "bm-b-foto",
-              "settings": {
-                "imagen": "shopify://shop_images/bm-samba-sueco-y58-v3-04-talco.jpg",
-                "color": "",
-                "alt": "Perfume Bésame Sensual Gold en su caja dorada"
-              }
-            },
-            "b05_foto": {
-              "type": "bm-b-foto",
-              "settings": {
-                "imagen": "shopify://shop_images/bm-samba-sueco-y58-v3-05-talco-vino.jpg",
-                "color": "",
-                "alt": "Escena de noche con el kit"
-              }
-            }
-          },
-          "block_order": [
-            "b01_foto",
-            "b02_foto",
-            "b03_foto",
-            "b04_foto",
-            "b05_foto"
-          ]
+          "blocks": {}
         },
         "titulo": {
           "type": "bm-b-titulo__k1c12cd5e",
           "settings": {
             "estilo": "producto",
             "antetitulo": "Lleva 2 pares, paga 1",
-            "texto": "Te van a preguntar dónde los compraste",
+            "texto": "Samba sin talón",
             "remate": "Lleva 2 pares, paga 1.",
             "nivel": "h1",
             "tamano": 26,
-            "subtitulo": "El Samba sin talón, para calzarte y salir. Lleva 2 pares y paga 1, con envío gratis."
+            "subtitulo": ""
           }
         },
         "pasos": {
           "type": "bm-b-pasos__ka8f30660",
+          "disabled": true,
           "settings": {},
           "blocks": {
             "b07_caracteristica": {
@@ -228,15 +181,27 @@
             "i4_texto": "",
             "whatsapp": false
           }
+        },
+        "tallas": {
+          "type": "bm-b-tallas",
+          "settings": {
+            "titulo": "¿Qué talla pido?",
+            "texto": "Consulta la guía de tallas o escríbenos y te ayudamos a encontrar tu talla.",
+            "boton_guia": "Ver guía de tallas",
+            "whatsapp": true,
+            "boton_wa": "Te ayudamos por WhatsApp",
+            "mensaje": "Hola, quiero ayuda con mi talla de"
+          }
         }
       },
       "block_order": [
         "galeria",
         "titulo",
-        "pasos",
+        "selector",
         "b09_precio",
         "promo",
-        "selector",
+        "tallas",
+        "pasos",
         "existencias",
         "contador",
         "b10_boton",
@@ -357,10 +322,10 @@
         "remate": "Y por detrás.",
         "subtitulo": "Mueve la línea y mira el talón abierto antes de pedirlo.",
         "imagen_a": "shopify://shop_images/bm-samba-sueco-y58-v3-05-color-negro-malla.jpg",
-        "etiqueta_a": "De frente",
+        "etiqueta_a": "Así es",
         "alt_a": "Zapatilla Samba sin talón vista de frente",
         "imagen_b": "shopify://shop_images/bm-samba-sueco-y58-v3-06-puesto-negro-malla.jpg",
-        "etiqueta_b": "Por detrás",
+        "etiqueta_b": "Así se ve puesto",
         "alt_b": "Zapatilla Samba sin talón vista por detrás, con el talón abierto",
         "proporcion": "3/4",
         "inicio": 50,
@@ -516,7 +481,7 @@
             "concepto": "Lleva 2, paga 1",
             "origen": "precio",
             "valor": "",
-            "precio_texto": "169900",
+            "precio_texto": "$199.700",
             "estilo": "destacado"
           }
         },
@@ -546,7 +511,7 @@
             "concepto": "Al recibirlo",
             "origen": "precio",
             "valor": "",
-            "precio_texto": "169900",
+            "precio_texto": "$199.700",
             "estilo": "total"
           }
         }
