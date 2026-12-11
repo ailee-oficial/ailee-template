@@ -63,7 +63,55 @@
             "tira": "nada",
             "contador": false
           },
-          "blocks": {}
+          "blocks": {
+            "bmc_cdc5e891": {
+              "type": "bm-b-foto",
+              "settings": {
+                "imagen": "shopify://shop_images/bm-sueco-045-v4-05-puesto-talco.jpg",
+                "alt": "Carpeta: whatsapp/medios/5-contenido-adicional/05-puesto-talco.jpg",
+                "color": "TALCO"
+              }
+            },
+            "bmc_68347505": {
+              "type": "bm-b-foto",
+              "settings": {
+                "imagen": "shopify://shop_images/bm-sueco-045-v4-01-color-talco.jpg",
+                "alt": "Carpeta: whatsapp/medios/5-contenido-adicional/01-color-talco.jpg",
+                "color": "TALCO"
+              }
+            },
+            "bmc_72a6e0df": {
+              "type": "bm-b-foto",
+              "settings": {
+                "imagen": "shopify://shop_images/bm-sueco-045-v4-02-color-animal-print.jpg",
+                "alt": "Carpeta: whatsapp/medios/5-contenido-adicional/02-color-animal-print.jpg",
+                "color": "ANIMAL PRINT"
+              }
+            },
+            "bmc_bd7e08b3": {
+              "type": "bm-b-foto",
+              "settings": {
+                "imagen": "shopify://shop_images/bm-sueco-045-v4-03-color-miel.jpg",
+                "alt": "Carpeta: whatsapp/medios/5-contenido-adicional/03-color-miel.jpg",
+                "color": "MIEL"
+              }
+            },
+            "bmc_e5026607": {
+              "type": "bm-b-foto",
+              "settings": {
+                "imagen": "shopify://shop_images/bm-sueco-045-v4-04-color-negro.jpg",
+                "alt": "Carpeta: whatsapp/medios/5-contenido-adicional/04-color-negro.jpg",
+                "color": "NEGRO"
+              }
+            }
+          },
+          "block_order": [
+            "bmc_cdc5e891",
+            "bmc_68347505",
+            "bmc_72a6e0df",
+            "bmc_bd7e08b3",
+            "bmc_e5026607"
+          ]
         },
         "titulo": {
           "type": "bm-b-titulo__k1c12cd5e",

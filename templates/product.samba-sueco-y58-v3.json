@@ -63,7 +63,100 @@
             "tira": "nada",
             "contador": false
           },
-          "blocks": {}
+          "blocks": {
+            "bmc_5b4fb507": {
+              "type": "bm-b-foto",
+              "settings": {
+                "imagen": "shopify://shop_images/bm-samba-sueco-y58-v3-02-puesto-blanco.jpg",
+                "alt": "Carpeta: whatsapp/medios/5-contenido-adicional/02-puesto-blanco.jpg",
+                "color": "BLANCO"
+              }
+            },
+            "bmc_f69c6328": {
+              "type": "bm-b-foto",
+              "settings": {
+                "imagen": "shopify://shop_images/bm-samba-sueco-y58-v3-01-color-blanco.jpg",
+                "alt": "Carpeta: whatsapp/medios/5-contenido-adicional/01-color-blanco.jpg",
+                "color": "BLANCO"
+              }
+            },
+            "bmc_26976016": {
+              "type": "bm-b-foto",
+              "settings": {
+                "imagen": "shopify://shop_images/bm-samba-sueco-y58-v3-04-puesto-negro.jpg",
+                "alt": "Carpeta: whatsapp/medios/5-contenido-adicional/04-puesto-negro.jpg",
+                "color": "NEGRO"
+              }
+            },
+            "bmc_49439bcb": {
+              "type": "bm-b-foto",
+              "settings": {
+                "imagen": "shopify://shop_images/bm-samba-sueco-y58-v3-03-color-negro.jpg",
+                "alt": "Carpeta: whatsapp/medios/5-contenido-adicional/03-color-negro.jpg",
+                "color": "NEGRO"
+              }
+            },
+            "bmc_5a339d72": {
+              "type": "bm-b-foto",
+              "settings": {
+                "imagen": "shopify://shop_images/bm-samba-sueco-y58-v3-06-puesto-negro-malla.jpg",
+                "alt": "Carpeta: whatsapp/medios/5-contenido-adicional/06-puesto-negro-malla.jpg",
+                "color": "NEGRO MALLA"
+              }
+            },
+            "bmc_52fa2e2c": {
+              "type": "bm-b-foto",
+              "settings": {
+                "imagen": "shopify://shop_images/bm-samba-sueco-y58-v3-05-color-negro-malla.jpg",
+                "alt": "Carpeta: whatsapp/medios/5-contenido-adicional/05-color-negro-malla.jpg",
+                "color": "NEGRO MALLA"
+              }
+            },
+            "bmc_5bd1fdad": {
+              "type": "bm-b-foto",
+              "settings": {
+                "imagen": "shopify://shop_images/bm-samba-sueco-y58-v3-08-puesto-talco.jpg",
+                "alt": "Carpeta: whatsapp/medios/5-contenido-adicional/08-puesto-talco.jpg",
+                "color": "TALCO"
+              }
+            },
+            "bmc_f7222aa6": {
+              "type": "bm-b-foto",
+              "settings": {
+                "imagen": "shopify://shop_images/bm-samba-sueco-y58-v3-07-color-talco.jpg",
+                "alt": "Carpeta: whatsapp/medios/5-contenido-adicional/07-color-talco.jpg",
+                "color": "TALCO"
+              }
+            },
+            "bmc_32a95cf8": {
+              "type": "bm-b-foto",
+              "settings": {
+                "imagen": "shopify://shop_images/bm-samba-sueco-y58-v3-10-puesto-talco-vino.jpg",
+                "alt": "Carpeta: whatsapp/medios/5-contenido-adicional/10-puesto-talco-vino.jpg",
+                "color": "TALCO VINO"
+              }
+            },
+            "bmc_08ca9ec8": {
+              "type": "bm-b-foto",
+              "settings": {
+                "imagen": "shopify://shop_images/bm-samba-sueco-y58-v3-09-color-talco-vino.jpg",
+                "alt": "Carpeta: whatsapp/medios/5-contenido-adicional/09-color-talco-vino.jpg",
+                "color": "TALCO VINO"
+              }
+            }
+          },
+          "block_order": [
+            "bmc_5b4fb507",
+            "bmc_f69c6328",
+            "bmc_26976016",
+            "bmc_49439bcb",
+            "bmc_5a339d72",
+            "bmc_52fa2e2c",
+            "bmc_5bd1fdad",
+            "bmc_f7222aa6",
+            "bmc_32a95cf8",
+            "bmc_08ca9ec8"
+          ]
         },
         "titulo": {
           "type": "bm-b-titulo__k1c12cd5e",
