@@ -10,7 +10,7 @@
 {
   "sections": {
     "ajustes": {
-      "type": "bm-ajustes-v2__kf683be45",
+      "type": "bm-ajustes-v2__k15238f9f",
       "settings": {
         "aplicar_fondo": true,
         "fondo_pagina": "#FBF6F1",
@@ -40,7 +40,7 @@
       }
     },
     "p01_cinta": {
-      "type": "bm-cinta-v2__k305ae034",
+      "type": "bm-cinta-v2__k94a56a4e",
       "settings": {
         "frases": "pago|Pago contra entrega\ncamion|Envío gratis\nreloj|Llega en 3 a 5 días hábiles",
         "separador": "·",
@@ -53,10 +53,10 @@
       }
     },
     "p02_oferta": {
-      "type": "bm-primera-v2__k9286c355",
+      "type": "bm-primera-v2__k6ad62847",
       "blocks": {
         "galeria": {
-          "type": "bm-b-galeria__k2c8e473a",
+          "type": "bm-b-galeria__k882d120b",
           "settings": {
             "portada": "historias",
             "proporcion": "3 / 4",
@@ -231,7 +231,7 @@
           }
         },
         "tallas": {
-          "type": "bm-b-tallas",
+          "type": "bm-b-tallas__k5568e17b",
           "settings": {
             "titulo": "¿Qué talla pido?",
             "texto": "Consulta la guía de tallas o escríbenos y te ayudamos a encontrar tu talla.",
@@ -296,7 +296,7 @@
       }
     },
     "p03_ocasiones": {
-      "type": "bm-galeria-v2__k3c369172",
+      "type": "bm-galeria-v2__k8f8f2934",
       "blocks": {
         "b01_escena": {
           "type": "bm-b-escena",
@@ -363,7 +363,7 @@
       }
     },
     "p05_beneficios": {
-      "type": "bm-escena-v2__ka2075a11",
+      "type": "bm-escena-v2__kb891f58f",
       "blocks": {
         "b01_titulo": {
           "type": "bm-b-titulo__k1c12cd5e",
@@ -414,7 +414,7 @@
       }
     },
     "p06_solucion": {
-      "type": "bm-escena-v2__ka2075a11",
+      "type": "bm-escena-v2__kb891f58f",
       "blocks": {
         "b01_titulo": {
           "type": "bm-b-titulo__k1c12cd5e",
@@ -479,7 +479,7 @@
       }
     },
     "p07_cuenta": {
-      "type": "bm-cuenta-v2__kcce7c080",
+      "type": "bm-cuenta-v2__k7e3f69a5",
       "blocks": {
         "b01_renglon": {
           "type": "bm-b-renglon",
@@ -541,8 +541,8 @@
       ],
       "settings": {
         "antetitulo": "Tu pedido",
-        "titulo": "Sin sorpresas.",
-        "remate": "Pagas al recibir.",
+        "titulo": "Pagas cuando llega.",
+        "remate": "Ni un peso antes.",
         "subtitulo": "",
         "encabezado": "Resumen",
         "nota": "",
@@ -561,11 +561,11 @@
       }
     },
     "p08_prueba_social": {
-      "type": "bm-resenas-v2__k34c51018",
+      "type": "bm-resenas-v2__kf7e1cc29",
       "settings": {
         "antetitulo": "El clog de esta temporada",
-        "titulo": "Mismo jean, otro look",
-        "remate": "en cuatro colores.",
+        "titulo": "Las que ya lo llevan",
+        "remate": "en sus cuatro colores.",
         "subtitulo": "",
         "disposicion": "carrusel",
         "alineacion": "center",
@@ -684,7 +684,7 @@
       ]
     },
     "p09_conversaciones": {
-      "type": "bm-resenas-v2__k34c51018",
+      "type": "bm-resenas-v2__kf7e1cc29",
       "settings": {
         "antetitulo": "Talco, Animal Print, Miel o Negro",
         "titulo": "Elige tu color",
@@ -783,7 +783,7 @@
       ]
     },
     "p10_confianza_envio": {
-      "type": "bm-beneficios-v2__k1b4b15a2",
+      "type": "bm-beneficios-v2__kf2babb5a",
       "blocks": {
         "b01_item": {
           "type": "bm-b-item__k5b4b49f3",
@@ -844,7 +844,7 @@
       }
     },
     "p11_faq": {
-      "type": "bm-preguntas-v2__k1a971156",
+      "type": "bm-preguntas-v2__k5366b574",
       "blocks": {
         "b01_pregunta": {
           "type": "bm-b-pregunta",
@@ -906,15 +906,15 @@
       }
     },
     "p12_oferta_cta": {
-      "type": "bm-cierre-v2__k769df1cf",
+      "type": "bm-cierre-v2__kc0d0cac6",
       "blocks": {
         "b01_titulo": {
           "type": "bm-b-titulo__k1c12cd5e",
           "settings": {
             "estilo": "seccion",
             "antetitulo": "El clog de esta temporada",
-            "texto": "Mismo jean.",
-            "remate": "Otro look.",
+            "texto": "Tu próximo look",
+            "remate": "empieza por los pies.",
             "nivel": "h2",
             "tamano": 26,
             "subtitulo": ""

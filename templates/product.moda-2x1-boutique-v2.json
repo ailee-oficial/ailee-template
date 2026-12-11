@@ -10,7 +10,7 @@
 {
   "sections": {
     "ajustes": {
-      "type": "bm-ajustes-v2__kf683be45",
+      "type": "bm-ajustes-v2__k15238f9f",
       "settings": {
         "aplicar_fondo": true,
         "fondo_pagina": "#FBF6F1",
@@ -40,7 +40,7 @@
       }
     },
     "p01_cinta": {
-      "type": "bm-cinta-v2__k305ae034",
+      "type": "bm-cinta-v2__k94a56a4e",
       "settings": {
         "frases": "pago|Pago contra entrega\ncamion|Envío gratis\nreloj|Llega en 3 a 5 días hábiles",
         "separador": "·",
@@ -53,10 +53,10 @@
       }
     },
     "p02_oferta": {
-      "type": "bm-primera-v2__k9286c355",
+      "type": "bm-primera-v2__k6ad62847",
       "blocks": {
         "galeria": {
-          "type": "bm-b-galeria__k2c8e473a",
+          "type": "bm-b-galeria__k882d120b",
           "settings": {
             "portada": "historias",
             "proporcion": "3 / 4",
@@ -70,7 +70,7 @@
           "settings": {
             "estilo": "producto",
             "antetitulo": "Lleva 2 pares",
-            "texto": "Nuevos Easy Walk",
+            "texto": "Nuevos Skechers Slip Go",
             "remate": "Mételos y sal: sin cordones, sin agacharte.",
             "nivel": "h1",
             "tamano": 26,
@@ -183,7 +183,7 @@
           }
         },
         "tallas": {
-          "type": "bm-b-tallas",
+          "type": "bm-b-tallas__k5568e17b",
           "settings": {
             "titulo": "¿Qué talla pido?",
             "texto": "Consulta la guía de tallas o escríbenos y te ayudamos a encontrar tu talla.",
@@ -248,7 +248,7 @@
       }
     },
     "p03_ocasiones": {
-      "type": "bm-galeria-v2__k3c369172",
+      "type": "bm-galeria-v2__k8f8f2934",
       "blocks": {
         "b01_escena": {
           "type": "bm-b-escena",
@@ -315,11 +315,11 @@
       }
     },
     "p04_comparador": {
-      "type": "bm-comparador-v2__kf73cc275",
+      "type": "bm-comparador-v2__k6df99479",
       "settings": {
         "antetitulo": "Desliza",
-        "titulo": "Dos colores.",
-        "remate": "Un par para cada plan.",
+        "titulo": "Tres colores.",
+        "remate": "Escoge tus dos favoritos.",
         "subtitulo": "Desliza y compara.",
         "imagen_a": "shopify://shop_images/bm-moda-2x1-boutique-02-negro.jpg",
         "etiqueta_a": "Negro",
@@ -347,7 +347,7 @@
       }
     },
     "p05_beneficios": {
-      "type": "bm-escena-v2__ka2075a11",
+      "type": "bm-escena-v2__kb891f58f",
       "blocks": {
         "b01_titulo": {
           "type": "bm-b-titulo__k1c12cd5e",
@@ -398,7 +398,7 @@
       }
     },
     "p06_solucion": {
-      "type": "bm-escena-v2__ka2075a11",
+      "type": "bm-escena-v2__kb891f58f",
       "blocks": {
         "b01_titulo": {
           "type": "bm-b-titulo__k1c12cd5e",
@@ -463,7 +463,7 @@
       }
     },
     "p07_cuenta": {
-      "type": "bm-cuenta-v2__kcce7c080",
+      "type": "bm-cuenta-v2__k7e3f69a5",
       "blocks": {
         "b01_renglon": {
           "type": "bm-b-renglon",
@@ -545,7 +545,7 @@
       }
     },
     "p08_prueba_social": {
-      "type": "bm-resenas-v2__k34c51018",
+      "type": "bm-resenas-v2__kf7e1cc29",
       "settings": {
         "antetitulo": "Sus opiniones",
         "titulo": "Lo que dicen",
@@ -668,7 +668,7 @@
       ]
     },
     "p09_conversaciones": {
-      "type": "bm-resenas-v2__k34c51018",
+      "type": "bm-resenas-v2__kf7e1cc29",
       "settings": {
         "antetitulo": "Por WhatsApp",
         "titulo": "Lo que escriben",
@@ -767,7 +767,7 @@
       ]
     },
     "p10_confianza_envio": {
-      "type": "bm-beneficios-v2__k1b4b15a2",
+      "type": "bm-beneficios-v2__kf2babb5a",
       "blocks": {
         "b01_item": {
           "type": "bm-b-item__k5b4b49f3",
@@ -828,7 +828,7 @@
       }
     },
     "p11_faq": {
-      "type": "bm-preguntas-v2__k1a971156",
+      "type": "bm-preguntas-v2__k5366b574",
       "blocks": {
         "b01_pregunta": {
           "type": "bm-b-pregunta",
@@ -861,8 +861,8 @@
         "b05_pregunta": {
           "type": "bm-b-pregunta",
           "settings": {
-            "pregunta": "¿Sirven para correr?",
-            "respuesta": "<p>No, no son tenis para correr. Son livianos, con entresuela ligera y suela flexible, hechos para el día a día.</p>"
+            "pregunta": "¿Aguantan todo el día?",
+            "respuesta": "<p>Sí. Son livianos, con entresuela ligera y suela flexible: te acompañan en el trabajo, los mandados y el bus, de la mañana a la noche.</p>"
           }
         }
       },
@@ -890,7 +890,7 @@
       }
     },
     "p12_oferta_cta": {
-      "type": "bm-cierre-v2__k769df1cf",
+      "type": "bm-cierre-v2__kc0d0cac6",
       "blocks": {
         "b01_titulo": {
           "type": "bm-b-titulo__k1c12cd5e",
