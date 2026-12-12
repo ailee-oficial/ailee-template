@@ -9,6 +9,16 @@
   html body #shopify-section-header .header { padding-top: 10px; padding-bottom: 10px; }
   html body #shopify-section-header .header-wrapper { border-bottom: 1px solid rgba(196, 168, 130, 0.35); }
   html body .shopify-section-group-footer-group .footer-block-image img { margin: 0 auto 4px 0; }
+  /* Pie: logo claro sobre el fondo del pie (camel u oscuro en las landings) y sin «Tecnología de Shopify». */
+  html body .shopify-section-group-footer-group .footer-block-image img { filter: brightness(0) invert(1); opacity: 0.92; }
+  html body .shopify-section-group-footer-group .copyright__content a[href*="shopify.com"] { display: none !important; }
+  /* Tarjetas de la colección: como las del home, título en minúscula y precio en una línea. */
+  html body .card__information .card__heading { text-transform: none !important; letter-spacing: 0 !important; font-weight: 500 !important; font-size: 1.45rem !important; line-height: 1.35; }
+  html body .card__information .price { font-size: 1.5rem; margin-top: 0.2rem; }
+  html body .card__information .price__sale { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.6rem; }
+  html body .card__information .price-item--sale { color: #1C1C1C !important; font-weight: 600 !important; font-size: 1.6rem; }
+  html body .card__information .price-item--regular { color: #7A7A7A !important; font-size: 1.3rem; }
+  html body .card__information .price__sale .price-item--regular { order: 2; }
   {%- if template.name == 'product' %}
   /* En las fichas el encabezado es solo la firma de la marca: compacto, sin quitarle espacio a la oferta. */
   html body #shopify-section-header .header { padding-top: 6px; padding-bottom: 6px; }
