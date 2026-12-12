@@ -20,6 +20,10 @@
 
     {%- if settings.favicon != blank -%}
       <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+    {%- else -%}
+      {%- comment -%} Ailée: la mariposa del logo como ícono de la pestaña y del acceso directo en el celular. {%- endcomment -%}
+      <link rel="icon" type="image/png" href="{{ 'ailee-favicon.png' | asset_url }}">
+      <link rel="apple-touch-icon" href="{{ 'ailee-favicon.png' | asset_url }}">
     {%- endif -%}
 
     {%- unless settings.type_header_font.system? and settings.type_body_font.system? -%}
@@ -332,6 +336,8 @@
     <main id="MainContent" class="content-for-layout focus-none" role="main" tabindex="-1">
       {{ content_for_layout }}
     </main>
+
+    {%- if template.name == 'product' -%}{% render 'ailee-firma' %}{%- endif -%}
 
     {% sections 'footer-group' %}
 

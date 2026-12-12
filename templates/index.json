@@ -211,7 +211,7 @@
     "ah_productos": {
       "type": "ah-productos",
       "settings": {
-        "eyebrow": "Best sellers",
+        "eyebrow": "Más vendidos",
         "titulo": "Lo que más aman",
         "cantidad": 8,
         "columnas": 4,

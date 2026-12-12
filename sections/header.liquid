@@ -543,7 +543,17 @@
       {%- endif -%}
     {%- endif -%}
 
+    {%- comment -%} Ailée: fuera de las fichas, acceso a la tienda y a WhatsApp. En las fichas solo el logo (no distrae del pedido). {%- endcomment -%}
+    {%- if template.name != 'product' -%}
+      <a href="{{ routes.all_products_collection_url }}" class="ailee-header__tienda link focus-inset">Tienda</a>
+    {%- endif -%}
+
     <div class="header__icons">
+      {%- if template.name != 'product' and section.settings.ailee_whatsapp != blank -%}
+        <a href="https://wa.me/{{ section.settings.ailee_whatsapp | remove: '+' | remove: ' ' }}" class="header__icon ailee-header__wa link focus-inset" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+          {%- render 'ah-icono', icono: 'whatsapp' -%}
+        </a>
+      {%- endif -%}
       <details-modal class="header__search">
         <details>
           <summary class="header__icon header__icon--search header__icon--summary link focus-inset modal__toggle" aria-haspopup="dialog" aria-label="{{ 'general.search.search' | t }}">
@@ -969,6 +979,13 @@
     },
 
  {
+      "type": "text",
+      "id": "ailee_whatsapp",
+      "label": "WhatsApp del encabezado (con indicativo, solo números)",
+      "info": "Se muestra fuera de las fichas de producto.",
+      "default": "573128860515"
+    },
+    {
       "type": "header",
       "content": "Mobile header icons"
     },
