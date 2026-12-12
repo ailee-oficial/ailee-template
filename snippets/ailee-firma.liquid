@@ -1,10 +1,9 @@
 {%- comment -%}
-  Firma de marca al final de cada ficha, antes del pie: el logo y las promesas que ya hace la tienda.
+  Firma de marca al final de cada ficha, antes del pie (que ya lleva el logo): la frase y las promesas que ya hace la tienda.
   No vende ni repite la oferta (eso es de la landing); solo deja la marca.
 {%- endcomment -%}
 <section class="ailee-firma" aria-label="Sobre Ailée">
   <div class="ailee-firma__in">
-    <img class="ailee-firma__logo" src="{{ 'logo-sin-fondo.png' | file_url }}" alt="Ailée" width="160" height="64" loading="lazy">
     <p class="ailee-firma__frase">Más que moda, una forma de ser</p>
     <ul class="ailee-firma__promesas">
       <li>{%- render 'ah-icono', icono: 'contraentrega' -%}<span>Pagas al recibir</span></li>
@@ -16,8 +15,7 @@
 <style>
   .ailee-firma { background: #FAF7F4; border-top: 1px solid rgba(196, 168, 130, 0.35); padding: 40px 20px 44px; text-align: center; }
   .ailee-firma__in { max-width: 640px; margin: 0 auto; }
-  .ailee-firma__logo { width: 150px; height: auto; display: block; margin: 0 auto 8px; }
-  .ailee-firma__frase { font-family: 'Cormorant Garamond', 'Times New Roman', serif; font-style: italic; font-size: 2rem; color: #8a6d47; margin: 0 0 22px; }
+  .ailee-firma__frase { font-family: 'Cormorant Garamond', 'Times New Roman', serif; font-style: normal; font-weight: 500; font-size: 2.4rem; color: #8a6d47; margin: 0 0 22px; }
   .ailee-firma__promesas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
   .ailee-firma__promesas li { display: flex; flex-direction: column; align-items: center; gap: 6px; font-family: 'DM Sans', Arial, sans-serif; font-size: 1.25rem; line-height: 1.3; color: #1c1c1c; }
   .ailee-firma__promesas svg { width: 28px; height: 28px; color: #8a6d47; }
