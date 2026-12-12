@@ -117,7 +117,7 @@
           "type": "bm-b-titulo__k1c12cd5e",
           "settings": {
             "estilo": "producto",
-            "antetitulo": "Early Black Friday",
+            "antetitulo": "Navidad",
             "texto": "Tu noche especial ya tiene kit",
             "nivel": "h1",
             "tamano": 26,
@@ -513,7 +513,7 @@
         "b02_renglon": {
           "type": "bm-b-renglon",
           "settings": {
-            "concepto": "Precio Early Black Friday",
+            "concepto": "Precio de Navidad",
             "origen": "precio",
             "valor": "",
             "precio_texto": "169900",
@@ -922,7 +922,7 @@
           "type": "bm-b-titulo__k1c12cd5e",
           "settings": {
             "estilo": "seccion",
-            "antetitulo": "Early Black Friday",
+            "antetitulo": "Navidad",
             "texto": "Tu noche especial",
             "nivel": "h2",
             "tamano": 26,
