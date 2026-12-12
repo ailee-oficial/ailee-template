@@ -14,22 +14,31 @@
     "footer": {
       "type": "footer",
       "blocks": {
+        "ailee_logo_pie": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/logo-sin-fondo.png",
+            "image_width": 140,
+            "alignment": ""
+          }
+        },
         "ce4df638-505d-4898-a818-5fe4fcaa4e11": {
           "type": "text",
           "settings": {
-            "heading": "Nuestra Promesa",
-            "subtext": "<p>Contáctanos Facilmente a cualquiera de nuestras lineas de atencion.<br/>Servicio al cliente 24/7</p>"
+            "heading": "Estamos para ayudarte",
+            "subtext": "<p>¿Dudas con tu talla, tu color o tu pedido? Escríbenos por WhatsApp y te ayudamos a elegir.</p>"
           }
         },
         "f9dc0b7d-bfd8-48e8-b286-8fda5de2783a": {
           "type": "link_list",
           "settings": {
-            "heading": "DESCUBRE NUESTRAS POLÍTICAS",
+            "heading": "Nuestras políticas",
             "menu": "footer"
           }
         }
       },
       "block_order": [
+        "ailee_logo_pie",
         "ce4df638-505d-4898-a818-5fe4fcaa4e11",
         "f9dc0b7d-bfd8-48e8-b286-8fda5de2783a"
       ],

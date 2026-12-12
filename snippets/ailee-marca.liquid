@@ -1,0 +1,20 @@
+{%- comment -%}
+  Ailée es marca: el logo va en TODAS las páginas, también en las landings del sistema.
+  Las landings («Landing · Ajustes y botón», ocultar_encabezado) esconden el encabezado y el logo del pie;
+  esta regla va al final del body y con más especificidad, así que gana en las landings de hoy y en las nuevas.
+  Las barras de anuncio siguen ocultas en las landings: allí abre la cinta de frases.
+{%- endcomment -%}
+<style>
+  html body #shopify-section-header { display: block !important; }
+  html body #shopify-section-header .header { padding-top: 10px; padding-bottom: 10px; }
+  html body #shopify-section-header .header-wrapper { border-bottom: 1px solid rgba(196, 168, 130, 0.35); }
+  html body .shopify-section-group-footer-group .footer-block-image img { margin: 0 auto 4px 0; }
+  {%- if template.name == 'product' %}
+  /* En las fichas el encabezado es solo la firma de la marca: compacto, sin quitarle espacio a la oferta. */
+  html body #shopify-section-header .header { padding-top: 6px; padding-bottom: 6px; }
+  html body .shopify-section-group-footer-group :is(.footer-block-image, .footer-block__brand-info .footer-block__image-wrapper) { display: block !important; }
+  @media screen and (max-width: 749px) {
+    html body #shopify-section-header .header__heading-logo { max-width: 108px !important; }
+  }
+  {%- endif %}
+</style>

@@ -172,8 +172,8 @@
         "type": "new-announcement-bar",
         "settings": {
           "enable_custombar": true,
-          "custom_top_bar1": "Compra Segura",
-          "custom_top_bar2": "Todo Colombia",
+          "custom_top_bar1": "Pagas al recibir",
+          "custom_top_bar2": "Envío gratis a toda Colombia",
           "custombarcolor": "#c4a882"
         }
       },
