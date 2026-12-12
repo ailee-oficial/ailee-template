@@ -11,6 +11,8 @@
   html body .shopify-section-group-footer-group .footer-block-image img { margin: 0 auto 4px 0; }
   /* Pie: logo claro sobre el fondo del pie (camel u oscuro en las landings) y sin «Tecnología de Shopify». */
   html body .shopify-section-group-footer-group .footer-block-image img { filter: brightness(0) invert(1); opacity: 0.92; }
+  html body .shopify-section-group-footer-group .footer-block__image-wrapper { background: none !important; box-shadow: none !important; border: 0 !important; padding: 0 !important; overflow: visible; }
+  html body .shopify-section-group-footer-group .footer-block__image-wrapper::after, html body .shopify-section-group-footer-group .footer-block__image-wrapper::before { display: none !important; }
   html body .shopify-section-group-footer-group .copyright__content a[href*="shopify.com"] { display: none !important; }
   /* Tarjetas de la colección: como las del home, título en minúscula y precio en una línea. */
   html body .card__information .card__heading { text-transform: none !important; letter-spacing: 0 !important; font-weight: 500 !important; font-size: 1.45rem !important; line-height: 1.35; }
