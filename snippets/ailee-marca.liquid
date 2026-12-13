@@ -6,7 +6,9 @@
 {%- endcomment -%}
 <style>
   html body #shopify-section-header { display: block !important; }
-  html body #shopify-section-header .header { padding-top: 10px; padding-bottom: 10px; }
+  /* Poco aire alrededor del logo: el encabezado es casi solo el logo (~6 px arriba y abajo). */
+  html body #shopify-section-header .header { padding-top: 4px !important; padding-bottom: 4px !important; }
+  html body #shopify-section-header .header__heading-link { padding-top: 2px !important; padding-bottom: 2px !important; }
   html body #shopify-section-header .header-wrapper { border-bottom: 1px solid rgba(196, 168, 130, 0.35); }
   html body .shopify-section-group-footer-group .footer-block-image img { margin: 0 auto 4px 0; }
   /* Pie: logo claro sobre el fondo del pie (camel u oscuro en las landings) y sin «Tecnología de Shopify». */
@@ -33,7 +35,6 @@
   }
   {%- if template.name == 'product' %}
   /* En las fichas el encabezado es solo la firma de la marca: compacto, sin quitarle espacio a la oferta. */
-  html body #shopify-section-header .header { padding-top: 6px; padding-bottom: 6px; }
   html body .shopify-section-group-footer-group :is(.footer-block-image, .footer-block__brand-info .footer-block__image-wrapper) { display: block !important; }
   @media screen and (max-width: 749px) {
     html body #shopify-section-header .header__heading-logo.ailee-logo { width: 160px; max-width: 160px !important; }
