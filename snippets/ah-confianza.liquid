@@ -9,7 +9,7 @@
     mensaje  texto que se escribe solo en WhatsApp
 {%- endcomment -%}
 {%- assign ahc_items = items | split: ';' -%}
-{%- assign ahc_numero = whatsapp | strip | remove: ' ' | remove: '+' -%}
+{%- assign ahc_numero = settings.whatsapp_tienda | default: whatsapp | strip | remove: ' ' | remove: '+' | remove: '-' | remove: '(' | remove: ')' -%}
 <div class="ahc">
   {%- for it in ahc_items -%}
     {%- assign p = it | split: '|' -%}

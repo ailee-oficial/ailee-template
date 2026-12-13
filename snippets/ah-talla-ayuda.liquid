@@ -21,7 +21,7 @@
     {%- endif -%}
   {%- endfor -%}
 {%- endif -%}
-{%- assign aht_numero = numero | strip | remove: ' ' | remove: '+' -%}
+{%- assign aht_numero = settings.whatsapp_tienda | default: numero | strip | remove: ' ' | remove: '+' | remove: '-' | remove: '(' | remove: ')' -%}
 {%- assign aht_mensaje = mensaje | default: 'Hola Ailee, me gustaría ayuda con mi talla de' | append: ' ' | append: product.title -%}
 
 <div class="ah ah-ayuda{% if compacto %} ah-ayuda--compacto{% endif %}" id="ah-talla-{{ id }}">

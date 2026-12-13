@@ -543,14 +543,14 @@
     {%- endif -%}
 
     <div class="header__icons">
-      {%- if template.name != 'product' and section.settings.ailee_whatsapp != blank -%}
+      {%- if template.name != 'product' and settings.whatsapp_tienda != blank -%}
         {%- comment -%} Mensaje según la pantalla: colección, página de ayuda o el resto. {%- endcomment -%}
         {%- case template.name -%}
           {%- when 'collection', 'list-collections', 'search' -%}{%- assign ailee_wa_txt = 'Hola Ailee, me gustaría ayuda para elegir entre sus productos.' -%}
           {%- when 'page' -%}{%- assign ailee_wa_txt = 'Hola Ailee, me gustaría hacer una consulta.' -%}
           {%- else -%}{%- assign ailee_wa_txt = 'Hola Ailee, me gustaría conocer los productos que tienen disponibles.' -%}
         {%- endcase -%}
-        <a href="https://wa.me/{{ section.settings.ailee_whatsapp | remove: '+' | remove: ' ' }}?text={{ ailee_wa_txt | url_encode }}" class="header__icon ailee-header__wa link focus-inset" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+        <a href="https://wa.me/{{ settings.whatsapp_tienda | remove: ' ' | remove: '+' | remove: '-' | remove: '(' | remove: ')' }}?text={{ ailee_wa_txt | url_encode }}" class="header__icon ailee-header__wa link focus-inset" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
           {%- render 'ah-icono', icono: 'whatsapp' -%}
         </a>
       {%- endif -%}
@@ -908,17 +908,12 @@
       "label": "Enable sticky header",
       "info": "Header shows on the screen as customers scroll up."
     },
-
-
-
- {
-        "type": "checkbox",
-        "id": "disable_search",
-         "default": true,
-        "label": "Disable Search"
-      },
-
-
+    {
+      "type": "checkbox",
+      "id": "disable_search",
+      "default": true,
+      "label": "Disable Search"
+    },
     {
       "type": "header",
       "content": "t:sections.header.settings.mobile_layout.content"
@@ -977,48 +972,31 @@
       "label": "t:sections.all.padding.padding_bottom",
       "default": 20
     },
-
- {
-      "type": "text",
-      "id": "ailee_whatsapp",
-      "label": "WhatsApp del encabezado (con indicativo, solo números)",
-      "info": "Se muestra fuera de las fichas de producto.",
-      "default": "573004328276"
-    },
     {
       "type": "header",
       "content": "Mobile header icons"
     },
-
- {
-        "type": "checkbox",
-        "id": "enable_mobilenavicons",
-         "default": true,
-        "label": "Enable mobile nav icons"
-      },
-
-   {
-            "type": "text",
-            "id": "menutext1",
-            "label": "Icon Title"
-        },
-
-   {
-            "type": "text",
-            "id": "menutext2",
-            "label": "Icon Title 2"
-        },
-
-
-   {
-            "type": "text",
-            "id": "menutext3",
-            "label": "Icon Title 3"
-        }
-
-
-
-
+    {
+      "type": "checkbox",
+      "id": "enable_mobilenavicons",
+      "default": true,
+      "label": "Enable mobile nav icons"
+    },
+    {
+      "type": "text",
+      "id": "menutext1",
+      "label": "Icon Title"
+    },
+    {
+      "type": "text",
+      "id": "menutext2",
+      "label": "Icon Title 2"
+    },
+    {
+      "type": "text",
+      "id": "menutext3",
+      "label": "Icon Title 3"
+    }
   ]
 }
 {% endschema %}

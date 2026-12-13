@@ -83,7 +83,7 @@
                     {% render block %}
                   {%- when 'text' -%}
                     <div class="footer-block__details-content rte">
-                      {{ block.settings.subtext }}
+                      {%- assign wa_dig = settings.whatsapp_tienda | remove: ' ' | remove: '+' | remove: '-' | remove: '(' | remove: ')' -%}{{ block.settings.subtext | replace: '[whatsapp-numero]', wa_dig | replace: '[whatsapp]', settings.whatsapp_tienda }}
                     </div>
                   {%- when 'link_list' -%}
                     {%- if block.settings.menu != blank -%}

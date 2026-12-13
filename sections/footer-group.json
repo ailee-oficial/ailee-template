@@ -26,7 +26,7 @@
           "type": "text",
           "settings": {
             "heading": "Estamos para ayudarte",
-            "subtext": "<p>¿Dudas con tu talla, tu color o tu pedido? <a href=\"https://wa.me/573004328276?text=Hola%20Ailee%2C%20me%20gustar%C3%ADa%20que%20me%20ayudaran%20con%20una%20duda%20sobre%20mi%20talla%2C%20color%20o%20pedido.\" target=\"_blank\">Escríbenos por WhatsApp</a> y te ayudamos a elegir.</p>"
+            "subtext": "<p>¿Dudas con tu talla, tu color o tu pedido? <a href=\"https://wa.me/[whatsapp-numero]?text=Hola%20Ailee%2C%20me%20gustar%C3%ADa%20que%20me%20ayudaran%20con%20una%20duda%20sobre%20mi%20talla%2C%20color%20o%20pedido.\" target=\"_blank\">Escríbenos por WhatsApp</a> y te ayudamos a elegir.</p>"
           }
         },
         "f9dc0b7d-bfd8-48e8-b286-8fda5de2783a": {

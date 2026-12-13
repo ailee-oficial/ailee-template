@@ -6,7 +6,7 @@
   Sin número configurado la sección no se muestra a las clientas (un botón que no lleva a nadie
   es peor que no tener botón); en el editor aparece un aviso para completarlo.
 {%- endcomment -%}
-{%- assign ah_numero = section.settings.numero | strip | remove: ' ' | remove: '+' | remove: '-' -%}
+{%- assign ah_numero = settings.whatsapp_tienda | default: section.settings.numero | strip | remove: ' ' | remove: '+' | remove: '-' -%}
 
 {%- if ah_numero != blank or request.design_mode -%}
 <section class="ah">

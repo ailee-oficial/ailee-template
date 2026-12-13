@@ -143,7 +143,8 @@
 {%- comment -%} WhatsApp de la tienda: un solo número para toda la landing (tienda.json → contacto.whatsapp, lo pone
   core/lib/landing_cambios.py). Los bloques «Guía de tallas» y «Franja de confianza» dejan sus enlaces ocultos con
   data-bm-wa (el mensaje); bm-landing.js les pone este número y los muestra. Sin número, quedan ocultos. {%- endcomment -%}
-{%- assign bm_wa = s.whatsapp | strip | remove: ' ' | remove: '+' | remove: '-' -%}
+{%- comment -%} WhatsApp: manda el ajuste del tema «WhatsApp de la tienda»; el de la plantilla es respaldo. {%- endcomment -%}
+{%- assign bm_wa = settings.whatsapp_tienda | default: s.whatsapp | strip | remove: ' ' | remove: '+' | remove: '-' | remove: '(' | remove: ')' -%}
 <div hidden data-bm-ajustes data-bm-kit="v2" data-whatsapp="{{ bm_wa }}" data-movimiento-pagina="{{ s.movimiento_pagina }}" data-ficha-modo="{{ s.ficha_modo }}" data-rsi-aplicar="{{ s.rsi_aplicar }}" data-rsi-fondo="{{ s.cta_fondo }}" data-rsi-texto="{{ s.cta_texto }}" data-cta-fondo="{{ s.cta_fondo }}" data-cta-texto="{{ s.cta_texto }}" data-ocultar-encabezado="{{ s.ocultar_encabezado }}" data-pie-fondo="{{ s.pie_fondo }}"></div>
 
 {% schema %}
