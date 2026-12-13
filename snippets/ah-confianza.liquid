@@ -21,7 +21,7 @@
     {%- endif -%}
   {%- endfor -%}
   {%- if ahc_numero != blank -%}
-    <a class="ahc__fila ahc__wa" href="https://wa.me/{{ ahc_numero }}?text={{ mensaje | default: 'Hola Ailée, tengo una pregunta sobre este producto.' | append: ' ' | append: product.title | url_encode }}" target="_blank" rel="noopener">
+    <a class="ahc__fila ahc__wa" href="https://wa.me/{{ ahc_numero }}?text={{ mensaje | default: 'Hola Ailee, me gustaría saber más sobre' | append: ' ' | append: product.title | url_encode }}" target="_blank" rel="noopener">
       {%- render 'ah-icono', icono: 'whatsapp' -%}
       <div><p class="ahc__titulo">¿Tienes dudas?</p><p class="ahc__texto">Te asesoramos por WhatsApp</p></div>
       <span class="ahc__flecha">{%- render 'ah-icono', icono: 'flecha-der' -%}</span>

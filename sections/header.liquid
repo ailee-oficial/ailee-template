@@ -544,7 +544,13 @@
 
     <div class="header__icons">
       {%- if template.name != 'product' and section.settings.ailee_whatsapp != blank -%}
-        <a href="https://wa.me/{{ section.settings.ailee_whatsapp | remove: '+' | remove: ' ' }}" class="header__icon ailee-header__wa link focus-inset" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+        {%- comment -%} Mensaje según la pantalla: colección, página de ayuda o el resto. {%- endcomment -%}
+        {%- case template.name -%}
+          {%- when 'collection', 'list-collections', 'search' -%}{%- assign ailee_wa_txt = 'Hola Ailee, me gustaría ayuda para elegir entre sus productos.' -%}
+          {%- when 'page' -%}{%- assign ailee_wa_txt = 'Hola Ailee, me gustaría hacer una consulta.' -%}
+          {%- else -%}{%- assign ailee_wa_txt = 'Hola Ailee, me gustaría conocer los productos que tienen disponibles.' -%}
+        {%- endcase -%}
+        <a href="https://wa.me/{{ section.settings.ailee_whatsapp | remove: '+' | remove: ' ' }}?text={{ ailee_wa_txt | url_encode }}" class="header__icon ailee-header__wa link focus-inset" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
           {%- render 'ah-icono', icono: 'whatsapp' -%}
         </a>
       {%- endif -%}
