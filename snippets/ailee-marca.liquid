@@ -26,12 +26,17 @@
   html body #shopify-section-header .ailee-header__tienda { grid-area: left-icons; justify-self: start; align-self: center; font-family: 'DM Sans', Arial, sans-serif; font-size: 1.25rem; letter-spacing: 0.14em; text-transform: uppercase; color: #1c1c1c; text-decoration: none; padding: 0.8rem 0; }
   @media screen and (min-width: 990px) { html body #shopify-section-header .ailee-header__tienda { grid-area: navigation; } }
   html body #shopify-section-header .ailee-header__wa svg { width: 2.4rem; height: 2.4rem; color: #1c1c1c; }
+  /* Logo legible: se ve «Boutique». Escritorio 220 px, celular 180 px (en las fichas, 160 px). */
+  html body #shopify-section-header .header__heading-logo.ailee-logo { width: 220px; max-width: 220px !important; height: auto; }
+  @media screen and (max-width: 749px) {
+    html body #shopify-section-header .header__heading-logo.ailee-logo { width: 180px; max-width: 180px !important; }
+  }
   {%- if template.name == 'product' %}
   /* En las fichas el encabezado es solo la firma de la marca: compacto, sin quitarle espacio a la oferta. */
   html body #shopify-section-header .header { padding-top: 6px; padding-bottom: 6px; }
   html body .shopify-section-group-footer-group :is(.footer-block-image, .footer-block__brand-info .footer-block__image-wrapper) { display: block !important; }
   @media screen and (max-width: 749px) {
-    html body #shopify-section-header .header__heading-logo { max-width: 108px !important; }
+    html body #shopify-section-header .header__heading-logo.ailee-logo { width: 160px; max-width: 160px !important; }
   }
   {%- endif %}
 </style>

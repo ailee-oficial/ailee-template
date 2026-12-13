@@ -315,7 +315,31 @@
       y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "y9mzxpi776");
   </script>
-</head>
+    {%- if template.name == 'product' -%}
+      {%- comment -%}
+        Ailée: en las fichas la cinta de frases de la landing va ARRIBA del logo, como la barra de anuncios del home.
+        Se mueve mientras el navegador lee la página (antes de pintarla), así no salta.
+      {%- endcomment -%}
+      <script>
+        (function () {
+          var listo = false;
+          function subir() {
+            if (listo) return true;
+            var cinta = document.querySelector('main .bm-cinta');
+            var cab = document.getElementById('shopify-section-header');
+            if (!cinta || !cab) return false;
+            var sec = cinta.closest('.shopify-section');
+            if (sec && cab.parentNode) { cab.parentNode.insertBefore(sec, cab); sec.classList.add('ailee-cinta-arriba'); }
+            listo = true;
+            return true;
+          }
+          var obs = new MutationObserver(function () { if (subir()) obs.disconnect(); });
+          obs.observe(document.documentElement, { childList: true, subtree: true });
+          document.addEventListener('DOMContentLoaded', function () { subir(); obs.disconnect(); });
+        })();
+      </script>
+    {%- endif -%}
+  </head>
 
   <body class="gradient">
     <a class="skip-to-content-link button visually-hidden" href="#MainContent">
