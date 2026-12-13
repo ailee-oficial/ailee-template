@@ -105,7 +105,7 @@
         "b08_liquid": {
           "type": "liquid",
           "settings": {
-            "codigo": "{{ 'ah-home.css' | asset_url | stylesheet_tag }}{% render 'ah-talla-ayuda', id: section.id, numero: '573128860515', compacto: true %}"
+            "codigo": "{{ 'ah-home.css' | asset_url | stylesheet_tag }}{% render 'ah-talla-ayuda', id: section.id, numero: '573004328276', compacto: true %}"
           }
         },
         "b09_boton": {
