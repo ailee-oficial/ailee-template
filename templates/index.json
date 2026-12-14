@@ -22,12 +22,14 @@
           "settings": {
             "respaldo": "ah-hero-1.webp",
             "foco": 70,
-            "foco_movil": 70,
+            "foco_movil": 90,
             "titulo": "Tu estilo.\nTu esencia.\nTu manera de brillar.",
             "subtitulo": "Estilo que te acompaña en cada momento",
-            "boton": "Descubre la tienda",
+            "boton": "Ver el catálogo",
             "firma": "",
-            "tono": "oscuro"
+            "tono": "oscuro",
+            "imagen": "shopify://shop_images/ailee-hero-samba.jpg",
+            "enlace": "/#catalogo"
           }
         },
         "slide_2": {
@@ -35,12 +37,14 @@
           "settings": {
             "respaldo": "ah-hero-2.webp",
             "foco": 70,
-            "foco_movil": 75,
+            "foco_movil": 90,
             "titulo": "Comodidad\nque se nota.",
             "subtitulo": "Suecos y tenis para cada día",
-            "boton": "Ver calzado",
+            "boton": "Ver el catálogo",
             "firma": "",
-            "tono": "oscuro"
+            "tono": "oscuro",
+            "imagen": "shopify://shop_images/ailee-hero-skechers.jpg",
+            "enlace": "/#catalogo"
           }
         },
         "slide_3": {
@@ -48,12 +52,14 @@
           "settings": {
             "respaldo": "ah-hero-3.webp",
             "foco": 70,
-            "foco_movil": 70,
+            "foco_movil": 90,
             "titulo": "Elegancia\nsin esfuerzo.",
             "subtitulo": "Envío gratis a toda Colombia · paga al recibir",
-            "boton": "Comprar ahora",
+            "boton": "Ver el catálogo",
             "firma": "",
-            "tono": "oscuro"
+            "tono": "oscuro",
+            "imagen": "shopify://shop_images/ailee-hero-mocasin.jpg",
+            "enlace": "/#catalogo"
           }
         }
       },
@@ -61,46 +67,6 @@
         "slide_1",
         "slide_2",
         "slide_3"
-      ]
-    },
-    "ah_categorias": {
-      "type": "ah-categorias",
-      "settings": {
-        "titulo": "",
-        "pt": 44,
-        "pb": 40
-      },
-      "blocks": {
-        "categoria_1": {
-          "type": "categoria",
-          "settings": {
-            "respaldo": "ah-cat-suecos.webp",
-            "nombre": "Samba",
-            "enlace": "/products/samba-sueco-y58",
-            "imagen": "shopify://shop_images/samba-sueco-y58_color_negro.webp"
-          }
-        },
-        "categoria_2": {
-          "type": "categoria",
-          "settings": {
-            "respaldo": "ah-cat-suecos.webp",
-            "nombre": "Suecos",
-            "enlace": "/products/sueco-045"
-          }
-        },
-        "categoria_3": {
-          "type": "categoria",
-          "settings": {
-            "respaldo": "ah-cat-tenis.webp",
-            "nombre": "Tenis",
-            "enlace": "/products/tenis-easy-walk"
-          }
-        }
-      },
-      "block_order": [
-        "categoria_1",
-        "categoria_2",
-        "categoria_3"
       ]
     },
     "ah_beneficios": {
@@ -159,147 +125,18 @@
         "beneficio_5"
       ]
     },
-    "ah_coleccion": {
-      "type": "ah-coleccion",
-      "settings": {
-        "eyebrow": "Calzado",
-        "titulo": "Pasos con estilo",
-        "texto": "Suecos y tenis pensados para acompañarte todo el día: cómodos, femeninos y fáciles de combinar.",
-        "boton": "Ver calzado",
-        "pt": 72,
-        "pb": 40
-      },
-      "blocks": {
-        "foto_1": {
-          "type": "foto",
-          "settings": {
-            "respaldo": "ah-calzado-2.webp",
-            "alt": "Suecos Samba negros en la calle",
-            "imagen": "shopify://shop_images/samba-y58_negro_calle.webp",
-            "enlace": "/products/samba-sueco-y58"
-          }
-        },
-        "foto_2": {
-          "type": "foto",
-          "settings": {
-            "respaldo": "ah-calzado-2.webp",
-            "alt": "Suecos negros con moño"
-          }
-        },
-        "foto_3": {
-          "type": "foto",
-          "settings": {
-            "respaldo": "ah-calzado-3.webp",
-            "alt": "Tenis rosados sin cordones"
-          }
-        },
-        "foto_4": {
-          "type": "foto",
-          "settings": {
-            "respaldo": "ah-calzado-4.webp",
-            "alt": "Mocasines color crema"
-          }
-        }
-      },
-      "block_order": [
-        "foto_1",
-        "foto_2",
-        "foto_3",
-        "foto_4"
-      ]
-    },
     "ah_productos": {
       "type": "ah-productos",
       "settings": {
-        "eyebrow": "Más vendidos",
-        "titulo": "Lo que más aman",
+        "eyebrow": "Catálogo",
+        "titulo": "Nuestros productos",
         "cantidad": 8,
         "columnas": 4,
         "segunda_foto": true,
-        "ver_todos": "Ver todos",
+        "ver_todos": "",
         "pt": 40,
         "pb": 72
       }
-    },
-    "ah_banners": {
-      "type": "ah-banners",
-      "settings": {
-        "alto": 460
-      },
-      "blocks": {
-        "banner_1": {
-          "type": "banner",
-          "settings": {
-            "respaldo": "ah-banner-looks.webp",
-            "tono": "oscuro",
-            "titulo": "Comodidad para\ntu día a día",
-            "texto": "Tenis y suecos que te acompañan de la mañana a la noche.",
-            "boton": "Ver tenis",
-            "enlace": "/products/tenis-easy-walk"
-          }
-        },
-        "banner_2": {
-          "type": "banner",
-          "settings": {
-            "respaldo": "ah-banner-detalles.webp",
-            "tono": "oscuro",
-            "titulo": "Los detalles\ntambién cuentan",
-            "texto": "Moños, plataformas y texturas suaves que hacen la diferencia.",
-            "boton": "Ver suecos",
-            "enlace": "/products/sueco-045",
-            "imagen": "shopify://shop_images/sueco-045_cierre.webp"
-          }
-        }
-      },
-      "block_order": [
-        "banner_1",
-        "banner_2"
-      ]
-    },
-    "ah_momentos": {
-      "type": "ah-momentos",
-      "settings": {
-        "eyebrow": "Inspírate",
-        "titulo": "Un estilo, mil momentos",
-        "pt": 72,
-        "pb": 48
-      },
-      "blocks": {
-        "momento_1": {
-          "type": "momento",
-          "settings": {
-            "respaldo": "ah-momento-diario.webp",
-            "nombre": "Día a día"
-          }
-        },
-        "momento_2": {
-          "type": "momento",
-          "settings": {
-            "respaldo": "ah-momento-oficina.webp",
-            "nombre": "Oficina / Universidad"
-          }
-        },
-        "momento_3": {
-          "type": "momento",
-          "settings": {
-            "respaldo": "ah-momento-noche.webp",
-            "nombre": "Una cena especial"
-          }
-        },
-        "momento_4": {
-          "type": "momento",
-          "settings": {
-            "respaldo": "ah-momento-finde.webp",
-            "nombre": "Fin de semana"
-          }
-        }
-      },
-      "block_order": [
-        "momento_1",
-        "momento_2",
-        "momento_3",
-        "momento_4"
-      ]
     },
     "ah_whatsapp": {
       "type": "ah-whatsapp",
@@ -334,12 +171,8 @@
   },
   "order": [
     "ah_hero",
-    "ah_categorias",
     "ah_beneficios",
-    "ah_coleccion",
     "ah_productos",
-    "ah_banners",
-    "ah_momentos",
     "ah_whatsapp",
     "ah_newsletter"
   ]

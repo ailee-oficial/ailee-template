@@ -19,7 +19,7 @@
   #shopify-section-{{ section.id }} .ah-espacio { --ah-pt: {{ section.settings.pt }}px; --ah-pb: {{ section.settings.pb }}px; }
   #shopify-section-{{ section.id }} .ah-productos__grilla { --ah-cols: {{ ah_cols }}; }
 {%- endstyle -%}
-<section class="ah">
+<section class="ah"{% if template.name == 'index' %} id="catalogo"{% endif %}>
   <div class="ah-contenedor ah-espacio">
     <div class="ah-cabecera">
       <div>
