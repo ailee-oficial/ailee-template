@@ -96,13 +96,31 @@
                 "alt": "Carpeta: whatsapp/medios/5-contenido-adicional/04-color-negro.jpg",
                 "color": "NEGRO"
               }
+            },
+            "bmc_miel_cuerpo": {
+              "type": "bm-b-foto",
+              "settings": {
+                "imagen": "shopify://shop_images/bm-sueco-045-v4-ugc-miel-cuerpo.jpg",
+                "alt": "Mocasín Glam miel puesto",
+                "color": "MIEL"
+              }
+            },
+            "bmc_negro_cuerpo": {
+              "type": "bm-b-foto",
+              "settings": {
+                "imagen": "shopify://shop_images/bm-sueco-045-v4-ugc-negro-cuerpo.jpg",
+                "alt": "Mocasín Glam negro puesto",
+                "color": "NEGRO"
+              }
             }
           },
           "block_order": [
             "bmc_cdc5e891",
             "bmc_68347505",
             "bmc_bd7e08b3",
-            "bmc_e5026607"
+            "bmc_miel_cuerpo",
+            "bmc_e5026607",
+            "bmc_negro_cuerpo"
           ]
         },
         "titulo": {
@@ -126,7 +144,7 @@
               "type": "bm-b-texto__k96b0ad3c",
               "settings": {
                 "estilo": "paso",
-                "icono": "shopify://shop_images/bm-sueco-045-v4-2-2h.jpg",
+                "icono": "shopify://shop_images/bm-sueco-045-v4-ugc-miel-cuerpo.jpg",
                 "simbolo": "1",
                 "titulo": "Plataforma de goma",
                 "texto": "<p>Plataforma gruesa que le sube el nivel al outfit sin ponerte tacón.</p>"
@@ -136,7 +154,7 @@
               "type": "bm-b-texto__k96b0ad3c",
               "settings": {
                 "estilo": "paso",
-                "icono": "shopify://shop_images/bm-sueco-045-v4-3-20h.jpg",
+                "icono": "shopify://shop_images/bm-sueco-045-v4-ugc-negro-cuerpo.jpg",
                 "simbolo": "2",
                 "titulo": "Cordón con cuentas doradas",
                 "texto": "<p>Cordón plano decorativo, sobre una costura tipo bota náutica en la puntera.</p>"
@@ -307,7 +325,7 @@
         "b03_escena": {
           "type": "bm-b-escena",
           "settings": {
-            "imagen": "shopify://shop_images/bm-sueco-045-v4-03-color-miel.jpg",
+            "imagen": "shopify://shop_images/bm-sueco-045-v4-ugc-miel-leggings.jpg",
             "etiqueta": "La plataforma de goma"
           }
         },
@@ -382,7 +400,7 @@
         "b02_lista"
       ],
       "settings": {
-        "imagen": "shopify://shop_images/bm-sueco-045-v4-04-color-negro.jpg",
+        "imagen": "shopify://shop_images/bm-sueco-045-v4-ugc-negro-vestido.jpg",
         "texto_alt": "Mocasín-mula con plataforma y cordón de cuentas doradas junto a un jean ancho",
         "titulo_oculto": "",
         "nivel_oculto": "h2",
