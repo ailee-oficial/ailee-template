@@ -299,7 +299,8 @@ bm-galeria__k882d120b:not([hidden]){display:block}
         clearTimeout(this.suelta);
         this.tocando = false;
         this.bloqueo = true;
-        this.ir(this.i + paso);
+        const n = this.i + paso;
+        this.ir(n, n >= 0 && n < this.fotos.length); // al dar la vuelta salta, sin recorrer todas las fotos
       }, { passive: true });
       this.escuchar(this.pista, 'pointercancel', () => { this.toque = null; }, { passive: true });
       if ('IntersectionObserver' in window) {
