@@ -280,9 +280,9 @@
           "type": "bm-b-tallas__k5568e17b",
           "settings": {
             "titulo": "¿Qué talla pido?",
-            "texto": "Consulta la guía de tallas o escríbenos y te ayudamos a encontrar tu talla.",
+            "texto": "Consulta la guía de tallas y encuentra la tuya en un momento.",
             "boton_guia": "Ver guía de tallas",
-            "whatsapp": true,
+            "whatsapp": false,
             "boton_wa": "Te ayudamos por WhatsApp",
             "mensaje": "Hola Ailee, me gustaría ayuda con mi talla de"
           }
