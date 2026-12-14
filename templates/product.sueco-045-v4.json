@@ -81,14 +81,6 @@
                 "color": "TALCO"
               }
             },
-            "bmc_72a6e0df": {
-              "type": "bm-b-foto",
-              "settings": {
-                "imagen": "shopify://shop_images/bm-sueco-045-v4-02-color-animal-print.jpg",
-                "alt": "Carpeta: whatsapp/medios/5-contenido-adicional/02-color-animal-print.jpg",
-                "color": "ANIMAL PRINT"
-              }
-            },
             "bmc_bd7e08b3": {
               "type": "bm-b-foto",
               "settings": {
@@ -109,7 +101,6 @@
           "block_order": [
             "bmc_cdc5e891",
             "bmc_68347505",
-            "bmc_72a6e0df",
             "bmc_bd7e08b3",
             "bmc_e5026607"
           ]
@@ -309,7 +300,7 @@
         "b02_escena": {
           "type": "bm-b-escena",
           "settings": {
-            "imagen": "shopify://shop_images/bm-sueco-045-v4-02-color-animal-print.jpg",
+            "imagen": "shopify://shop_images/bm-sueco-045-v4-03-miel.jpg",
             "etiqueta": "Con tu jean de siempre"
           }
         },
@@ -331,7 +322,7 @@
           "type": "bm-b-escena",
           "settings": {
             "imagen": "shopify://shop_images/bm-sueco-045-v4-05-puesto-talco.jpg",
-            "etiqueta": "Los cuatro colores"
+            "etiqueta": "Los tres colores"
           }
         }
       },
@@ -391,7 +382,7 @@
         "b02_lista"
       ],
       "settings": {
-        "imagen": "shopify://shop_images/bm-sueco-045-v4-02-animal-print.jpg",
+        "imagen": "shopify://shop_images/bm-sueco-045-v4-04-color-negro.jpg",
         "texto_alt": "Mocasín-mula con plataforma y cordón de cuentas doradas junto a un jean ancho",
         "titulo_oculto": "",
         "nivel_oculto": "h2",
@@ -566,7 +557,7 @@
       "settings": {
         "antetitulo": "El clog de esta temporada",
         "titulo": "Las que ya lo llevan",
-        "remate": "en sus cuatro colores.",
+        "remate": "en sus tres colores.",
         "subtitulo": "",
         "disposicion": "carrusel",
         "alineacion": "center",
@@ -634,8 +625,8 @@
           "type": "bm-b-resena__kc71d5ff4",
           "settings": {
             "origen": "ia_recreada",
-            "foto": "shopify://shop_images/bm-sueco-045-v4-02-animal-print.jpg",
-            "foto_alt": "Mocasín-mula Animal Print con cordón de cuentas doradas",
+            "foto": "shopify://shop_images/bm-sueco-045-v4-01-color-talco.jpg",
+            "foto_alt": "Mocasín-mula Talco con cordón de cuentas doradas",
             "avatar": "shopify://shop_images/bm-retrato-m03.webp",
             "prompt": "Reseña ilustrativa de clienta, 4 estrellas, destaca el cordón con cuentas y la plataforma; aclara que es para plan casual; sin prometer comodidad de jornadas largas.",
             "foto_origen": "reutilizada",
@@ -687,7 +678,7 @@
     "p09_conversaciones": {
       "type": "bm-resenas-v2__kf7e1cc29",
       "settings": {
-        "antetitulo": "Talco, Animal Print, Miel o Negro",
+        "antetitulo": "Talco, Miel o Negro",
         "titulo": "Elige tu color",
         "remate": "y estrena tu par.",
         "subtitulo": "",
@@ -714,7 +705,7 @@
             "foto": "shopify://shop_images/bm-sueco-045-v4-01-color-talco.jpg",
             "foto_alt": "Mocasín-mula Talco en cuero liso blanco",
             "avatar": "shopify://shop_images/bm-retrato-m04.webp",
-            "prompt": "Chat ilustrativo de WhatsApp: clienta pregunta por colores; la tienda responde con los cuatro colores cargados y el pago contra entrega que ya muestra la página.",
+            "prompt": "Chat ilustrativo de WhatsApp: clienta pregunta por colores; la tienda responde con los tres colores cargados y el pago contra entrega que ya muestra la página.",
             "foto_origen": "reutilizada",
             "foto_prompt": "",
             "avatar_prompt": "Banco de retratos M04 (mujer de 23 años, piel trigueña clara, cabello negro liso largo): Casual smartphone selfie profile photo of a 23-year-old Colombian woman with light tan skin and long straight black hair, natural look, wearing a beige hoodie, cheerful smile, daylight on a city street, blurred buildings background, head and shoulders centered, looking at camera, realistic skin texture, square framing, no text, no logo, no watermark",
@@ -722,7 +713,7 @@
             "apertura_tienda": "Hola, gracias por escribirnos. ¿En qué te ayudamos con los suecos mocasín?",
             "segundo_mensaje": "Me encanta el Talco, lo pido ya.",
             "texto": "Hola, ¿cuáles colores tienen? No sé cuál elegir.",
-            "respuesta_tienda": "Tenemos Talco (cuero liso blanco), Animal Print, Miel y Negro. Elige el tuyo en el formulario y pagas al recibir.",
+            "respuesta_tienda": "Tenemos Talco (cuero liso blanco), Miel y Negro. Elige el tuyo en el formulario y pagas al recibir.",
             "nombre": "Daniela",
             "detalle": "Bogotá",
             "estrellas": 5,
@@ -757,8 +748,8 @@
           "type": "bm-b-resena__kc71d5ff4",
           "settings": {
             "origen": "ia_recreada",
-            "foto": "shopify://shop_images/bm-sueco-045-v4-02-color-animal-print.jpg",
-            "foto_alt": "Mocasín-mula Animal Print en pelo sintético leopardo",
+            "foto": "shopify://shop_images/bm-sueco-045-v4-04-color-negro.jpg",
+            "foto_alt": "Mocasín-mula Negro en gamuza negra",
             "avatar": "shopify://shop_images/bm-retrato-m05.webp",
             "prompt": "Chat ilustrativo: clienta pregunta por el cordón; la tienda responde que es decorativo y que se calza deslizando el pie.",
             "foto_origen": "reutilizada",
@@ -766,7 +757,7 @@
             "avatar_prompt": "Banco de retratos M05 (mujer de 44 años, piel mestiza, cabello castaño oscuro con mechas): Casual smartphone selfie profile photo of a 44-year-old mestiza Colombian woman with medium brown skin and dark brown hair with caramel highlights, wearing a green blouse, warm smile, late afternoon natural light on a balcony, blurred background, head and shoulders centered, looking at camera, realistic skin texture, square framing, no text, no logo, no watermark",
             "titulo": "",
             "apertura_tienda": "Hola, ¿cómo te podemos ayudar con tu par?",
-            "segundo_mensaje": "Perfecto. Ya vi el Animal Print, ¡qué bonito! Lo pido.",
+            "segundo_mensaje": "Perfecto. Ya vi el Negro, ¡qué bonito! Lo pido.",
             "texto": "¿El cordón se amarra? No quiero estar ajustando nada.",
             "respuesta_tienda": "El cordón con cuentas es decorativo, no se amarra. Se calza deslizando el pie, como una pantufla de salir.",
             "nombre": "Juliana",
@@ -790,8 +781,8 @@
           "type": "bm-b-item__k5b4b49f3",
           "settings": {
             "simbolo": "",
-            "titulo": "Cuatro colores",
-            "texto": "Talco, Animal Print, Miel y Negro."
+            "titulo": "Tres colores",
+            "texto": "Talco, Miel y Negro."
           }
         },
         "b02_item": {
@@ -851,7 +842,7 @@
           "type": "bm-b-pregunta",
           "settings": {
             "pregunta": "¿Qué colores hay?",
-            "respuesta": "<p>Son cuatro: Talco en cuero liso blanco, Animal Print en pelo sintético leopardo, Miel en gamuza camel y Negro en gamuza negra.</p>"
+            "respuesta": "<p>Son tres: Talco en cuero liso blanco, Miel en gamuza camel y Negro en gamuza negra.</p>"
           }
         },
         "b02_pregunta": {
@@ -879,7 +870,7 @@
           "type": "bm-b-pregunta",
           "settings": {
             "pregunta": "¿De qué es cada color?",
-            "respuesta": "<p>Talco es cuero liso blanco, Animal Print es pelo sintético leopardo, Miel es gamuza camel y Negro es gamuza negra.</p>"
+            "respuesta": "<p>Talco es cuero liso blanco, Miel es gamuza camel y Negro es gamuza negra.</p>"
           }
         }
       },
@@ -950,7 +941,7 @@
         "b04_lista": {
           "type": "bm-b-lista",
           "settings": {
-            "items": "Talco: cuero liso blanco\nAnimal Print: pelo sintético leopardo\nMiel: gamuza camel\nNegro: gamuza negra",
+            "items": "Talco: cuero liso blanco\nMiel: gamuza camel\nNegro: gamuza negra",
             "icono": "✓"
           }
         },
