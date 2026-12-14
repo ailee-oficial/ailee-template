@@ -173,6 +173,8 @@ bm-galeria__k882d120b:not([hidden]){display:block}
 .bm-v2-galeria[data-pausa] .bm-v2-galeria__barras i[data-e="ahora"]::after{animation-play-state:paused}
 @keyframes bm-portada-llena{from{width:0}to{width:100%}}
 .bm-v2-galeria[data-portada="historias"] .bm-v2-galeria__cuenta{display:none}
+.bm-v2-galeria[data-portada="historias"] .bm-v2-galeria__pista{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.bm-v2-galeria[data-portada="historias"] .bm-v2-foto img{-webkit-touch-callout:none;-webkit-user-drag:none}
 .bm-v2-galeria[data-portada="historias"] .bm-v2-foto[data-actual] img{animation:bm-portada-acerca calc(var(--bm-portada-seg,3s) + 1s) ease-out both}
 /* viva: la foto se acerca despacio, cruza un destello y suben luces */
 .bm-v2-galeria[data-portada="viva"] .bm-v2-foto[data-actual] img{animation:bm-portada-acerca 12s ease-in-out infinite alternate}
@@ -281,6 +283,25 @@ bm-galeria__k882d120b:not([hidden]){display:block}
       const seguir = () => { clearTimeout(this.suelta); this.suelta = setTimeout(() => { this.tocando = false; this.reloj(); }, 2500); };
       ['pointerdown', 'touchstart'].forEach((e) => this.escuchar(this, e, pausar, { passive: true }));
       ['pointerup', 'pointercancel', 'touchend'].forEach((e) => this.escuchar(this, e, seguir, { passive: true }));
+      // Como un reel o una historia (titular, 2026-12-13): un toque a la derecha pasa a la siguiente foto y a la
+      // izquierda vuelve a la anterior; mantener presionado pausa y deslizar sigue funcionando. Un toque es soltar
+      // rápido y casi sin moverse; si no, era deslizar o mantener, y no salta.
+      this.escuchar(this.pista, 'pointerdown', (e) => {
+        this.toque = e.isPrimary && e.button === 0 ? { x: e.clientX, y: e.clientY, t: Date.now() } : null;
+      }, { passive: true });
+      this.escuchar(this.pista, 'pointerup', (e) => {
+        const tq = this.toque;
+        this.toque = null;
+        if (!tq || this.fotos.length < 2) return;
+        if (Math.abs(e.clientX - tq.x) > 10 || Math.abs(e.clientY - tq.y) > 10 || Date.now() - tq.t > 350) return;
+        const r = this.pista.getBoundingClientRect();
+        const paso = e.clientX - r.left < r.width * 0.35 ? -1 : 1;
+        clearTimeout(this.suelta);
+        this.tocando = false;
+        this.bloqueo = true;
+        this.ir(this.i + paso);
+      }, { passive: true });
+      this.escuchar(this.pista, 'pointercancel', () => { this.toque = null; }, { passive: true });
       if ('IntersectionObserver' in window) {
         this.ojo = new IntersectionObserver((es) => { this.visible = es[0].isIntersecting; this.reloj(); }, { threshold: 0.5 });
         this.ojo.observe(this);
@@ -420,7 +441,7 @@ bm-galeria__k882d120b:not([hidden]){display:block}
       "type": "select",
       "id": "portada",
       "label": "Primera pantalla",
-      "info": "Carrusel: se desliza. Historias: las fotos pasan solas con barritas de avance. Foto viva: la foto se acerca despacio, con destello y luces. Kit flotante: las dos primeras fotos en discos que flotan.",
+      "info": "Carrusel: se desliza. Historias: las fotos pasan solas con barritas de avance, como un reel: tocar a la derecha pasa a la siguiente, a la izquierda vuelve, y mantener presionado pausa. Foto viva: la foto se acerca despacio, con destello y luces. Kit flotante: las dos primeras fotos en discos que flotan.",
       "options": [
         {
           "value": "carrusel",
