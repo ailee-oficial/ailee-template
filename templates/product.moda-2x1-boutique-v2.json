@@ -87,7 +87,7 @@
               "type": "bm-b-texto__k96b0ad3c",
               "settings": {
                 "estilo": "paso",
-                "icono": "shopify://shop_images/bm-moda-2x1-boutique-3-20h.jpg",
+                "icono": "shopify://shop_images/bm-moda-2x1-boutique-ugc-negro.jpg",
                 "simbolo": "1",
                 "titulo": "Calce directo, sin cordones",
                 "texto": "<p>Cuello elástico y tejido tipo malla: metes el pie y listo, sin agacharte a amarrar.</p>"
@@ -97,7 +97,7 @@
               "type": "bm-b-texto__k96b0ad3c",
               "settings": {
                 "estilo": "paso",
-                "icono": "shopify://shop_images/bm-moda-2x1-boutique-01-color-azul.jpg",
+                "icono": "shopify://shop_images/bm-moda-2x1-boutique-ugc-azul-sentada.jpg",
                 "simbolo": "2",
                 "titulo": "Elige tus 2 colores",
                 "texto": "<p>Azul marino, negro o rosado empolvado. Escoges el color de cada par.</p>"
@@ -254,21 +254,21 @@
         "b01_escena": {
           "type": "bm-b-escena",
           "settings": {
-            "imagen": "shopify://shop_images/bm-moda-2x1-boutique-02-color-negro.jpg",
+            "imagen": "shopify://shop_images/bm-moda-2x1-boutique-ugc-negro.jpg",
             "etiqueta": "Los tenis slip-on"
           }
         },
         "b02_escena": {
           "type": "bm-b-escena",
           "settings": {
-            "imagen": "shopify://shop_images/bm-moda-2x1-boutique-03-color-rosado.jpg",
+            "imagen": "shopify://shop_images/bm-moda-2x1-boutique-ugc-rosado-amarrando.jpg",
             "etiqueta": "Para tu día en movimiento"
           }
         },
         "b03_escena": {
           "type": "bm-b-escena",
           "settings": {
-            "imagen": "shopify://shop_images/bm-moda-2x1-boutique-04-detalle-arriba.jpg",
+            "imagen": "shopify://shop_images/bm-moda-2x1-boutique-ugc-azul-sentada.jpg",
             "etiqueta": "El tejido tipo malla"
           }
         },
@@ -282,7 +282,7 @@
         "b05_escena": {
           "type": "bm-b-escena",
           "settings": {
-            "imagen": "shopify://shop_images/bm-moda-2x1-boutique-01-azul.jpg",
+            "imagen": "shopify://shop_images/bm-moda-2x1-boutique-ugc-azul-escalera.jpg",
             "etiqueta": "La suela flexible"
           }
         }
@@ -322,10 +322,10 @@
         "titulo": "Tres colores.",
         "remate": "Escoge tus dos favoritos.",
         "subtitulo": "Desliza y compara.",
-        "imagen_a": "shopify://shop_images/bm-moda-2x1-boutique-02-negro.jpg",
+        "imagen_a": "shopify://shop_images/bm-moda-2x1-boutique-ugc-negro.jpg",
         "etiqueta_a": "Negro",
         "alt_a": "Tenis slip-on de malla sin cordones, vistos antes de ponerlos",
-        "imagen_b": "shopify://shop_images/bm-moda-2x1-boutique-03-rosado.jpg",
+        "imagen_b": "shopify://shop_images/bm-moda-2x1-boutique-ugc-rosado-caminando.jpg",
         "etiqueta_b": "Rosado",
         "alt_b": "Tenis slip-on de malla sin cordones, vistos ya puestos",
         "proporcion": "3/4",
@@ -375,7 +375,7 @@
         "b02_lista"
       ],
       "settings": {
-        "imagen": "shopify://shop_images/bm-moda-2x1-boutique-1-30min.jpg",
+        "imagen": "shopify://shop_images/bm-moda-2x1-boutique-ugc-azul-escalera.jpg",
         "texto_alt": "Tenis slip-on de malla sin cordones, en varios colores",
         "titulo_oculto": "",
         "nivel_oculto": "h2",
@@ -440,7 +440,7 @@
         "b03_cta"
       ],
       "settings": {
-        "imagen": "shopify://shop_images/bm-moda-2x1-boutique-2-2h.jpg",
+        "imagen": "shopify://shop_images/bm-moda-2x1-boutique-ugc-rosado-caminando.jpg",
         "texto_alt": "Mujer caminando con tenis slip-on de malla y jean",
         "titulo_oculto": "",
         "nivel_oculto": "h2",
@@ -572,7 +572,7 @@
           "type": "bm-b-resena__kc71d5ff4",
           "settings": {
             "origen": "ia_recreada",
-            "foto": "shopify://shop_images/bm-moda-2x1-boutique-02-negro.jpg",
+            "foto": "shopify://shop_images/bm-moda-2x1-boutique-ugc-negro.jpg",
             "foto_alt": "Tenis slip-on de malla negros",
             "avatar": "shopify://shop_images/bm-retrato-m01.webp",
             "prompt": "Reseña ia_recreada de mujer que trabaja de pie; livianos y sin cordones; sin promesas de salud.",
@@ -595,7 +595,7 @@
           "type": "bm-b-resena__kc71d5ff4",
           "settings": {
             "origen": "ia_recreada",
-            "foto": "shopify://shop_images/bm-moda-2x1-boutique-03-rosado.jpg",
+            "foto": "shopify://shop_images/bm-moda-2x1-boutique-ugc-rosado-caminando.jpg",
             "foto_alt": "Tenis slip-on de malla rosado empolvado",
             "avatar": "shopify://shop_images/bm-retrato-m02.webp",
             "prompt": "Reseña ia_recreada de mujer sobre la oferta de 2 pares: elección de colores, domicilio gratis, pago al recibir; sin cifras ni tiempos.",
@@ -618,7 +618,7 @@
           "type": "bm-b-resena__kc71d5ff4",
           "settings": {
             "origen": "ia_recreada",
-            "foto": "shopify://shop_images/bm-moda-2x1-boutique-02-color-negro.jpg",
+            "foto": "shopify://shop_images/bm-moda-2x1-boutique-ugc-negro.jpg",
             "foto_alt": "Tenis slip-on negros en escena de uso",
             "avatar": "shopify://shop_images/bm-retrato-h01.webp",
             "prompt": "Reseña ia_recreada de hombre sobre el uso en mandados y calce directo; sin claims de salud ni durabilidad.",
@@ -641,7 +641,7 @@
           "type": "bm-b-resena__kc71d5ff4",
           "settings": {
             "origen": "ia_recreada",
-            "foto": "shopify://shop_images/bm-moda-2x1-boutique-01-azul.jpg",
+            "foto": "shopify://shop_images/bm-moda-2x1-boutique-ugc-azul-escalera.jpg",
             "foto_alt": "Tenis slip-on de malla azul marino",
             "avatar": "shopify://shop_images/bm-retrato-h02.webp",
             "prompt": "Reseña ia_recreada de hombre sobre la objeción de talla resuelta con la guía de tallas; foto del par azul marino; sin garantías ni cifras.",
@@ -695,7 +695,7 @@
           "type": "bm-b-resena__kc71d5ff4",
           "settings": {
             "origen": "ia_recreada",
-            "foto": "shopify://shop_images/bm-moda-2x1-boutique-01-azul.jpg",
+            "foto": "shopify://shop_images/bm-moda-2x1-boutique-ugc-azul-escalera.jpg",
             "foto_alt": "Tenis slip-on de malla azul marino",
             "avatar": "shopify://shop_images/bm-retrato-m03.webp",
             "prompt": "Chat ia_recreado: clienta pregunta si sirven para caminar todo el día; la tienda responde con datos del producto.",
@@ -718,7 +718,7 @@
           "type": "bm-b-resena__kc71d5ff4",
           "settings": {
             "origen": "ia_recreada",
-            "foto": "shopify://shop_images/bm-moda-2x1-boutique-02-negro.jpg",
+            "foto": "shopify://shop_images/bm-moda-2x1-boutique-ugc-negro.jpg",
             "foto_alt": "Tenis slip-on de malla negros",
             "avatar": "shopify://shop_images/bm-retrato-h03.webp",
             "prompt": "Chat ia_recreado: cliente duda de la talla sin cordones; la tienda lo manda a la guía de tallas sin inventar medidas; foto del producto.",
@@ -741,7 +741,7 @@
           "type": "bm-b-resena__kc71d5ff4",
           "settings": {
             "origen": "ia_recreada",
-            "foto": "shopify://shop_images/bm-moda-2x1-boutique-03-color-rosado.jpg",
+            "foto": "shopify://shop_images/bm-moda-2x1-boutique-ugc-rosado-amarrando.jpg",
             "foto_alt": "Tenis slip-on rosados en escena de uso",
             "avatar": "shopify://shop_images/bm-retrato-m04.webp",
             "prompt": "Chat ia_recreado: clienta pregunta por envío y colores; la tienda responde con la oferta real de 2 pares y domicilio gratis.",

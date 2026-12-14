@@ -76,7 +76,7 @@
             "bmc_f69c6328": {
               "type": "bm-b-foto",
               "settings": {
-                "imagen": "shopify://shop_images/bm-samba-sueco-y58-v3-01-color-blanco.jpg",
+                "imagen": "shopify://shop_images/bm-samba-sueco-y58-v3-ugc-blanco.jpg",
                 "alt": "Carpeta: whatsapp/medios/5-contenido-adicional/01-color-blanco.jpg",
                 "color": "BLANCO"
               }
@@ -92,7 +92,7 @@
             "bmc_49439bcb": {
               "type": "bm-b-foto",
               "settings": {
-                "imagen": "shopify://shop_images/bm-samba-sueco-y58-v3-03-color-negro.jpg",
+                "imagen": "shopify://shop_images/bm-samba-sueco-y58-v3-ugc-negro.jpg",
                 "alt": "Carpeta: whatsapp/medios/5-contenido-adicional/03-color-negro.jpg",
                 "color": "NEGRO"
               }
@@ -108,7 +108,7 @@
             "bmc_52fa2e2c": {
               "type": "bm-b-foto",
               "settings": {
-                "imagen": "shopify://shop_images/bm-samba-sueco-y58-v3-05-color-negro-malla.jpg",
+                "imagen": "shopify://shop_images/bm-samba-sueco-y58-v3-ugc-negro-malla.jpg",
                 "alt": "Carpeta: whatsapp/medios/5-contenido-adicional/05-color-negro-malla.jpg",
                 "color": "NEGRO MALLA"
               }
@@ -124,7 +124,7 @@
             "bmc_f7222aa6": {
               "type": "bm-b-foto",
               "settings": {
-                "imagen": "shopify://shop_images/bm-samba-sueco-y58-v3-07-color-talco.jpg",
+                "imagen": "shopify://shop_images/bm-samba-sueco-y58-v3-ugc-talco.jpg",
                 "alt": "Carpeta: whatsapp/medios/5-contenido-adicional/07-color-talco.jpg",
                 "color": "TALCO"
               }
@@ -140,7 +140,7 @@
             "bmc_08ca9ec8": {
               "type": "bm-b-foto",
               "settings": {
-                "imagen": "shopify://shop_images/bm-samba-sueco-y58-v3-09-color-talco-vino.jpg",
+                "imagen": "shopify://shop_images/bm-samba-sueco-y58-v3-ugc-talco-vino.jpg",
                 "alt": "Carpeta: whatsapp/medios/5-contenido-adicional/09-color-talco-vino.jpg",
                 "color": "TALCO VINO"
               }
@@ -354,7 +354,7 @@
         "b02_escena": {
           "type": "bm-b-escena",
           "settings": {
-            "imagen": "shopify://shop_images/bm-samba-sueco-y58-v3-01-color-blanco.jpg",
+            "imagen": "shopify://shop_images/bm-samba-sueco-y58-v3-ugc-blanco.jpg",
             "etiqueta": "Para salir rápido"
           }
         },
@@ -368,7 +368,7 @@
         "b04_escena": {
           "type": "bm-b-escena",
           "settings": {
-            "imagen": "shopify://shop_images/bm-samba-sueco-y58-v3-03-color-negro.jpg",
+            "imagen": "shopify://shop_images/bm-samba-sueco-y58-v3-ugc-negro.jpg",
             "etiqueta": "Visto por detrás"
           }
         },
@@ -415,7 +415,7 @@
         "titulo": "El clásico de siempre.",
         "remate": "Ahora sin talón.",
         "subtitulo": "Desliza y míralos puestos.",
-        "imagen_a": "shopify://shop_images/bm-samba-sueco-y58-v3-05-color-negro-malla.jpg",
+        "imagen_a": "shopify://shop_images/bm-samba-sueco-y58-v3-ugc-negro-malla.jpg",
         "etiqueta_a": "Así es",
         "alt_a": "Zapatilla Samba sin talón vista de frente",
         "imagen_b": "shopify://shop_images/bm-samba-sueco-y58-v3-06-puesto-negro-malla.jpg",
@@ -468,7 +468,7 @@
         "b02_lista"
       ],
       "settings": {
-        "imagen": "shopify://shop_images/bm-samba-sueco-y58-v3-07-color-talco.jpg",
+        "imagen": "shopify://shop_images/bm-samba-sueco-y58-v3-ugc-talco.jpg",
         "texto_alt": "Zapatilla Samba sin talón sobre fondo claro, junto a un jean ancho",
         "titulo_oculto": "",
         "nivel_oculto": "h2",
@@ -788,7 +788,7 @@
           "type": "bm-b-resena__kc71d5ff4",
           "settings": {
             "origen": "ia_recreada",
-            "foto": "shopify://shop_images/bm-samba-sueco-y58-v3-03-color-negro.jpg",
+            "foto": "shopify://shop_images/bm-samba-sueco-y58-v3-ugc-negro.jpg",
             "foto_alt": "Zapatilla Samba sin talón negra",
             "avatar": "shopify://shop_images/bm-retrato-m03.webp",
             "prompt": "Chat de WhatsApp: la clienta cuenta que le preguntan dónde los compró; foto del par negro.",
@@ -811,7 +811,7 @@
           "type": "bm-b-resena__kc71d5ff4",
           "settings": {
             "origen": "ia_recreada",
-            "foto": "shopify://shop_images/bm-samba-sueco-y58-v3-01-color-blanco.jpg",
+            "foto": "shopify://shop_images/bm-samba-sueco-y58-v3-ugc-blanco.jpg",
             "foto_alt": "Zapatilla Samba sin talón blanca",
             "avatar": "shopify://shop_images/bm-retrato-h03.webp",
             "prompt": "Chat de WhatsApp sobre talla y horma angosta: la tienda recomienda la talla mayor y luego el cliente decide; foto del par blanco.",
@@ -834,7 +834,7 @@
           "type": "bm-b-resena__kc71d5ff4",
           "settings": {
             "origen": "ia_recreada",
-            "foto": "shopify://shop_images/bm-samba-sueco-y58-v3-05-color-negro-malla.jpg",
+            "foto": "shopify://shop_images/bm-samba-sueco-y58-v3-ugc-negro-malla.jpg",
             "foto_alt": "Zapatilla Samba sin talón Negro Malla",
             "avatar": "shopify://shop_images/bm-retrato-m04.webp",
             "prompt": "Chat de WhatsApp sobre la calidad y los colores Talco Vino y Negro Malla; foto del par negro malla.",
