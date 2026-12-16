@@ -97,19 +97,19 @@
                 "color": "NEGRO"
               }
             },
-            "bmc_miel_cuerpo": {
+            "bmc_7348cd0c": {
               "type": "bm-b-foto",
               "settings": {
-                "imagen": "shopify://shop_images/bm-sueco-045-v4-ugc-miel-cuerpo.jpg",
-                "alt": "Mocasín Glam miel puesto",
+                "imagen": "shopify://shop_images/bm-sueco-045-v4-ugc-miel-cuerpo-3x4.jpg",
+                "alt": "Carpeta: pdp/ugc-miel-cuerpo-3x4.jpg",
                 "color": "MIEL"
               }
             },
-            "bmc_negro_cuerpo": {
+            "bmc_336514da": {
               "type": "bm-b-foto",
               "settings": {
-                "imagen": "shopify://shop_images/bm-sueco-045-v4-ugc-negro-cuerpo.jpg",
-                "alt": "Mocasín Glam negro puesto",
+                "imagen": "shopify://shop_images/bm-sueco-045-v4-ugc-negro-cuerpo-3x4.jpg",
+                "alt": "Carpeta: pdp/ugc-negro-cuerpo-3x4.jpg",
                 "color": "NEGRO"
               }
             }
@@ -118,9 +118,9 @@
             "bmc_cdc5e891",
             "bmc_68347505",
             "bmc_bd7e08b3",
-            "bmc_miel_cuerpo",
+            "bmc_7348cd0c",
             "bmc_e5026607",
-            "bmc_negro_cuerpo"
+            "bmc_336514da"
           ]
         },
         "titulo": {
