@@ -26,11 +26,38 @@
     .then(function (j) { clearTimeout(tope); if (!listo && j && j.ok && j.modo && j.modo !== 'apagado') aplicar(j); soltar(); })
     .catch(function () { clearTimeout(tope); soltar(); });
 
+  /* Botones y enlaces que dejó Releasit en la descripción (2026-12-25). Cuando el formulario ya cargó, los atrapa él
+     (bm-formulario.js). Antes de eso, un toque llevaba a una página que no existe o no hacía nada: aquí se espera al formulario y
+     se abre. Con Releasit encendido no se tocan. Si el formulario está apagado o no llega, la página baja al botón de compra. */
+  var HEREDADOS = 'a[href*="rsi-btn-hook"],#_rsi-buy-now-button,._rsi-buy-now-button,._rsi-buy-now-button-product';
+  function releasitActivo() { return !!(window._RSI_COD_FORM_SETTINGS || window._rsi || document.getElementById('_rsi-cod-form-modal')); }
+  var esperando = false;
+  if (G.pagina === 'product') document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest(HEREDADOS);
+    if (!b || window.BMFormulario || releasitActivo()) return;
+    e.preventDefault(); e.stopImmediatePropagation(); e.stopPropagation();
+    if (esperando) return;
+    esperando = true;
+    var n = 0, t = setInterval(function () {
+      if (window.BMFormulario && window.BMFormulario.abrir) { clearInterval(t); esperando = false; window.BMFormulario.abrir(b); }
+      else if (++n >= 60) {
+        clearInterval(t); esperando = false;
+        var form = document.querySelector('main form[action*="/cart/add"], form[action*="/cart/add"]');
+        if (form && form.scrollIntoView) form.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      }
+    }, 100);
+  }, true);
+
   // Íconos del botón (los mismos que el formulario): dibujados aquí, sin fuentes ni archivos externos.
   var ICONOS = {
     camion: '<path d="M3 6h11v9H3zM14 9h4l3 3v3h-7z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>',
     carrito: '<path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/>',
     bolsa: '<path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/>',
+    carrito_2: '<path d="M3 4.5h2.2l2.2 10.2h10.1l2-7.2H6.3"/><circle cx="9.2" cy="19" r="1.5"/><circle cx="16.5" cy="19" r="1.5"/><path d="M12.6 8.6v4M10.6 10.6h4"/>',
+    carrito_3: '<path d="M3 4.5h2.2l2.2 10.2h10.1l2-7.2H6.3"/><circle cx="9.2" cy="19" r="1.5"/><circle cx="16.5" cy="19" r="1.5"/><path d="M9.8 9.6h2.6v2.6H9.8zM13.6 9.6h2.6v2.6h-2.6z"/>',
+    tarjeta: '<rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M2.5 9.5h19M6 15h4"/>',
+    cupon: '<path d="M3 7.5a2 2 0 0 0 0 4v-4zM3 7.5V6h18v1.5a2 2 0 0 0 0 4V18H3v-6.5a2 2 0 0 0 0-4"/><path d="M9.5 14.5l5-5"/><circle cx="9.8" cy="9.8" r=".9"/><circle cx="14.2" cy="14.2" r=".9"/>',
+    compra: '<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/><path d="M9.5 14l1.8 1.8 3.4-3.6"/>',
     whatsapp: '<path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c.5 2 2 3.6 4 4.5l1.2-1.2 2 .9c-.3 1.2-1.3 1.8-2.5 1.6A7 7 0 0 1 8 9.7c-.2-1.2.4-2.2 1.6-2.5l.9 2z"/>',
     candado: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'
   };
@@ -52,16 +79,88 @@
     s.id = 'bmfg-estilos';
     s.textContent = '.bmfg-cta{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;min-height:54px;margin:12px 0;padding:12px 16px;' +
       'border:0;border-radius:12px;cursor:pointer;font:inherit;font-size:17px;font-weight:700;text-align:center;text-decoration:none;' +
-      'background:var(--bmfg-color,#1d9e06);color:var(--bmfg-texto,#fff);box-sizing:border-box}.bmfg-cta small{font-size:13px;font-weight:500;opacity:.92}' +
+      'background:var(--bmfg-color,#168405);color:var(--bmfg-texto,#fff);box-sizing:border-box}.bmfg-cta small{font-size:13px;font-weight:500;opacity:.92}' +
       '.bmfg-cta--pildora{border-radius:999px}.bmfg-cta--recto{border-radius:0}.bmfg-cta:focus-visible{outline:3px solid currentColor;outline-offset:2px}' +
       '.bmfg-cta--latido{animation:bmfg-latido 1.6s ease-in-out infinite}.bmfg-cta--sacudida{animation:bmfg-sacudida 3s ease-in-out infinite}' +
       '@keyframes bmfg-latido{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}' +
-      '@keyframes bmfg-sacudida{0%,84%,100%{transform:translateX(0)}87%{transform:translateX(-5px)}90%{transform:translateX(5px)}93%{transform:translateX(-4px)}96%{transform:translateX(3px)}}' +
+      '@keyframes bmfg-sacudida{0%,33%,100%{transform:translateX(0)}4%,12%,20%,28%{transform:translateX(-4px) rotate(-1deg)}8%,16%,24%{transform:translateX(4px) rotate(1deg)}}' +
       '.bmfg-cta__linea{display:inline-flex;align-items:center;gap:8px}.bmfg-cta__icono{flex:none}' +
-      '@media (max-width:749px){.bmfg-cta--flotante{position:fixed;left:12px;right:12px;bottom:12px;width:auto;margin:0;z-index:40;box-shadow:0 6px 20px rgba(0,0,0,.25)}body.bmfg-con-flotante{padding-bottom:84px}' +
-      '.bmfg-cta--arriba{bottom:auto;top:12px}body.bmfg-con-flotante.bmfg-arriba{padding-bottom:0;padding-top:84px}}' +
+      '.bmfg-cta[hidden],.bmfg-cta--flotante{display:none}' +
+      '@media (max-width:749px){.bmfg-cta--flotante:not([hidden]){display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));width:auto;margin:0;z-index:40;box-shadow:0 6px 20px rgba(0,0,0,.25)}body.bmfg-con-flotante{padding-bottom:84px}' +
+      '.bmfg-cta--flotante.bmfg-cta--arriba:not([hidden]){bottom:auto;top:12px}body.bmfg-con-flotante.bmfg-arriba{padding-bottom:0;padding-top:84px}}' +
       '@media (prefers-reduced-motion:reduce){.bmfg-cta--latido,.bmfg-cta--sacudida{animation:none}}';
     document.head.appendChild(s);
+  }
+  /* Botón adhesivo (titular, 2026-12-20: «que apareciera luego de que salga el primer botón… y se mantuviera, nunca se quitara, y
+     del mismo color del botón»). Una copia fija abajo (o arriba), solo en el celular (menos de 750 px). Al entrar no se ve; sale
+     cuando el PRIMER botón de compra de la página (el de más arriba) ya pasó hacia arriba al bajar, y desde ahí se queda: no se
+     esconde al ver otro botón ni al subir. Sin botón de compra en la página, sale al primer desplazamiento. Toma el fondo y el
+     color del texto de ese primer botón (estilos calculados); si no se pueden leer, queda con los colores del formulario. El
+     relleno de la página (para no tapar el pie) se pone solo cuando el adhesivo aparece. Escondido no se puede enfocar. */
+  var DISPAROS_PAGINA = '.bmfg-cta:not(.bmfg-cta--flotante),[data-bm-cta]:not([data-bm-adhesivo]),.cod-open,[data-cod-open]';
+  function adhesivo(cta) {
+    if (document.querySelector('.bmfg-cta--flotante,[data-bm-adhesivo]')) return;
+    var b = boton(cta, { clase: 'bmfg-cta--flotante' + (cta.posicion === 'arriba' ? ' bmfg-cta--arriba' : '') });
+    b.setAttribute('data-bm-adhesivo', '');
+    b.hidden = true;
+    document.body.appendChild(b);
+    vigilarAdhesivo(b, function () { return document.querySelectorAll(DISPAROS_PAGINA); }, function (primero) {
+      colorDelBoton(primero, b, '--bmfg-color', '--bmfg-texto');
+      document.body.classList.add('bmfg-con-flotante', 'bmfg-flotante-visible');
+      if (cta.posicion === 'arriba') document.body.classList.add('bmfg-arriba');
+    });
+  }
+  /* Un botón que no se ve no es el «primer botón»: la página de venta deja oculta la ficha de compra de Shopify (visibility:hidden)
+     con su botón dentro, y el adhesivo salía al primer desplazamiento con el color de ese botón invisible (2026-12-25). La
+     opacidad no cuenta: las secciones con movimiento empiezan transparentes y sus botones sí son de la página. */
+  function seVe(x) {
+    if (!(x.offsetWidth * x.offsetHeight)) return false;
+    var s = typeof window.getComputedStyle === 'function' ? window.getComputedStyle(x) : null;
+    return !s || (s.visibility !== 'hidden' && s.visibility !== 'collapse');
+  }
+  /* El primer botón de compra a la vista en la página: el de más arriba en el documento, sin contar el adhesivo ni los de un diálogo. */
+  function primerBoton(b, lista) {
+    var mejor = null, arriba = Infinity, y = window.pageYOffset || 0;
+    Array.prototype.forEach.call(lista, function (x) {
+      if (x === b || x.hasAttribute('data-bm-adhesivo') || (x.closest && x.closest('dialog')) || !seVe(x)) return;
+      var t = x.getBoundingClientRect().top + y;
+      if (t < arriba) { arriba = t; mejor = x; }
+    });
+    return mejor;
+  }
+  /* El color del adhesivo es el del botón de la página: fondo (o degradado) y texto calculados. Transparente o sin botón: no cambia. */
+  function colorDelBoton(p, b, varFondo, varTexto) {
+    if (!p || typeof window.getComputedStyle !== 'function') return;
+    var s = window.getComputedStyle(p), f = s.backgroundColor || '', degradado = /gradient\(/.test(s.backgroundImage || '');
+    var transparente = !f || f === 'transparent' || /^rgba\(.*,\s*0\)$/.test(f);
+    if (transparente && !degradado) return;
+    if (!transparente) b.style.setProperty(varFondo, f);
+    if (degradado) b.style.backgroundImage = s.backgroundImage;
+    if (s.color) b.style.setProperty(varTexto, s.color);
+  }
+  function vigilarAdhesivo(b, botones, alAparecer) {
+    var fijo = false, pendiente = false, n = 0, t;
+    var desplazado = function () { return (window.pageYOffset || document.documentElement.scrollTop || 0) > 0; };
+    var mirar = function () {
+      if (fijo) return;
+      var p = primerBoton(b, botones());
+      if (p ? p.getBoundingClientRect().bottom > 0 : !desplazado()) return;
+      fijo = true;
+      window.removeEventListener('scroll', revisar); window.removeEventListener('resize', revisar); clearInterval(t);
+      b.hidden = false;
+      alAparecer(p);
+    };
+    function revisar() {
+      if (fijo || pendiente) return;
+      pendiente = true;
+      (window.requestAnimationFrame || setTimeout)(function () { pendiente = false; mirar(); });
+    }
+    window.addEventListener('scroll', revisar, { passive: true });
+    window.addEventListener('resize', revisar);
+    mirar();
+    // La landing o el formulario pueden poner sus botones después (el cargador, el kit) y el navegador puede volver a una posición
+    // ya bajada: se revisa unas veces más sin esperar a que la persona desplace.
+    if (!fijo) t = setInterval(function () { mirar(); if (++n > 8) clearInterval(t); }, 1000);
   }
   function cargar(tag, attrs) {
     var n = document.createElement(tag);
@@ -82,7 +181,7 @@
 
   function aplicar(j) {
     // Releasit manda (titular, 2026-12-03): con Releasit encendido en la tienda, este cargador no toca nada y quedan sus botones.
-    if (window._RSI_COD_FORM_SETTINGS || window._rsi || document.getElementById('_rsi-cod-form-modal')) return;
+    if (releasitActivo()) return;
     estilos();
     var cta = j.cta || {};
     if (G.pagina === 'product') {
@@ -96,11 +195,8 @@
       }
       // El botón de compra del formulario donde estaba «Agregar al carrito» (si la landing ya trae el suyo, también abre el formulario).
       var form = document.querySelector('main form[action*="/cart/add"], form[action*="/cart/add"]');
-      if (form) {
-        var b = boton(cta, { clase: cta.flotante ? 'bmfg-cta--flotante' + (cta.posicion === 'arriba' ? ' bmfg-cta--arriba' : '') : '' });
-        form.parentNode.insertBefore(b, form.nextSibling);
-        if (cta.flotante) { document.body.classList.add('bmfg-con-flotante'); if (cta.posicion === 'arriba') document.body.classList.add('bmfg-arriba'); }
-      }
+      if (form) form.parentNode.insertBefore(boton(cta), form.nextSibling);
+      if (cta.flotante) adhesivo(cta);
       if (!conSeccion && j.html) cargar('script', { src: G.js, defer: '' });
       abrirAlLlegar();
       return;
