@@ -10,7 +10,25 @@
   `publico` (2026-11-26, carga): al instalar, la app pone aquí la dirección pública del formulario de ESTA tienda
   (https://<app>/api/publico/formulario/<tienda>), que la red de Vercel guarda en caché: ver una página ya no ejecuta una función
   por vista. Sin reemplazar (o si falla), el cargador sigue por el App Proxy como antes.
+  `guia` (2026-12-29): la guía de tallas del producto (la foto con alt «guia-tallas» o que diga guía/tabla de tallas). Con ella, el
+  enlace «Encuentra tu talla aquí» que el tema traiga abre ESA guía; sin ella, si la página trae la guía del tema no se toca nada, y
+  si tampoco la trae, el enlace no se ve. Va aparte del formulario:
+  funciona igual encendido o apagado.
 {%- endcomment -%}
+{%- assign bmfg_guia = '' -%}
+{%- if template.name == 'product' and product -%}
+  {%- for im in product.images -%}
+    {%- if im.alt == 'guia-tallas' -%}{%- assign bmfg_guia = im | image_url: width: 1080 -%}{%- endif -%}
+  {%- endfor -%}
+  {%- if bmfg_guia == '' -%}
+    {%- for im in product.images -%}
+      {%- assign bmfg_meta = im.src | append: ' ' | append: im.alt | downcase -%}
+      {%- if bmfg_meta contains 'guia' or bmfg_meta contains 'guía' or bmfg_meta contains 'tabla' or bmfg_meta contains 'size' -%}
+        {%- if bmfg_meta contains 'talla' or bmfg_meta contains 'medida' or bmfg_meta contains 'chart' or bmfg_meta contains 'guide' -%}{%- assign bmfg_guia = im | image_url: width: 1080 -%}{%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endif -%}
 {%- assign bmfg_pagina = template.name -%}
 {%- if bmfg_pagina == 'product' or bmfg_pagina == 'cart' or bmfg_pagina == 'index' or bmfg_pagina == 'collection' -%}
 <script>
@@ -19,6 +37,9 @@
     producto: {% if bmfg_pagina == 'product' and product %}{{ product.id | json }}{% else %}null{% endif %},
     variante: {% if bmfg_pagina == 'product' and product %}{{ product.selected_or_first_available_variant.id | json }}{% else %}null{% endif %},
     carrito: [{%- if bmfg_pagina == 'cart' -%}{%- for i in cart.items limit: 10 -%}{"url": {{ i.url | json }}, "titulo": {{ i.product.title | json }}, "cantidad": {{ i.quantity | json }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}{%- endif -%}],
+    {%- if bmfg_pagina == 'product' and product %}
+    guia: {% if bmfg_guia != '' %}{{ bmfg_guia | json }}{% else %}null{% endif %},
+    {%- endif %}
     css: {{ 'bm-formulario.css' | asset_url | json }},
     js: {{ 'bm-formulario.js' | asset_url | json }},
     proxy: '/apps/bm',

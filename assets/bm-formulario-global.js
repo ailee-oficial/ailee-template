@@ -11,6 +11,69 @@
   function soltar() { if (listo) return; listo = true; html.classList.remove('bmfg-espera'); }
   var tope = setTimeout(soltar, 4000);
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  /* «Encuentra tu talla aquí» del tema (2026-12-29). El producto tiene guía (G.guia, su dirección): abre ESA imagen. No la tiene,
+     pero la página trae la guía del tema (bloque «Guía de tallas visual»: #guiaModal con su imagen o su tabla): no se toca nada.
+     Ninguna de las dos: el enlace no se ve. Un cargador anterior no trae `guia` y aquí no se toca nada. Solo mira ese texto: la
+     ayuda de tallas del sistema sigue como está. */
+  function enlaceTalla(el) {
+    var toca = 'a,button,summary,[role="button"]', x = el && el.closest ? el.closest(toca) || el : null;
+    // Un texto suelto solo cuenta si es ese enlace y nada más: nunca el párrafo que lo contiene.
+    if (x && !x.closest(toca) && (x.querySelectorAll(toca).length || !/^[^a-záéíóúñ]*encuentra tu talla/i.test(x.textContent || ''))) return null;
+    var texto = x ? String(x.textContent || '').replace(/\s+/g, ' ').trim() : '';
+    return x && texto.length <= 60 && /encuentra tu talla/i.test(texto) && !x.closest('[data-bm-bloque]') ? x : null;
+  }
+  /* Sin foto, el bloque del tema deja src="" o «?width=800»: eso no es una guía. */
+  function guiaDelTema() {
+    return Array.prototype.some.call(document.querySelectorAll('#guiaModal img,#guiaModal table,img[alt]'), function (el) {
+      if (el.closest('[data-bm-bloque],#bmfg-guia')) return false;
+      if (el.tagName === 'TABLE') return true;
+      if (!el.closest('#guiaModal') && !/^(gu[ií]a|tabla) de tallas/i.test(el.getAttribute('alt') || '')) return false;
+      return ['src', 'data-src', 'srcset'].some(function (a) { return !!String(el.getAttribute(a) || '').trim().split(/[?&\s]/)[0]; });
+    });
+  }
+  /* Con el enlace se va su renglón si no tiene nada más (el tema le pone un 📏 al lado). */
+  function renglon(x) {
+    var p = x.parentElement;
+    if (!p || p === document.body || p.querySelectorAll('a,button,summary,input,select,img').length > 1) return x;
+    var resto = String(p.textContent || '').replace(String(x.textContent || ''), '');
+    return /[a-z0-9áéíóúñ]/i.test(resto) ? x : p;
+  }
+  function verGuia() {
+    var d = document.getElementById('bmfg-guia');
+    if (!d) {
+      d = document.createElement('dialog');
+      d.id = 'bmfg-guia';
+      d.setAttribute('aria-label', 'Guía de tallas');
+      d.style.cssText = 'border:0;border-radius:14px;padding:12px;max-width:min(94vw,720px);max-height:92vh;overflow:auto;background:#fff;color:#111';
+      d.innerHTML = '<img alt="Guía de tallas" style="display:block;width:100%;height:auto" src="' + esc(G.guia) + '">'
+        + '<button type="button" style="position:sticky;bottom:0;display:block;width:100%;min-height:44px;margin-top:10px;border:0;border-radius:10px;background:#111;color:#fff;font:inherit;font-weight:600;cursor:pointer">Entendido, cerrar</button>';
+      d.addEventListener('click', function (e) { if (e.target === d || (e.target.closest && e.target.closest('button'))) { if (d.close) d.close(); else d.removeAttribute('open'); } });
+      document.body.appendChild(d);
+    }
+    if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+  }
+  if (G.pagina === 'product' && G.guia) document.addEventListener('click', function (e) {
+    if (!enlaceTalla(e.target)) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    verGuia();
+  }, true);
+  if (G.pagina === 'product' && G.guia === null) {
+    var quitarEnlaces = function () {
+      if (guiaDelTema()) return;
+      Array.prototype.forEach.call(document.querySelectorAll('a,button,summary,[role="button"],span,p'), function (el) {
+        var x = el.children.length > 3 ? null : enlaceTalla(el);
+        if (x) renglon(x).style.setProperty('display', 'none', 'important');
+      });
+    };
+    quitarEnlaces();
+    // El tema puede volver a pintar esa parte al cambiar de color o talla.
+    var pendiente = null;
+    if (window.MutationObserver) new MutationObserver(function () {
+      if (!pendiente) pendiente = setTimeout(function () { pendiente = null; quitarEnlaces(); }, 200);
+    }).observe(document.querySelector('main') || document.body, { childList: true, subtree: true });
+  }
+
   var conSeccion = !!document.querySelector('[data-bm-formulario]');
   var q = new URLSearchParams({ pagina: G.pagina });
   if (G.producto) q.set('producto', String(G.producto));
