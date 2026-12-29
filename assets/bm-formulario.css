@@ -15,9 +15,25 @@ html.bmf-abierto { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .bmf[open], .bmf::backdrop { animation: none; } }
 
 .bmf__caja, .bmf__listo { overflow-y: auto; overscroll-behavior: contain; padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); }
-.bmf__cab { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
-.bmf__cab h2 { margin: 0; font-size: 19px; line-height: 1.2; outline: none; }
-.bmf__sub { margin: 4px 0 0; font-size: 13px; opacity: .75; }
+/* Encabezado: una franja con el color de la tienda, un sello y la frase de pago destacada. El título recibe el foco al abrir (para
+   que el formulario empiece arriba): nunca lleva recuadro, ni el del tema de la tienda. */
+.bmf__cab { position: relative; display: flex; align-items: center; gap: 11px; margin: -16px -16px 14px; padding: 15px 16px 14px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bmf-acento, #168405) 16%, var(--bmf-fondo, #fff)), color-mix(in srgb, var(--bmf-acento, #168405) 6%, var(--bmf-fondo, #fff)));
+  border-bottom: 1px solid color-mix(in srgb, var(--bmf-acento, #168405) 24%, transparent); }
+.bmf__contador + .bmf__cab { margin: 0 0 14px; border-radius: var(--bmf-radio, 12px); border: 1px solid color-mix(in srgb, var(--bmf-acento, #168405) 24%, transparent); }
+.bmf__cab-sello { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--bmf-acento, #168405);
+  color: var(--bmf-acento-texto, #fff); box-shadow: 0 4px 12px color-mix(in srgb, var(--bmf-acento, #168405) 38%, transparent); animation: bmf-sello .45s cubic-bezier(.2, 1.4, .4, 1) .12s both; }
+.bmf__cab-sello .bmf__icono { display: block; width: 24px; height: 24px; margin: 0; }
+.bmf__cab-texto { flex: 1; min-width: 0; }
+.bmf__cab h2, .bmf__cab h2:focus, .bmf__cab h2:focus-visible { margin: 0; padding: 0 34px 0 0; font-size: 21px; font-weight: 800; line-height: 1.15; letter-spacing: -.01em;
+  color: inherit; background: none !important; border: 0 !important; outline: none !important; box-shadow: none !important; }
+.bmf__sub { display: flex; align-items: center; gap: 6px; margin: 5px 0 0; font-size: 13.5px; font-weight: 600; line-height: 1.25;
+  color: color-mix(in srgb, var(--bmf-acento, #168405) 72%, var(--bmf-texto, #1a1a1a)); }
+.bmf__sub svg { flex: none; }
+.bmf__cab .bmf__cerrar { position: absolute; top: 6px; right: 6px; width: 40px; height: 40px; margin: 0; font-size: 24px;
+  background: color-mix(in srgb, var(--bmf-texto, #1a1a1a) 8%, transparent); }
+@keyframes bmf-sello { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .bmf__cab-sello { animation: none; } }
 .bmf__cerrar { flex: none; width: 44px; height: 44px; margin: -8px -8px 0 0; border: 0; background: none; color: inherit; font-size: 28px; line-height: 1; cursor: pointer; border-radius: 50%; }
 .bmf__cerrar:focus-visible, .bmf button:focus-visible, .bmf select:focus-visible, .bmf input:focus-visible { outline: 3px solid color-mix(in srgb, var(--bmf-acento, #168405) 55%, transparent); outline-offset: 2px; }
 /* Fila del producto, como la de Releasit: foto con la cantidad, nombre y precio. */
@@ -77,7 +93,7 @@ html.bmf-abierto { overflow: hidden; }
 .bmf__metodo-radio { flex: none; width: 20px; height: 20px; border-radius: 50%; background: var(--bmf-texto, #1a1a1a); box-shadow: inset 0 0 0 5px var(--bmf-fondo, #fff); border: 1.5px solid var(--bmf-texto, #1a1a1a); box-sizing: border-box; }
 .bmf__metodo img { flex: none; width: 28px; height: 28px; object-fit: contain; }
 .bmf__metodo-nombre { flex: 1; min-width: 0; }
-.bmf__datos { font-size: 15px; margin: 0 0 8px; }
+.bmf__datos { font-size: 15px; font-weight: 700; margin: 0 0 8px; }
 .bmf__fila { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
 @media (max-width: 359px) { .bmf__fila { grid-template-columns: 1fr; } }
 .bmf-campo { display: grid; gap: 4px; margin-bottom: 10px; min-width: 0; }
@@ -85,7 +101,7 @@ html.bmf-abierto { overflow: hidden; }
 .bmf-opc { font-weight: 400; opacity: .65; }
 .bmf-req { color: var(--bmf-error, #c62828); font-weight: 700; }
 .bmf-campo input::placeholder { color: color-mix(in srgb, var(--bmf-texto, #1a1a1a) 38%, transparent); opacity: 1; }
-.bmf-campo input:focus, .bmf-campo select:focus, .bmf__codigo-fila input:focus { border-color: var(--bmf-acento, #168405);
+.bmf-campo input:focus, .bmf-campo select:focus, .bmf__codigo-fila input:focus { --bmf-campo-borde: var(--bmf-acento, #168405); border-color: var(--bmf-acento, #168405);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--bmf-acento, #168405) 18%, transparent); outline: none; }
 /* Un desplegable sin elegir se ve como placeholder (gris); sus opciones, normales. */
 .bmf-campo select:invalid { color: color-mix(in srgb, var(--bmf-texto, #1a1a1a) 45%, transparent); }
@@ -95,7 +111,14 @@ html.bmf-abierto { overflow: hidden; }
 .bmf-campo input, .bmf-campo select { width: 100%; min-height: 46px; padding: 10px 12px; font: inherit; font-size: 16px; color: inherit; background: var(--bmf-fondo, #fff);
   border: 1px solid var(--bmf-borde); border-radius: calc(var(--bmf-radio, 12px) - 2px); box-sizing: border-box; }
 .bmf-campo select:disabled { opacity: .55; }
-.bmf-campo [aria-invalid="true"] { border-color: var(--bmf-error); box-shadow: 0 0 0 1px var(--bmf-error); background: color-mix(in srgb, var(--bmf-error) 4%, var(--bmf-fondo, #fff)); }
+/* BM-FORMULARIO-ESCUDO-V1: el tema de la tienda no cambia los campos ni la letra de los títulos del formulario. En un tema que
+   estiliza `input[type=text]`, nombre, dirección y correo salían cuadrados y de otro color, y celular y las listas no; los títulos
+   salían con la letra fina del tema (Ailee, 2026-12-28). El borde y el fondo de cada estado van por variable. */
+.bmf .bmf-campo input:not([type="radio"]):not([type="checkbox"]), .bmf .bmf-campo select, .bmf-pagina .bmf-campo select {
+  background-color: var(--bmf-campo-fondo, var(--bmf-fondo, #fff)) !important; border: 1px solid var(--bmf-campo-borde, var(--bmf-borde)) !important;
+  border-radius: calc(var(--bmf-radio, 12px) - 2px) !important; font-family: inherit !important; text-transform: none !important; letter-spacing: normal !important; }
+.bmf h2, .bmf h3, .bmf-espera h3, .bmf-espera__titulo, .bmf-paso h3, .bmf__listo h3 { font-family: inherit !important; }
+.bmf-campo [aria-invalid="true"] { --bmf-campo-borde: var(--bmf-error); --bmf-campo-fondo: color-mix(in srgb, var(--bmf-error) 4%, var(--bmf-fondo, #fff)); border-color: var(--bmf-error); box-shadow: 0 0 0 1px var(--bmf-error); background: color-mix(in srgb, var(--bmf-error) 4%, var(--bmf-fondo, #fff)); }
 .bmf-error { margin: 0; min-height: 0; font-size: 12.5px; color: var(--bmf-error); }
 .bmf-error:empty { display: none; }
 .bmf__mensaje { margin: 4px 0 8px; font-size: 14px; }

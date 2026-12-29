@@ -432,6 +432,8 @@
       '<p class="bmf-error" id="bmf-' + nombre + '-e" role="alert"></p></div>';
   }
   function lista(nombre, etiqueta, ic, vacio) {
+    /* Con la etiqueta a la vista, la lista no la repite adentro («Departame…» se cortaba en dos columnas): dice «Elige». */
+    if (!OCULTAS && vacio && String(vacio).toLowerCase() === String(etiqueta || '').toLowerCase()) vacio = 'Elige';
     return '<div class="bmf-campo' + (ic ? ' bmf-campo--icono' : '') + '">' + etiquetaCampo(nombre, etiqueta, false) +
       '<span class="bmf-campo__caja">' + iconoCampo(ic) + '<select id="bmf-' + nombre + '" name="' + nombre + '" required data-bmf-vacio="' + esc(vacio || 'Elige') + '" aria-describedby="bmf-' + nombre + '-e"></select></span>' +
       '<p class="bmf-error" id="bmf-' + nombre + '-e" role="alert"></p></div>';
@@ -733,8 +735,12 @@
       '<form class="bmf__caja" novalidate>' +
       (CFG.contador && CFG.contador.activo ? '<p class="bmf__contador bmf__contador--' + esc(CFG.contador.estilo || 'franja') + '" data-bmf-contador role="timer" aria-live="off"' +
         (CFG.contador.color ? ' style="--bmf-contador:' + esc(CFG.contador.color) + '"' : '') + '></p>' : '') +
-      '<header class="bmf__cab"><div><h2 id="bmf-titulo" data-bmf-texto="titulo" data-bmf-defecto="Completa tu pedido"></h2>' +
-      (T.subtitulo ? '<p class="bmf__sub" data-bmf-texto="subtitulo"></p>' : '') + '</div>' +
+      /* BM-FORMULARIO-ENCABEZADO-V2: el encabezado abre con un sello y la frase de pago destacada; antes era solo texto y, con el
+         recuadro que el tema le pone a lo enfocado, parecía un campo por llenar (titular, 2026-12-28). */
+      '<header class="bmf__cab"><span class="bmf__cab-sello" aria-hidden="true">' + icono('compra') + '</span>' +
+      '<div class="bmf__cab-texto"><h2 id="bmf-titulo" data-bmf-texto="titulo" data-bmf-defecto="Completa tu pedido"></h2>' +
+      (T.subtitulo ? '<p class="bmf__sub">' + (/^[A-Za-z0-9ÁÉÍÓÚÜÑáéíóúüñ¡¿"«(]/.test(String(T.subtitulo).trim()) ? '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.7 2.7 5.3-5.6"/></svg>' : '') + '<span data-bmf-texto="subtitulo"></span></p>' : '') + '</div>' +
       '<button type="button" class="bmf__cerrar" data-bmf-cerrar aria-label="Cerrar">&times;</button></header>' +
       armarPartes({
         producto: function () { return ((CFG.mostrar_producto === false ? '' : '<div class="bmf__producto" data-bmf-producto></div>') +
