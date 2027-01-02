@@ -515,7 +515,7 @@
       case 'complemento': et = x.etiqueta || dirs[1].etiqueta;
         return campo('complemento', et, 'type="text" autocomplete="address-line2"' + largo(dirs[1].max) + ph('Ejemplo: ' + dirs[1].ejemplo, et) + req, opc, ic);
       case 'correo': et = x.etiqueta || 'Correo electrónico';
-        return campo('correo', et, 'type="email" autocomplete="email"' + largo(120) + ph('Ejemplo: oscarospina@gmail.com', et) + req, opc, ic);
+        return campo('correo', et, 'type="email" autocomplete="email"' + largo(120) + ph('Ejemplo: nombre@correo.com', et) + req, opc, ic);
       default: return campoPropio(x, opc, req, ic, largo, ph);
     }
   }
@@ -1270,9 +1270,12 @@
   /* «¡Espera!»: si intenta cerrar sin pedir, un descuento extra (lo decide la tienda). Si dice «No, gracias», no se le vuelve a ofrecer
      en ese producto durante `recordar_dias` (en su navegador). Con 0 (titular, 2026-12-03) no se recuerda nada: sale una vez por
      carga de la página, así que si recarga o sale y vuelve a entrar al producto, el descuento vuelve a salir (hasta que lo acepte).
-     Con 1 o más días, «una vez por visita» como antes y, tras «No, gracias», se calla ese número de días. */
+     Con 1 o más días, «una vez por visita» como antes y, tras «No, gracias», se calla ese número de días. De fábrica 0 (titular,
+     2027-01-01: «cada vez que recarga o sale o entra en la página le debe aparecer»). Volver con «atrás» también es entrar: el
+     navegador devuelve la página como estaba, sin cargarla, y por eso se olvida lo ya mostrado. */
   var CLAVE_ESPERA = 'bm_formulario_espera_' + P.id, CLAVE_ESPERA_NO = 'bm_formulario_espera_no_' + P.id;
   var esperaMostrada = false;
+  window.addEventListener('pageshow', function (e) { if (e.persisted) esperaMostrada = false; });
   function diasEspera() { return Number(CFG.downsell && CFG.downsell.recordar_dias) || 0; }
   function esperaYaVista() { return diasEspera() > 0 ? !!guardado(sessionStorage, CLAVE_ESPERA) : esperaMostrada; }
   function rechazoVigente() {

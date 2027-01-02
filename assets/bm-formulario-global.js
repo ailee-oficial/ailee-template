@@ -225,6 +225,15 @@
     // ya bajada: se revisa unas veces más sin esperar a que la persona desplace.
     if (!fijo) t = setInterval(function () { mirar(); if (++n > 8) clearInterval(t); }, 1000);
   }
+  /* Los botones que la app anterior pintaba dentro de la descripción (Releasit, 2027-01-01): en el HTML solo queda un enlace suelto que
+     dice «Comprar» y su app lo convertía en botón. Sin ella, aquí sale el botón del formulario en su lugar. El enlace puede venir solo en
+     su renglón; si comparte texto con otras palabras, solo se cambia el enlace. */
+  function botonesHeredados(cta) {
+    Array.prototype.forEach.call(document.querySelectorAll('a[href*="rsi-btn-hook"]'), function (a) {
+      if (a.closest('dialog') || !a.parentNode) return;
+      a.parentNode.replaceChild(boton(cta), a);
+    });
+  }
   function cargar(tag, attrs) {
     var n = document.createElement(tag);
     for (var k in attrs) n.setAttribute(k, attrs[k]);
@@ -259,6 +268,7 @@
       // El botón de compra del formulario donde estaba «Agregar al carrito» (si la landing ya trae el suyo, también abre el formulario).
       var form = document.querySelector('main form[action*="/cart/add"], form[action*="/cart/add"]');
       if (form) form.parentNode.insertBefore(boton(cta), form.nextSibling);
+      botonesHeredados(cta);
       if (cta.flotante) adhesivo(cta);
       if (!conSeccion && j.html) cargar('script', { src: G.js, defer: '' });
       abrirAlLlegar();
